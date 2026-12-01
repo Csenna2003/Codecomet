@@ -204,3 +204,5 @@ input[type=file] { display: block; margin: .35rem 0; max-width: 100%; }
 .lista-planilhas { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
 .lista-planilhas .btn { margin-right: .5rem; }
 @media print { .ver-tabela { display: none; } .grade-graficos { display: block; } .bloco-grafico { break-inside: avoid; } }
+.zona-perigo { border-color: var(--erro); margin-top: 2rem; }
+.zona-perigo summary { color: var(--erro); font-weight: 600; cursor: pointer; }

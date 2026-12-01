@@ -278,6 +278,18 @@ Há quatro jeitos de um aluno entrar num curso:
 O curso precisa estar **Publicado** para receber matrículas. Cancelar uma matrícula encerra o acesso,
 mas mantém o histórico e os certificados.
 
+## Quando o aluno cancela
+
+Em **Administração → Alunos → Editar** (cadastro do aluno):
+
+- **Desligar aluno:** cancela todas as matrículas, tira o aluno das escolas, turmas e aulas particulares e
+  cancela Pix pendentes, de uma vez. A situação financeira vira **Matrícula cancelada**. O histórico (aulas,
+  projetos, notas, certificados e pagamentos) fica guardado, e o login continua valendo para ele ver os
+  certificados. Se voltar, é só matricular de novo. A vaga de licença da escola fica livre.
+- **Excluir a conta e todos os dados** (no fim da página): só quando a família pede para apagar os dados
+  (LGPD). Mostra tudo o que será apagado e pede para digitar o nome completo. Não tem volta. Professores,
+  coordenação e administradores não podem ser excluídos por aí.
+
 ## Cadastros (alunos, escolas e professores)
 
 - **Alunos:** Administração → **Alunos**. Busca por nome ou e-mail e filtro por situação financeira.

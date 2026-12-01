@@ -10,8 +10,8 @@ const DIAS = ['seg' => 'Segunda', 'ter' => 'Terça', 'qua' => 'Quarta', 'qui' =>
 const PERIODOS = ['manha' => 'Manhã', 'tarde' => 'Tarde', 'noite' => 'Noite'];
 const MODALIDADES = ['PRESENCIAL' => 'Presencial', 'ONLINE' => 'On-line', 'AMBOS' => 'Presencial e on-line'];
 const FORMAS_PAGAMENTO = ['PIX' => 'Pix', 'BOLETO' => 'Boleto', 'CARTAO' => 'Cartão', 'TRANSFERENCIA' => 'Transferência', 'DINHEIRO' => 'Dinheiro'];
-const SITUACOES_FIN = ['EM_DIA' => 'Em dia', 'PENDENTE' => 'Pagamento pendente', 'INADIMPLENTE' => 'Inadimplente', 'ISENTO' => 'Isento / bolsista'];
-const CLASSE_SITUACAO = ['EM_DIA' => 'ok', 'PENDENTE' => 'alerta', 'INADIMPLENTE' => 'erro', 'ISENTO' => ''];
+const SITUACOES_FIN = ['EM_DIA' => 'Em dia', 'PENDENTE' => 'Pagamento pendente', 'INADIMPLENTE' => 'Inadimplente', 'ISENTO' => 'Isento / bolsista', 'CANCELADO' => 'Matrícula cancelada'];
+const CLASSE_SITUACAO = ['EM_DIA' => 'ok', 'PENDENTE' => 'alerta', 'INADIMPLENTE' => 'erro', 'ISENTO' => '', 'CANCELADO' => ''];
 
 // ---------- Utilidades ----------
 
@@ -461,6 +461,62 @@ function acao_adicionar_escola(): void
     aplicar_licencas($org);
     auditar($admin['id'], $org, 'membro.adicionado', 'Usuario', $uid);
     voltar('ok', 'Aluno colocado na escola. Se a escola tem licença com vaga, os cursos dela já foram liberados.', 'editar_aluno', ['id' => $uid]);
+}
+
+/** O que existe de um aluno (para decidir entre desligar e excluir). */
+function resumo_aluno(string $uid): array
+{
+    return [
+        'matriculas' => (int) valor("SELECT COUNT(*) FROM acessos WHERE usuario_id = ? AND status = 'ATIVO'", [$uid]),
+        'escolas' => (int) valor("SELECT COUNT(*) FROM membros WHERE usuario_id = ? AND papel = 'ALUNO'", [$uid]),
+        'particulares' => (int) valor('SELECT COUNT(*) FROM particulares WHERE aluno_id = ? AND ativo = 1', [$uid]),
+        'aulas' => (int) valor('SELECT COUNT(*) FROM progresso WHERE usuario_id = ?', [$uid]),
+        'entregas' => (int) valor('SELECT COUNT(*) FROM entregas WHERE usuario_id = ?', [$uid]),
+        'certificados' => (int) valor('SELECT COUNT(*) FROM certificados WHERE usuario_id = ?', [$uid]),
+        'aulas_particulares' => (int) valor('SELECT COUNT(*) FROM aulas_particulares WHERE aluno_id = ?', [$uid]),
+        'pagos' => (int) valor("SELECT COUNT(*) FROM pedidos WHERE usuario_id = ? AND status = 'PAGO'", [$uid]),
+    ];
+}
+
+/** Aluno cancelou: encerra tudo de uma vez, mas guarda o histórico (aulas, projetos, certificados, pagamentos). */
+function acao_desligar_aluno(): void
+{
+    $admin = exigir_admin();
+    $al = um('SELECT id, nome, admin FROM usuarios WHERE id = ?', [post('usuario_id')]);
+    if (!$al || $al['admin']) voltar('erro', 'Aluno não encontrado.', 'admin_alunos');
+    $orgs = array_column(todos("SELECT org_id FROM membros WHERE usuario_id = ? AND papel = 'ALUNO'", [$al['id']]), 'org_id');
+    transacao(function () use ($al) {
+        q("UPDATE acessos SET status = 'REVOGADO' WHERE usuario_id = ? AND status = 'ATIVO'", [$al['id']]);
+        q("DELETE ta FROM turma_alunos ta WHERE ta.usuario_id = ?", [$al['id']]);
+        q("DELETE FROM membros WHERE usuario_id = ? AND papel = 'ALUNO'", [$al['id']]);
+        q('UPDATE particulares SET ativo = 0 WHERE aluno_id = ?', [$al['id']]);
+        q("UPDATE pedidos SET status = 'CANCELADO' WHERE usuario_id = ? AND status = 'PENDENTE'", [$al['id']]);
+        gravar_linha('dados_aluno', 'usuario_id', $al['id'], ['fin_situacao' => 'CANCELADO']);
+    });
+    foreach ($orgs as $o) aplicar_licencas($o); // a vaga liberada vai para quem estava na fila
+    auditar($admin['id'], null, 'aluno.desligado', 'Usuario', $al['id']);
+    voltar('ok', "{$al['nome']} foi desligado(a): matrículas canceladas, fora das escolas, turmas e aulas particulares. O histórico e os certificados continuam guardados; o login continua valendo para ver os certificados.", 'editar_aluno', ['id' => $al['id']]);
+}
+
+/** Apaga a conta e todos os dados do aluno (pedido da família, LGPD). Não tem volta. */
+function acao_excluir_aluno(): void
+{
+    $admin = exigir_admin();
+    $al = um('SELECT id, nome, admin FROM usuarios WHERE id = ?', [post('usuario_id')]);
+    if (!$al) voltar('erro', 'Aluno não encontrado.', 'admin_alunos');
+    $f = fn(string $m) => voltar('erro', $m, 'editar_aluno', ['id' => $al['id']]);
+    if ($al['admin'] || valor('SELECT 1 FROM professores WHERE usuario_id = ?', [$al['id']])
+        || valor("SELECT 1 FROM membros WHERE usuario_id = ? AND papel <> 'ALUNO'", [$al['id']]) || valor('SELECT 1 FROM revisoes WHERE revisor_id = ?', [$al['id']])) {
+        $f('Esta conta é de professor, coordenação ou administração e não pode ser excluída por aqui.');
+    }
+    if (mb_strtolower(trim(post('confirmacao'))) !== mb_strtolower(trim($al['nome']))) $f('Para excluir, digite o nome completo do aluno exatamente como aparece no cadastro.');
+    $arquivos = array_column(todos('SELECT ea.arquivo FROM entrega_arquivos ea JOIN entregas e ON e.id = ea.entrega_id WHERE e.usuario_id = ?', [$al['id']]), 'arquivo');
+    $orgs = array_column(todos("SELECT org_id FROM membros WHERE usuario_id = ?", [$al['id']]), 'org_id');
+    q('DELETE FROM usuarios WHERE id = ?', [$al['id']]); // o resto sai junto (matrículas, progresso, entregas, certificados, cadastro)
+    foreach ($arquivos as $a) @unlink(pasta_arquivos() . '/' . basename($a));
+    foreach ($orgs as $o) aplicar_licencas($o);
+    auditar($admin['id'], null, 'aluno.excluido', 'Usuario', $al['id'], ['nome' => $al['nome']]);
+    voltar('ok', "Conta de {$al['nome']} excluída com todos os dados.", 'admin_alunos');
 }
 
 function acao_remover_escola_aluno(): void

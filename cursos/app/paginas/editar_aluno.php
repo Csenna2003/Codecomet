@@ -30,6 +30,15 @@ cabecalho('Cadastro do aluno');
   <?= botao_acao('nova_senha_provisoria', 'Gerar nova senha provisória', ['usuario_id' => $al['id']], 'btn mini sec', 'Gerar uma nova senha? A senha atual deixa de funcionar.') ?>
 </div>
 <p class="suave pequeno">Cadastrado em <?= e(data_br($al['criado_em'])) ?><?= $d ? ' · atualizado em ' . e(data_br($d['atualizado_em'])) : '' ?></p>
+<?php $res = resumo_aluno($al['id']); $ehEquipe = $al['admin'] || valor('SELECT 1 FROM professores WHERE usuario_id = ?', [$al['id']]) || valor("SELECT 1 FROM membros WHERE usuario_id = ? AND papel <> 'ALUNO'", [$al['id']]); ?>
+<?php if (!$ehEquipe && ($res['matriculas'] || $res['escolas'] || $res['particulares'])): ?>
+  <div class="cartao linha">
+    <span><strong>O aluno cancelou?</strong> <span class="pequeno suave">Encerra matrículas, escolas, turmas e aulas particulares de uma vez. O histórico fica guardado.</span></span>
+    <?= botao_acao('desligar_aluno', 'Desligar aluno', ['usuario_id' => $al['id']], 'btn mini perigo', 'Desligar ' . $al['nome'] . '? Todas as matrículas serão canceladas e ele sai das escolas, turmas e aulas particulares. O histórico e os certificados ficam guardados.') ?>
+  </div>
+<?php elseif (!$ehEquipe && ($d['fin_situacao'] ?? '') === 'CANCELADO'): ?>
+  <p class="aviso alerta">Aluno desligado. Para voltar, é só matricular de novo abaixo.</p>
+<?php endif ?>
 
 <h2>Matrículas</h2>
 <?php if (!$matriculas): ?><p class="suave">Nenhuma matrícula ainda.</p><?php else: ?>
@@ -103,4 +112,15 @@ cabecalho('Cadastro do aluno');
   <div><button class="btn">Salvar cadastro</button></div>
 </form>
 <p class="pequeno suave">Os dados financeiros e os CPFs só aparecem para a administração da plataforma.</p>
+<?php if (!$ehEquipe): ?>
+<details class="cartao zona-perigo">
+  <summary>Excluir a conta e todos os dados (pedido da família / LGPD)</summary>
+  <p>Isto apaga para sempre: cadastro, <?= $res['aulas'] ?> aula(s) concluída(s), <?= $res['entregas'] ?> projeto(s) enviado(s) com fotos, <?= $res['certificados'] ?> certificado(s)<?= $res['aulas_particulares'] ? ', ' . $res['aulas_particulares'] . ' registro(s) de aula particular (some também do histórico do professor)' : '' ?><?= $res['pagos'] ? ' e ' . $res['pagos'] . ' pagamento(s) registrado(s)' : '' ?>. <strong>Não tem volta.</strong></p>
+  <p class="pequeno suave">Se o aluno só cancelou o curso, use <strong>Desligar aluno</strong>: o histórico fica guardado e ele pode voltar.</p>
+  <?= abrir_form('excluir_aluno', 'pilha', ['usuario_id' => $al['id']]) ?>
+    <label>Para confirmar, digite o nome completo: <strong><?= e($al['nome']) ?></strong><input name="confirmacao" autocomplete="off" required></label>
+    <div><button class="btn perigo">Excluir definitivamente</button></div>
+  </form>
+</details>
+<?php endif ?>
 <?php rodape();
