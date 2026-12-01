@@ -85,18 +85,33 @@ function acao_criar_vinculo(): void
 {
     $admin = exigir_admin();
     $falha = fn(string $m) => voltar('erro', $m, 'admin_particulares');
-    $emailAluno = strtolower(post('aluno_email'));
+    // aluno: e-mail ou usuário (contas criadas sem e-mail têm só usuário, ex.: ana.souza)
+    $refAluno = strtolower(trim(post('aluno') ?: post('aluno_email')));
     $nomeAluno = post('aluno_nome');
-    $prof = um('SELECT id FROM usuarios WHERE email = ?', [strtolower(post('professor_email'))]);
+    // professor: escolhido na lista de professores cadastrados (ou, por compatibilidade, pelo e-mail/usuário)
+    $prof = post('professor_id') !== ''
+        ? um("SELECT u.id FROM usuarios u WHERE u.id = ? AND (EXISTS (SELECT 1 FROM professores p WHERE p.usuario_id = u.id)
+              OR EXISTS (SELECT 1 FROM membros m WHERE m.usuario_id = u.id AND m.papel = 'PROFESSOR'))", [post('professor_id')])
+        : (post('professor_email') !== '' ? um('SELECT id FROM usuarios WHERE email = ?', [email_de_login(post('professor_email'))]) : null);
     $respNome = post('responsavel_nome');
     $respTel = post('responsavel_telefone');
-    if (!$prof) $falha('Professor não encontrado. Ele precisa ter uma conta na plataforma (Criar conta) com esse e-mail.');
-    if (!filter_var($emailAluno, FILTER_VALIDATE_EMAIL)) $falha('Informe o e-mail do aluno (ou do responsável).');
+    if (!$prof) $falha('Escolha o professor na lista. Se ele não aparece, cadastre-o primeiro em Professores (ou em Alunos → Criar acessos, tipo Professor).');
+    if ($refAluno === '' && mb_strlen($nomeAluno) < 2) $falha('Informe o aluno: escolha um aluno que já tem conta (e-mail ou usuário) ou escreva o nome para criar a conta.');
+    if ($refAluno !== '' && str_contains($refAluno, '@') && !filter_var($refAluno, FILTER_VALIDATE_EMAIL)) $falha('E-mail do aluno inválido.');
     if (mb_strlen($respNome) < 2 || strlen(preg_replace('/\D/', '', $respTel)) < 10) $falha('Informe o nome e o telefone (com DDD) do responsável.');
 
-    $aluno = um('SELECT id FROM usuarios WHERE email = ?', [$emailAluno]);
+    $aluno = $refAluno !== '' ? um('SELECT id FROM usuarios WHERE email = ?', [email_de_login($refAluno)]) : null;
+    if (!$aluno && $refAluno !== '' && !str_contains($refAluno, '@')) $falha("Não existe aluno com o usuário \"$refAluno\". Confira o usuário ou deixe o campo vazio e escreva o nome para criar a conta.");
     $msgConta = '';
-    if (!$aluno) {
+    $acessoNovo = null;
+    if (!$aluno && $refAluno === '') {
+        // sem e-mail: cria usuário e senha provisória, como em "Criar acessos"
+        [$id, $login, $senha] = criar_conta_acesso($nomeAluno, null);
+        q('UPDATE usuarios SET responsavel_nome = ? WHERE id = ?', [$respNome, $id]);
+        $aluno = ['id' => $id];
+        $acessoNovo = ['nome' => $nomeAluno, 'login' => $login, 'senha' => $senha, 'obs' => ''];
+    } elseif (!$aluno) {
+        $emailAluno = $refAluno;
         if (mb_strlen($nomeAluno) < 2) $falha('Este e-mail ainda não tem conta. Informe o nome do aluno para criarmos a conta.');
         $id = novo_id();
         // Conta criada sem senha conhecida: o aluno define a dele pelo link de nova senha.
@@ -110,6 +125,8 @@ function acao_criar_vinculo(): void
         $msgConta = $foi ? ' Conta do aluno criada e e-mail enviado para ele criar a senha.' : ' Conta do aluno criada. Para ele acessar, gere um link de nova senha em Administração.';
     }
     if ($aluno['id'] === $prof['id']) $falha('O aluno e o professor precisam ser pessoas diferentes.');
+    // professor de escola que ainda não tinha perfil de professor passa a ter (para registrar as aulas e receber)
+    q('INSERT IGNORE INTO professores (usuario_id, criado_em, atualizado_em) VALUES (?,?,?)', [$prof['id'], agora(), agora()]);
     $existe = um('SELECT id FROM particulares WHERE aluno_id = ? AND professor_id = ?', [$aluno['id'], $prof['id']]);
     if ($existe) {
         q('UPDATE particulares SET responsavel_nome = ?, responsavel_telefone = ?, ativo = 1 WHERE id = ?', [$respNome, $respTel, $existe['id']]);
@@ -118,6 +135,13 @@ function acao_criar_vinculo(): void
             [novo_id(), $aluno['id'], $prof['id'], $respNome, $respTel, agora()]);
     }
     auditar($admin['id'], null, 'particular.vinculo', 'Usuario', $aluno['id'], ['professor' => $prof['id']]);
+    if ($acessoNovo) {
+        // mostra login e senha para enviar ao responsável (mesma tela de "Criar acessos")
+        $_SESSION['acessos_criados'] = ['pessoas' => [$acessoNovo], 'telefone' => $respTel,
+            'contexto' => 'Aluno particular · professor ' . valor('SELECT nome FROM usuarios WHERE id = ?', [$prof['id']])];
+        flash('ok', 'Aluno particular cadastrado e vinculado ao professor.');
+        ir('acessos_criados');
+    }
     voltar('ok', 'Aluno particular cadastrado.' . $msgConta, 'admin_particulares');
 }
 

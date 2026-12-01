@@ -78,15 +78,26 @@ cabecalho('Aulas particulares — administração');
 </table></div>
 <?php endif ?>
 
-<h2>Cadastrar aluno particular</h2>
+<?php
+// professores cadastrados (ativos) e professores das escolas que ainda não têm perfil de professor
+$profsLista = todos("SELECT u.id, u.nome, u.email FROM usuarios u
+    WHERE EXISTS (SELECT 1 FROM professores p WHERE p.usuario_id = u.id AND p.ativo = 1)
+       OR (EXISTS (SELECT 1 FROM membros m WHERE m.usuario_id = u.id AND m.papel = 'PROFESSOR') AND NOT EXISTS (SELECT 1 FROM professores p WHERE p.usuario_id = u.id))
+    ORDER BY u.nome");
+$alunosLista = todos('SELECT u.nome, u.email FROM usuarios u WHERE u.admin = 0 AND NOT EXISTS (SELECT 1 FROM professores p WHERE p.usuario_id = u.id) ORDER BY u.nome LIMIT 1000');
+?>
+<h2>Vincular aluno a um professor (aula particular)</h2>
 <?= abrir_form('criar_vinculo') ?>
-  <p class="suave pequeno">O professor precisa ter conta na plataforma. Se o aluno ainda não tiver conta, ela é criada com o nome informado.</p>
+  <p class="suave pequeno">Escolha o professor e o aluno. Se o aluno ainda não tem conta, deixe o primeiro campo vazio e escreva o nome: criamos o login e a senha na hora.</p>
   <div class="campos">
-    <label>E-mail do aluno (ou do responsável)<input name="aluno_email" type="email" required></label>
-    <label>Nome do aluno (se ainda não tem conta)<input name="aluno_nome"></label>
+    <label>Professor<select name="professor_id" required><option value="">Escolha…</option>
+      <?php foreach ($profsLista as $pf): ?><option value="<?= e($pf['id']) ?>"><?= e($pf['nome'] . ' (' . login_de($pf['email']) . ')') ?></option><?php endforeach ?></select></label>
+    <label>Aluno que já tem conta: e-mail ou usuário<input name="aluno" list="alunos-lista" autocomplete="off" placeholder="ex.: ana.souza ou ana@email.com"></label>
+    <datalist id="alunos-lista"><?php foreach ($alunosLista as $al): ?><option value="<?= e(login_de($al['email'])) ?>"><?= e($al['nome']) ?></option><?php endforeach ?></datalist>
+    <label>Ou: nome do aluno novo<input name="aluno_nome" placeholder="se ainda não tem conta"></label>
   </div>
+  <?php if (!$profsLista): ?><p class="aviso alerta">Nenhum professor cadastrado ainda. Cadastre em <a href="<?= e(url('professores')) ?>">Professores</a> ou em <a href="<?= e(url('admin_alunos')) ?>">Alunos → Criar acessos</a> (tipo Professor).</p><?php endif ?>
   <div class="campos">
-    <label>E-mail do professor<input name="professor_email" type="email" required></label>
     <label>Nome do responsável<input name="responsavel_nome" required></label>
     <label>WhatsApp do responsável (com DDD)<input name="responsavel_telefone" type="tel" placeholder="(12) 99999-8888" required></label>
   </div>

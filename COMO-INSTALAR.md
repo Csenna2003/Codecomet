@@ -74,8 +74,10 @@ Seus cursos, alunos e o `config.php` (senha do banco e Pix) não são apagados: 
 
 ## Aulas particulares (presenciais)
 
-1. **Administração → Aulas particulares:** cadastre o aluno, o e-mail do professor (ele precisa ter conta)
-   e o nome e WhatsApp do responsável.
+1. **Administração → Aulas particulares → Vincular aluno a um professor:** escolha o **professor** na lista,
+   o **aluno** pelo e-mail ou usuário (aparecem sugestões ao digitar) e informe o nome e o WhatsApp do
+   responsável. Aluno sem conta: deixe o campo do aluno vazio e escreva o nome; a plataforma cria o login e a
+   senha provisória e mostra para você enviar pelo WhatsApp. Um aluno pode ter mais de um professor.
 2. **O professor**, pelo celular, abre **Aulas particulares** e toca em **Cheguei agora** ao chegar.
    O horário registrado é o do servidor, não o do celular. Se esquecer, pode informar o horário, que fica
    marcado como "informado".
