@@ -64,7 +64,7 @@ cabecalho('Alunos');
       <td><?= $a['cursos'] ? e($a['cursos']) : '<span class="suave pequeno">sem matrícula</span>' ?></td>
       <td><?= $a['fin_valor_centavos'] !== null ? e(reais((int) $a['fin_valor_centavos'])) : '—' ?></td>
       <td><?= etiqueta_situacao($a['fin_situacao']) ?></td>
-      <td><div class="acoes"><a class="btn mini sec" href="<?= e(url('editar_aluno', ['id' => $a['id']])) ?>">Editar</a><a class="btn mini sec" href="<?= e(url('aluno', ['id' => $a['id']])) ?>">Acompanhamento</a></div></td>
+      <td><div class="acoes"><?php if ($a['eh_prof']): ?><a class="btn mini" href="<?= e(url('perfil_professor', ['id' => $a['id']])) ?>">Perfil de professor</a><?php endif ?><a class="btn mini sec" href="<?= e(url('editar_aluno', ['id' => $a['id']])) ?>"><?= $a['eh_prof'] ? 'Cadastro' : 'Editar' ?></a><a class="btn mini sec" href="<?= e(url('aluno', ['id' => $a['id']])) ?>">Acompanhamento</a></div></td>
     </tr>
   <?php endforeach ?></tbody>
 </table></div>

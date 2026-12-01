@@ -22,6 +22,9 @@ cabecalho('Cadastro do aluno');
 ?>
 <p class="pequeno"><a href="<?= e(url('admin_alunos')) ?>">← Alunos</a> · <a href="<?= e(url('aluno', ['id' => $al['id']])) ?>">Ver acompanhamento</a></p>
 <h1>Cadastro: <?= e($al['nome']) ?></h1>
+<?php if (valor('SELECT 1 FROM professores WHERE usuario_id = ?', [$al['id']])): ?>
+  <p class="aviso alerta">Esta pessoa é professor(a). Competências, disponibilidade e dados de pagamento ficam no <a href="<?= e(url('perfil_professor', ['id' => $al['id']])) ?>">perfil de professor</a>.</p>
+<?php endif ?>
 <div class="linha cartao">
   <span>Login: <code><?= e(login_de($al['email'])) ?></code><?= valor('SELECT 1 FROM senhas_provisorias WHERE usuario_id = ?', [$al['id']]) ? ' <span class="etiqueta alerta">senha provisória</span>' : '' ?></span>
   <?= botao_acao('nova_senha_provisoria', 'Gerar nova senha provisória', ['usuario_id' => $al['id']], 'btn mini sec', 'Gerar uma nova senha? A senha atual deixa de funcionar.') ?>

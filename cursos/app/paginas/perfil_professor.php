@@ -4,6 +4,7 @@ $id = get('id') ?: $u['id'];
 if ($id !== $u['id'] && !eh_admin($u)) nao_encontrado();
 $p = um('SELECT p.*, us.nome, us.email FROM professores p JOIN usuarios us ON us.id = p.usuario_id WHERE p.usuario_id = ?', [$id]);
 if (!$p) nao_encontrado();
+$p = completar_contato_professor($p);
 $admin = eh_admin($u);
 $comp = json_decode((string) $p['competencias'], true) ?: [];
 $disp = json_decode((string) $p['disponibilidade'], true) ?: [];

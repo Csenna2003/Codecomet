@@ -4,7 +4,7 @@ $d = um('SELECT * FROM dados_aluno WHERE usuario_id = ?', [$u['id']]) ?? [];
 cabecalho('Meus dados');
 ?>
 <h1>Meus dados</h1>
-<?php if (eh_professor_cadastrado($u)): ?><p><a class="btn sec mini" href="<?= e(url('perfil_professor')) ?>">Meu perfil de professor (competências e disponibilidade)</a></p><?php endif ?>
+<?php if (eh_professor_cadastrado($u)): ?><p class="aviso alerta">Você é professor(a): preencha também o <a href="<?= e(url('perfil_professor')) ?>"><strong>Meu perfil de professor</strong></a> (competências, disponibilidade e chave Pix). O telefone e o endereço salvos aqui vão para o seu perfil automaticamente.</p><?php endif ?>
 <?= abrir_form('salvar_meus_dados') ?>
   <div class="campos">
     <label>Nome completo<input name="nome" value="<?= e($u['nome']) ?>" required></label>

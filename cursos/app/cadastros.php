@@ -110,6 +110,27 @@ function eh_professor_cadastrado(array $u): bool
     return (bool) valor('SELECT 1 FROM professores WHERE usuario_id = ?', [$u['id']]);
 }
 
+const CAMPOS_CONTATO = ['telefone', 'cep', 'endereco', 'bairro', 'cidade', 'uf'];
+
+/** Completa o perfil do professor com telefone e endereço que ele tenha salvo em "Meus dados". */
+function completar_contato_professor(array $p): array
+{
+    $d = um('SELECT telefone, cep, endereco, bairro, cidade, uf FROM dados_aluno WHERE usuario_id = ?', [$p['usuario_id']]);
+    if ($d) foreach (CAMPOS_CONTATO as $c) if (($p[$c] ?? '') === '' || $p[$c] === null) $p[$c] = $d[$c];
+    return $p;
+}
+
+/** O que ainda falta no perfil do professor (para o administrador cobrar). */
+function faltas_perfil_professor(array $p): array
+{
+    $f = [];
+    if (($p['telefone'] ?? '') == '') $f[] = 'telefone';
+    if (!(json_decode((string) ($p['competencias'] ?? ''), true) ?: [])) $f[] = 'competências';
+    if (!(json_decode((string) ($p['disponibilidade'] ?? ''), true) ?: [])) $f[] = 'disponibilidade';
+    if (($p['chave_pix'] ?? '') == '') $f[] = 'chave Pix';
+    return $f;
+}
+
 /** Aceita o e-mail se não estiver em uso por outra conta. */
 function email_livre(string $email, string $uid): bool
 {
@@ -188,6 +209,12 @@ function acao_salvar_meus_dados(): void
         'telefone' => post('telefone') ?: null,
         'responsavel_telefone' => post('responsavel_telefone') ?: null,
     ] + ler_endereco($f));
+    if (eh_professor_cadastrado($u)) {
+        // professor: telefone e endereço são os mesmos do perfil de professor
+        $contato = ['telefone' => post('telefone') ?: null] + ler_endereco($f);
+        $sets = implode(', ', array_map(fn($c) => "$c = ?", array_keys($contato)));
+        q("UPDATE professores SET $sets, atualizado_em = ? WHERE usuario_id = ?", array_merge(array_values($contato), [agora(), $u['id']]));
+    }
     voltar('ok', 'Dados atualizados.', 'meus_dados');
 }
 

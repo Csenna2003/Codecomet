@@ -8,6 +8,7 @@ $profs = todos(
             (SELECT COUNT(*) FROM particulares pa WHERE pa.professor_id = p.usuario_id AND pa.ativo = 1) AS n_alunos
      FROM professores p JOIN usuarios u ON u.id = p.usuario_id ORDER BY p.ativo DESC, u.nome'
 );
+$profs = array_map('completar_contato_professor', $profs);
 // Filtros feitos aqui porque competências e horários ficam guardados como lista.
 $profs = array_values(array_filter($profs, function ($p) use ($comp, $dia, $per) {
     $c = json_decode((string) $p['competencias'], true) ?: [];
@@ -42,7 +43,9 @@ cabecalho('Professores');
     $c = json_decode((string) $p['competencias'], true) ?: [];
     $d = json_decode((string) $p['disponibilidade'], true) ?: []; ?>
   <article class="cartao">
-    <div class="linha"><h3><?= e($p['nome']) ?></h3><?= $p['ativo'] ? '' : '<span class="etiqueta">Inativo</span>' ?></div>
+    <?php $faltas = faltas_perfil_professor($p); ?>
+    <div class="linha"><h3><?= e($p['nome']) ?></h3><span><?= $p['ativo'] ? '' : '<span class="etiqueta">Inativo</span> ' ?><?= $faltas ? '<span class="etiqueta alerta" title="Falta: ' . e(implode(', ', $faltas)) . '">Perfil incompleto</span>' : '<span class="etiqueta ok">Perfil completo</span>' ?></span></div>
+    <?php if ($faltas): ?><p class="pequeno suave" style="margin:0">Falta: <?= e(implode(', ', $faltas)) ?></p><?php endif ?>
     <p class="pequeno suave"><?= e($p['email']) ?><?= $p['telefone'] ? ' · ' . e($p['telefone']) : '' ?><br>
       <?= e(trim(($p['cidade'] ?? '') . ($p['uf'] ? '/' . $p['uf'] : ''))) ?><?= $p['modalidade'] ? ' · ' . e(MODALIDADES[$p['modalidade']] ?? '') : '' ?> · <?= (int) $p['n_alunos'] ?> aluno(s) particular(es)</p>
     <p class="pequeno"><?= $c ? e(implode(', ', $c)) : '<span class="suave">Competências não preenchidas</span>' ?></p>
