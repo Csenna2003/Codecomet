@@ -23,6 +23,7 @@ cabecalho('Administração');
     <div><button class="btn sec">Ver acompanhamento</button></div>
   </form>
   <div class="acoes">
+    <a class="btn" href="<?= e(url('dados')) ?>">📈 Painel de dados</a>
     <a class="btn" href="<?= e(url('admin_alunos')) ?>">Alunos</a>
     <a class="btn" href="<?= e(url('professores')) ?>">Professores</a>
     <a class="btn" href="<?= e(url('admin_particulares')) ?>">Aulas particulares</a>
@@ -48,11 +49,11 @@ if ($pacotes): ?>
         : 'Há uma versão nova deste curso, com outra organização das aulas. Como ele ainda não tem alunos, você pode trocar pela versão nova (o preço e o status ficam).' ?></p>
     <?php endif ?>
     <?php if ($corr && $corr['pendentes']): ?>
-      <p class="pequeno aviso alerta">Há <?= count($corr['pendentes']) ?> correção(ões) de texto para este curso (trechos que ficaram faltando na conversão das apostilas). Textos que você já editou não são alterados.</p>
+      <p class="pequeno aviso alerta">Há <?= count($corr['pendentes']) ?> atualização(ões) para este curso (textos corrigidos ou simuladores novos nas aulas). O que você já editou não é alterado.</p>
     <?php endif ?>
     <div class="fim acoes"><?= $ja ? '<span class="etiqueta ok">Já importado</span>' : botao_acao('importar_curso', 'Importar curso', ['arquivo' => $arq], 'btn mini') ?>
       <?php if ($mudou && !$comAlunos): ?><?= botao_acao('substituir_curso', 'Atualizar para a versão nova', ['arquivo' => $arq], 'btn mini', 'Trocar este curso pela versão nova? As edições que você fez nas aulas deste curso serão perdidas. Preço e status ficam.') ?><?php endif ?>
-      <?php if ($corr && $corr['pendentes']): ?><?= botao_acao('aplicar_correcoes', 'Atualizar textos', ['curso_id' => $cursoPorSlug[$pk['slug']]], 'btn mini', 'Corrigir ' . count($corr['pendentes']) . ' texto(s) deste curso? O progresso dos alunos, as entregas e o preço não mudam.') ?><?php endif ?></div>
+      <?php if ($corr && $corr['pendentes']): ?><?= botao_acao('aplicar_correcoes', 'Atualizar textos', ['curso_id' => $cursoPorSlug[$pk['slug']]], 'btn mini', 'Aplicar ' . count($corr['pendentes']) . ' atualização(ões) neste curso? O progresso dos alunos, as entregas e o preço não mudam.') ?><?php endif ?></div>
   </article>
 <?php endforeach ?>
 </div>

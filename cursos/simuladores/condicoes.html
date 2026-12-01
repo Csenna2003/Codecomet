@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condições: se, senão se, senão</title>
+<link rel="stylesheet" href="comum.css">
+<style>
+  .codigo { font: 14px/1.8 ui-monospace, Menlo, Consolas, monospace; background: #1b2333; color: #e8eef7; padding: 10px 12px; border-radius: 10px; margin: 0; overflow-x: auto; }
+  .codigo select, .codigo input { font: inherit; background: #2b3448; color: #fff; border: 1px solid #56627a; border-radius: 5px; padding: 1px 4px; }
+  .codigo input { width: 4.5em; }
+  .codigo .k { color: #ffb86b; } .codigo .s { color: #a5e3a1; }
+  table.testes { width: 100%; border-collapse: collapse; font-size: 14px; }
+  table.testes th, table.testes td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--borda); }
+</style>
+</head>
+<body>
+<div class="sim">
+  <div class="painel">
+    <div class="caixa">
+      <h2 id="titulo-modo">Programa</h2>
+      <div class="campo"><label for="modo">Situação</label><select id="modo" style="grid-column:1/-1">
+        <option value="temp">Termômetro: frio, agradável ou quente</option>
+        <option value="nota">Boletim: aprovado, recuperação ou reprovado</option></select></div>
+      <pre class="codigo" id="codigo"></pre>
+      <p class="pequeno" style="margin:6px 0 0">Mude os números e a ordem das linhas e veja os testes ao lado.</p>
+      <p style="margin:6px 0 0"><button type="button" id="trocar">Trocar a ordem do "se" e do "senão se"</button></p>
+    </div>
+    <div class="caixa">
+      <h2>Teste você mesmo</h2>
+      <div class="campo"><label for="valor">Valor de entrada</label><input type="number" id="valor" value="25" step="1"></div>
+      <p style="margin:4px 0 0">Saída do programa: <strong id="saida"></strong></p>
+    </div>
+  </div>
+  <div class="painel">
+    <div class="caixa">
+      <h2>Testes automáticos</h2>
+      <table class="testes"><thead><tr><th>Entrada</th><th>Esperado</th><th>Seu programa</th><th></th></tr></thead><tbody id="testes"></tbody></table>
+    </div>
+    <div class="caixa">
+      <h2>Desafios</h2>
+      <ol class="desafios" id="desafios"></ol>
+    </div>
+  </div>
+</div>
+<script src="comum.js"></script>
+<script>
+(function () {
+  var MODOS = {
+    temp: { var: 'temperatura', rot: ['"frio"', '"agradável"', '"quente"'], testes: [[10, 'frio'], [17, 'frio'], [18, 'agradável'], [26, 'agradável'], [27, 'quente'], [35, 'quente']],
+            regra: 'Abaixo de 18 é frio; de 18 até 26 é agradável; 27 ou mais é quente.', ini: [26, '<', 18, '<'] },
+    nota: { var: 'nota', rot: ['"reprovado"', '"recuperação"', '"aprovado"'], testes: [[2, 'reprovado'], [4.9, 'reprovado'], [5, 'recuperação'], [6.9, 'recuperação'], [7, 'aprovado'], [10, 'aprovado']],
+            regra: 'Menos de 5: reprovado. De 5 até menos de 7: recuperação. 7 ou mais: aprovado.', ini: [7, '<=', 5, '<'] }
+  };
+  var modo = 'temp', a = 26, opA = '<', b = 18, opB = '<', invertido = false, desafios, acertos = {};
+  var cod = document.getElementById('codigo'), sel = document.getElementById('modo'), valor = document.getElementById('valor');
+  function ops(id, v) { return '<select id="' + id + '">' + ['<', '<=', '>', '>='].map(function (o) { return '<option' + (o === v ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>'; }
+  function montar() {
+    var m = MODOS[modo], l1 = [b, opB, 'ob', 'b', m.rot[0]], l2 = [a, opA, 'oa', 'a', m.rot[1]];
+    var linhas = invertido ? [l2, l1] : [l1, l2];
+    cod.innerHTML = linhas.map(function (l, i) {
+      return '<span class="k">' + (i ? 'elif' : 'if') + '</span> ' + m.var + ' ' + ops(l[2], l[1]) + ' <input type="number" id="' + l[3] + '" step="0.5" value="' + l[0] + '">:\n    print(<span class="s">' + l[4] + '</span>)';
+    }).join('\n') + '\n<span class="k">else</span>:\n    print(<span class="s">' + m.rot[2] + '</span>)';
+    ['a', 'b'].forEach(function (id) { document.getElementById(id).addEventListener('input', function (e) { var v = parseFloat(e.target.value); if (!isNaN(v)) { if (id === 'a') a = v; else b = v; } avaliar(); }); });
+    ['oa', 'ob'].forEach(function (id) { document.getElementById(id).addEventListener('change', function (e) { if (id === 'oa') opA = e.target.value; else opB = e.target.value; avaliar(); }); });
+    avaliar();
+  }
+  function compara(x, op, y) { return op === '<' ? x < y : op === '<=' ? x <= y : op === '>' ? x > y : x >= y; }
+  function rodar(x) {
+    var m = MODOS[modo], c1 = [b, opB, m.rot[0]], c2 = [a, opA, m.rot[1]], ordem = invertido ? [c2, c1] : [c1, c2];
+    for (var i = 0; i < 2; i++) if (compara(x, ordem[i][1], ordem[i][0])) return ordem[i][2].replace(/"/g, '');
+    return m.rot[2].replace(/"/g, '');
+  }
+  function avaliar() {
+    var m = MODOS[modo], tb = document.getElementById('testes'); tb.innerHTML = '';
+    var tudo = true;
+    m.testes.forEach(function (t) {
+      var s = rodar(t[0]), ok = s === t[1]; if (!ok) tudo = false;
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + Sim.num(t[0], t[0] % 1 ? 1 : 0) + '</td><td>' + t[1] + '</td><td>' + s + '</td><td><span class="selo ' + (ok ? 'ok' : 'erro') + '">' + (ok ? 'passou' : 'falhou') + '</span></td>';
+      tb.appendChild(tr);
+    });
+    acertos[modo + (invertido ? '-inv' : '')] = tudo;
+    var v = parseFloat(String(valor.value).replace(',', '.'));
+    document.getElementById('saida').textContent = isNaN(v) ? '—' : rodar(v);
+    if (desafios) desafios.verificar();
+  }
+  function trocarModo() {
+    modo = sel.value; var i = MODOS[modo].ini; a = i[0]; opA = i[1]; b = i[2]; opB = i[3]; invertido = false;
+    document.getElementById('titulo-modo').textContent = 'Programa — ' + MODOS[modo].regra;
+    montar();
+  }
+  sel.addEventListener('change', trocarModo);
+  valor.addEventListener('input', avaliar);
+  var viuOrdemErrada = false;
+  document.getElementById('trocar').addEventListener('click', function () {
+    invertido = !invertido; montar();
+    if (invertido && !acertos[modo + '-inv']) viuOrdemErrada = true;
+    desafios.verificar();
+  });
+  desafios = Sim.desafios('desafios', [
+    { texto: 'Termômetro: o programa começa com um erro. Ajuste os números e os sinais até <strong>todos os testes passarem</strong>.', teste: function () { return acertos.temp === true && modo === 'temp'; } },
+    { texto: 'Troque a ordem do "se" e do "senão se" e veja testes falharem: no <strong>elif</strong>, a ordem importa.', teste: function () { return viuOrdemErrada; } },
+    { texto: 'Boletim: faça todos os testes passarem (atenção à nota 5 e à nota 7).', teste: function () { return acertos.nota === true && modo === 'nota'; } },
+    { texto: 'Em "Teste você mesmo", digite um <strong>valor de fronteira</strong> (18 no termômetro ou 7 no boletim) e confira se a saída está certa.',
+      teste: function () { var v = parseFloat(valor.value); return (modo === 'temp' && v === 18 && acertos.temp) || (modo === 'nota' && v === 7 && acertos.nota); } }
+  ], 'Parabéns! Sempre teste os valores de fronteira (como 18, 5 e 7): é onde os erros se escondem.');
+  trocarModo();
+})();
+</script>
+</body>
+</html>

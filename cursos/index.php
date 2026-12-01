@@ -19,6 +19,8 @@ require __DIR__ . '/app/acessos.php';
 require __DIR__ . '/app/edicao.php';
 require __DIR__ . '/app/arquivos.php';
 require __DIR__ . '/app/relatorio.php';
+require __DIR__ . '/app/dados.php';
+require __DIR__ . '/app/graficos.php';
 require __DIR__ . '/app/esquema.php';
 
 header('X-Frame-Options: SAMEORIGIN');
@@ -51,7 +53,7 @@ const ROTAS = [
     'professor', 'entrega', 'escola', 'admin', 'admin_curso', 'admin_pedidos',
     'aluno', 'particulares', 'particular_aula', 'confirmar', 'admin_particulares', 'esqueci',
     'acessos_criados', 'editar_aula', 'meus_dados', 'editar_aluno', 'editar_escola', 'admin_alunos', 'professores', 'perfil_professor',
-    'arquivo', 'relatorio',
+    'arquivo', 'relatorio', 'dados',
 ];
 
 try {

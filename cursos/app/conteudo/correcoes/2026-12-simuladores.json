@@ -1,0 +1,95 @@
+{
+ "descricao": "Simuladores da plataforma nas aulas de Robótica e Programação",
+ "correcoes": [
+  {
+   "slug": "robotica-e-programacao",
+   "campo": "simulador",
+   "aula": "Aula 3 · Algoritmos: sequência",
+   "depois": "simuladores/labirinto.html"
+  },
+  {
+   "slug": "robotica-e-programacao",
+   "campo": "simulador",
+   "aula": "Aula 5 · Componentes: chave, resistor e LED",
+   "depois": "simuladores/lei-de-ohm.html"
+  },
+  {
+   "slug": "robotica-e-programacao",
+   "campo": "simulador",
+   "aula": "Aula 8 · Repetição (laços)",
+   "depois": "simuladores/labirinto.html"
+  },
+  {
+   "slug": "robotica-e-programacao",
+   "campo": "simulador",
+   "aula": "Aula 9 · Condição (se / senão)",
+   "depois": "simuladores/condicoes.html"
+  },
+  {
+   "slug": "robotica-e-programacao",
+   "campo": "simulador",
+   "aula": "Aula 3 · Lei de Ohm e resistores",
+   "depois": "simuladores/lei-de-ohm.html"
+  },
+  {
+   "slug": "robotica-e-programacao",
+   "campo": "simulador",
+   "aula": "Aula 10 · Saída PWM",
+   "depois": "simuladores/pwm.html"
+  },
+  {
+   "slug": "robotica-e-programacao",
+   "campo": "simulador",
+   "aula": "Aula 6 · Sensor ultrassônico",
+   "depois": "simuladores/ultrassonico.html"
+  },
+  {
+   "slug": "curso-de-programacao",
+   "campo": "simulador",
+   "aula": "Aula 3 · Sequência de comandos",
+   "depois": "simuladores/labirinto.html"
+  },
+  {
+   "slug": "curso-de-programacao",
+   "campo": "simulador",
+   "aula": "Aula 4 · Repetição (laços)",
+   "depois": "simuladores/labirinto.html"
+  },
+  {
+   "slug": "curso-de-programacao",
+   "campo": "simulador",
+   "aula": "Aula 6 · Condições (se / senão)",
+   "depois": "simuladores/condicoes.html"
+  },
+  {
+   "slug": "curso-de-programacao",
+   "campo": "simulador",
+   "aula": "Aula 4 · Condições: if, elif e else",
+   "depois": "simuladores/condicoes.html"
+  },
+  {
+   "slug": "curso-de-programacao",
+   "campo": "simulador",
+   "aula": "Aula 6 · Laço for e range",
+   "depois": "simuladores/range.html"
+  },
+  {
+   "slug": "curso-de-programacao",
+   "campo": "simulador",
+   "aula": "Aula 2 · Listas e laços",
+   "depois": "simuladores/range.html"
+  },
+  {
+   "slug": "curso-de-programacao",
+   "campo": "simulador",
+   "aula": "Aula 2 · Saídas: LEDs, buzzer e display",
+   "depois": "simuladores/lei-de-ohm.html"
+  },
+  {
+   "slug": "curso-de-programacao",
+   "campo": "simulador",
+   "aula": "Aula 5 · Decisões com limiares",
+   "depois": "simuladores/ultrassonico.html"
+  }
+ ]
+}

@@ -196,8 +196,23 @@ function situacao_correcoes(string $cursoId, string $slug): array
     $textos = textos_do_curso($cursoId);
     $pend = [];
     $feitas = $editadas = 0;
+    $aulasPorTitulo = null;
     foreach (correcoes_de_texto($slug) as $c) {
         $campo = $c['campo'];
+        if ($campo === 'simulador') {
+            // simulador ligado a uma aula pelo título; só entra se a aula ainda não tem simulador
+            if ($aulasPorTitulo === null) {
+                $aulasPorTitulo = [];
+                foreach (todos('SELECT a.id, a.titulo, a.simulador_url FROM aulas a JOIN modulos m ON m.id = a.modulo_id WHERE m.curso_id = ?', [$cursoId]) as $a) $aulasPorTitulo[$a['titulo']][] = $a;
+            }
+            $achadas = $aulasPorTitulo[$c['aula'] ?? ''] ?? [];
+            if (count($achadas) !== 1) { $editadas++; continue; }
+            $atual = (string) $achadas[0]['simulador_url'];
+            if ($atual === '') $pend[] = ['simulador', $achadas[0]['id'], $c['depois']];
+            elseif ($atual === $c['depois']) $feitas++;
+            else $editadas++;
+            continue;
+        }
         if (!isset($textos[$campo])) continue;
         $id = array_search($c['antes'], $textos[$campo], true);
         if ($id !== false) $pend[] = [$campo, (string) $id, $c['depois']];
@@ -219,10 +234,11 @@ function acao_aplicar_correcoes(): void
             if ($campo === 'conteudo') q('UPDATE aulas SET conteudo = ? WHERE id = ?', [$texto, $id]);
             elseif ($campo === 'notas') q('UPDATE aula_notas SET texto = ? WHERE aula_id = ?', [$texto, $id]);
             elseif ($campo === 'enunciado') q('UPDATE exercicios SET enunciado = ? WHERE id = ?', [$texto, $id]);
+            elseif ($campo === 'simulador') q("UPDATE aulas SET simulador_url = ?, tipo = IF(tipo = 'TEXTO', 'SIMULADOR', tipo) WHERE id = ?", [$texto, $id]);
         }
     });
     $n = count($s['pendentes']);
     auditar($admin['id'], null, 'curso.textos_corrigidos', 'Curso', $curso['id'], ['corrigidos' => $n, 'mantidos' => $s['editadas']]);
-    voltar('ok', "$n texto(s) de {$curso['titulo']} corrigido(s)."
+    voltar('ok', "$n atualização(ões) aplicada(s) em {$curso['titulo']}."
         . ($s['editadas'] ? " {$s['editadas']} texto(s) que você já tinha editado ficaram como estavam." : ''), 'admin');
 }

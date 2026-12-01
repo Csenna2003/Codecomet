@@ -42,3 +42,4 @@ button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px s
 .aviso.alerta { background: var(--alerta-fundo); color: var(--alerta); }
 .aviso.ok { background: var(--ok-fundo); color: var(--ok); }
 .pequeno { font-size: 13px; color: var(--suave); }
+.sim > *, .painel > *, .caixa { min-width: 0; }

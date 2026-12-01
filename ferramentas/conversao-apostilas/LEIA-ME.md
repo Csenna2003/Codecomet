@@ -52,3 +52,14 @@ para separar, projeto do módulo sem título ou entregáveis), em vez de gerar c
   módulos 1 e 2.
 - **Curso de Programação:** 79 frases das notas do professor partidas ao meio pela quebra de linha do PDF.
 
+## Simuladores nas aulas
+
+Os conversores geram os pacotes sem simulador. Depois de converter, rode:
+
+```bash
+python3 simuladores.py ../../cursos/app/conteudo
+```
+
+Ele liga os simuladores da plataforma às aulas de Robótica e Programação (lista em `LIGACOES`) e grava
+`correcoes/2026-12-simuladores.json`, usado pelo botão **Atualizar textos** nos cursos já importados.
+

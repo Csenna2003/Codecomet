@@ -136,6 +136,29 @@
     });
   });
 
+  // Gráficos: balão com o valor ao passar o mouse, tocar ou focar com o teclado.
+  var dica = null;
+  function mostrarDica(alvo, x, y) {
+    if (!dica) { dica = document.createElement('div'); dica.className = 'dica-grafico'; dica.setAttribute('role', 'status'); document.body.appendChild(dica); }
+    dica.textContent = alvo.getAttribute('data-dica'); dica.hidden = false;
+    var w = dica.offsetWidth;
+    dica.style.left = Math.max(8, Math.min(window.innerWidth - w - 8, x - w / 2)) + 'px';
+    dica.style.top = Math.max(8, y - dica.offsetHeight - 12) + 'px';
+  }
+  document.addEventListener('pointermove', function (ev) {
+    var alvo = ev.target.closest && ev.target.closest('svg.grafico [data-dica]');
+    if (alvo) mostrarDica(alvo, ev.clientX, ev.clientY); else if (dica) dica.hidden = true;
+  });
+  document.addEventListener('focusin', function (ev) {
+    var alvo = ev.target.closest && ev.target.closest('svg.grafico [data-dica]');
+    if (alvo) { var r = alvo.getBoundingClientRect(); mostrarDica(alvo, r.left + r.width / 2, r.top + 10); } else if (dica) dica.hidden = true;
+  });
+  // Painel de dados: mostra as datas só quando o período é "Escolher datas".
+  var periodo = document.querySelector('[data-periodo]');
+  if (periodo) periodo.addEventListener('change', function () {
+    document.querySelectorAll('[data-datas]').forEach(function (el) { el.hidden = periodo.value !== 'outro'; });
+  });
+
   // QR Code do Pix, desenhado no próprio navegador (assets/qrcode.js).
   document.querySelectorAll('[data-qr]').forEach(function (el) {
     if (typeof qrcode !== 'function') return;

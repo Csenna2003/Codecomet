@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensor ultrassônico e decisões</title>
+<link rel="stylesheet" href="comum.css">
+<style>.codigo { font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; background: #1b2333; color: #e8eef7; padding: 8px 10px; border-radius: 8px; margin: 6px 0 0; white-space: pre; overflow-x: auto; }</style>
+</head>
+<body>
+<div class="sim">
+  <div class="palco" style="height:360px">
+    <canvas id="tela" aria-label="Robô com sensor ultrassônico diante de uma parede"></canvas>
+    <span class="dica-palco">Arraste a parede ou use o controle de distância</span>
+  </div>
+  <div class="painel">
+    <div class="caixa">
+      <h2>Mundo</h2>
+      <div class="campo"><label for="dist">Distância até a parede (cm)</label><input type="number" id="dist" min="3" max="150" step="1" value="60"><input type="range"></div>
+      <p style="margin:6px 0 0"><button type="button" class="cheio" id="andar">▶ Ligar o robô</button> <button type="button" id="reset">Recomeçar</button></p>
+    </div>
+    <div class="caixa">
+      <h2>Programa</h2>
+      <div class="campo"><label for="limiar">Limiar de parada (cm)</label><input type="number" id="limiar" min="0" max="100" step="1" value="5"><input type="range"></div>
+      <p class="codigo" id="codigo"></p>
+    </div>
+    <div class="caixa">
+      <h2>Leituras</h2>
+      <ul class="medidas" id="medidas"></ul>
+      <div class="campo" style="margin-top:6px"><label for="calc">Pelo tempo do eco, a distância é (cm)</label><input type="number" id="calc" step="0.1"></div>
+    </div>
+    <div class="caixa">
+      <h2>Desafios</h2>
+      <ol class="desafios" id="desafios"></ol>
+    </div>
+  </div>
+</div>
+<script src="comum.js"></script>
+<script>
+(function () {
+  var larg = 600, alt = 360, desafios, r = {}, rodando = false, ultimo = 0, robo = 0, bateu = false, parouEm = null, pulso = 0;
+  var dist = Sim.campo('dist', atualizar), limiar = Sim.campo('limiar', atualizar), calc = document.getElementById('calc');
+  calc.addEventListener('input', function () { desafios.verificar(); });
+  var ctx = Sim.canvas(document.getElementById('tela'), function (w, h) { larg = w; alt = h; desenhar(); });
+  var ultimaLeitura = -1;
+  document.getElementById('andar').addEventListener('click', function () { if (bateu || parouEm !== null) return; rodando = true; ultimaLeitura = -1; });
+  document.getElementById('reset').addEventListener('click', function () { rodando = false; robo = 0; bateu = false; parouEm = null; ultimaLeitura = -1; atualizar(); });
+  var eco0 = null;
+  function distancia() { return Math.max(0, dist.valor() - robo); }
+  function atualizar() {
+    var d = distancia(), eco = Math.round(d * 2 / 0.0343);
+    if (eco0 === null) eco0 = eco;
+    r = { d: d, eco: eco, lim: limiar.valor() };
+    document.getElementById('codigo').textContent =
+      'long eco = pulseIn(ECHO, HIGH);\nfloat cm = eco * 0.0343 / 2;\nif (cm < ' + r.lim + ') {\n  parar();\n} else {\n  andarParaFrente();\n}';
+    var ul = document.getElementById('medidas'); ul.innerHTML = '';
+    [['Tempo do eco', eco + ' µs'], ['Robô', bateu ? 'bateu na parede!' : parouEm !== null ? 'parado a ' + Math.round(parouEm) + ' cm' : rodando ? 'andando' : 'desligado']].forEach(function (l) {
+      var li = document.createElement('li'); li.innerHTML = '<span>' + l[0] + '</span><strong>' + l[1] + '</strong>'; ul.appendChild(li);
+    });
+    desenhar();
+    if (desafios) desafios.verificar();
+  }
+  function desenhar() {
+    if (!ctx || r.d === undefined) return;
+    ctx.clearRect(0, 0, larg, alt); ctx.fillStyle = '#fbfdff'; ctx.fillRect(0, 0, larg, alt);
+    var chao = alt - 70, esc = (larg - 120) / 160, xr = 40 + robo * esc, xp = 40 + dist.valor() * esc + 60;
+    ctx.fillStyle = '#c9d2dc'; ctx.fillRect(0, chao, larg, 6);
+    // régua
+    ctx.fillStyle = '#5b6578'; ctx.font = '11px system-ui';
+    for (var c = 0; c <= 150; c += 25) { var x = 100 + c * esc; ctx.fillRect(x, chao + 6, 1, 6); ctx.fillText(c + ' cm', x - 12, chao + 24); }
+    // parede
+    ctx.fillStyle = '#8b96a5'; ctx.fillRect(xp, chao - 150, 18, 150);
+    // robô
+    ctx.fillStyle = bateu ? '#d9534f' : '#2b8fd6'; ctx.fillRect(xr, chao - 46, 60, 34);
+    ctx.fillStyle = '#1b2333'; ctx.beginPath(); ctx.arc(xr + 14, chao - 8, 8, 0, 7); ctx.arc(xr + 46, chao - 8, 8, 0, 7); ctx.fill();
+    ctx.fillStyle = '#c0c8d2'; ctx.fillRect(xr + 56, chao - 44, 8, 10); ctx.fillRect(xr + 56, chao - 28, 8, 10);
+    // pulso
+    if (rodando || pulso > 0) {
+      var ida = (pulso % 1), xx = xr + 64 + (ida < 0.5 ? ida * 2 : (1 - ida) * 2) * (xp - xr - 64);
+      ctx.strokeStyle = 'rgba(0,112,184,.6)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(xx, chao - 34, 10, -0.6, 0.6); ctx.stroke();
+    }
+    // limiar
+    var xl = xp - r.lim * esc;
+    ctx.strokeStyle = '#f47230'; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(xl, chao - 160); ctx.lineTo(xl, chao); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#a34a12'; ctx.fillText('limiar ' + r.lim + ' cm', Math.max(4, xl - 70), chao - 164);
+  }
+  function animar(t) {
+    var dt = Math.min(50, t - ultimo); ultimo = t; pulso += dt / 600;
+    if (rodando) {
+      // o sensor lê a cada 4 cm andados; ao decidir parar, o robô ainda desliza 5 cm (inércia)
+      robo += 30 * dt / 1000;
+      if (robo - ultimaLeitura >= 4 || ultimaLeitura < 0) {
+        ultimaLeitura = robo;
+        if (distancia() < r.lim) {
+          robo += 5; rodando = false;
+          if (distancia() <= 0) { robo = dist.valor(); bateu = true; } else parouEm = distancia();
+        }
+      }
+      if (distancia() <= 0 && rodando) { robo = dist.valor(); rodando = false; bateu = true; }
+      atualizar();
+    }
+    desenhar(); requestAnimationFrame(animar);
+  }
+  var bateuAlgumaVez = false, ligouPerto = false;
+  desafios = Sim.desafios('desafios', [
+    { texto: 'Leia o <strong>tempo do eco</strong> e calcule a distância: cm = tempo × 0,0343 ÷ 2. Escreva o resultado (com 1 casa).',
+      teste: function () { var v = parseFloat(String(calc.value).replace(',', '.')); return !isNaN(v) && Math.abs(v - r.eco * 0.0343 / 2) <= 0.15; } },
+    { texto: 'Com o limiar de <strong>5 cm</strong>, ligue o robô. O que acontece?', teste: function () { if (bateu) bateuAlgumaVez = true; return bateuAlgumaVez; } },
+    { texto: 'Ajuste o limiar para o robô <strong>parar entre 15 e 25 cm</strong> da parede.', teste: function () { return parouEm !== null && parouEm >= 15 && parouEm <= 25; } },
+    { texto: 'Recomece com a parede a <strong>10 cm</strong> e limiar de <strong>20 cm</strong>, e ligue. O robô já começa "dentro" do limiar: ele para logo, mas ainda desliza um pouco. Anote no caderno por que isso acontece.',
+      teste: function () { return ligouPerto && parouEm !== null && parouEm < 10; } }
+  ], 'Parabéns! No robô de verdade, faça várias leituras e use a média: o sensor às vezes erra.');
+  document.getElementById('andar').addEventListener('click', function () { if (dist.valor() === 10 && limiar.valor() >= 20 && robo === 0) ligouPerto = true; });
+  atualizar(); requestAnimationFrame(animar);
+})();
+</script>
+</body>
+</html>

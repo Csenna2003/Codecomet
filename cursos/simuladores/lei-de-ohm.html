@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LED, resistor e Lei de Ohm</title>
+<link rel="stylesheet" href="comum.css">
+</head>
+<body>
+<div class="sim">
+  <div class="palco" style="height:380px">
+    <canvas id="tela" aria-label="Circuito com fonte, resistor e LED"></canvas>
+    <span class="dica-palco">Corrente = (tensão da fonte − tensão do LED) ÷ resistência</span>
+  </div>
+  <div class="painel">
+    <div class="caixa">
+      <h2>Circuito</h2>
+      <div class="campo"><label for="fonte">Fonte</label><select id="fonte"><option value="3.3">3,3 V (ESP32)</option><option value="5" selected>5 V (Arduino)</option><option value="9">9 V (bateria)</option></select></div>
+      <div class="campo"><label for="led">Cor do LED</label><select id="led"><option value="2.0">Vermelho (2,0 V)</option><option value="2.2">Verde (2,2 V)</option><option value="3.0">Azul (3,0 V)</option><option value="3.1">Branco (3,1 V)</option></select></div>
+      <div class="campo"><label for="res">Resistor</label><select id="res"></select></div>
+    </div>
+    <div class="caixa">
+      <h2>Medidas</h2>
+      <ul class="medidas" id="medidas"></ul>
+      <p style="margin:8px 0 0">LED: <span class="selo" id="selo"></span></p>
+    </div>
+    <div class="caixa">
+      <h2>Desafios</h2>
+      <ol class="desafios" id="desafios"></ol>
+      <div id="leitura" hidden style="margin-top:8px">
+        <p class="pequeno" style="margin:0 0 4px">Qual é o valor do resistor com as faixas desenhadas no canto do circuito?</p>
+        <div class="campo"><label for="valor">Valor (Ω)</label><input type="number" id="valor" min="0" step="1"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="comum.js"></script>
+<script>
+(function () {
+  var VALORES = [0, 22, 33, 47, 68, 100, 150, 220, 330, 470, 680, 1000, 2200, 4700, 10000];
+  var CORES = ['#111', '#7a4a1e', '#d12', '#f60', '#fc0', '#1a1', '#24c', '#a3c', '#888', '#fff'];
+  var NOMES_COR = ['preto', 'marrom', 'vermelho', 'laranja', 'amarelo', 'verde', 'azul', 'violeta', 'cinza', 'branco'];
+  var CORLED = { '2.0': '#ff2a2a', '2.2': '#22dd55', '3.0': '#3a7bff', '3.1': '#ffffff' };
+  var res = document.getElementById('res'), fonte = document.getElementById('fonte'), led = document.getElementById('led'), valor = document.getElementById('valor');
+  VALORES.forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v === 0 ? 'Sem resistor (fio direto)' : rotulo(v); res.appendChild(o); });
+  res.value = '1000';
+  var misterio = [100, 150, 330, 470, 680, 2200, 4700][Math.floor(Math.random() * 7)];
+  var larg = 600, alt = 380, r = {}, desafios, viuQueimar = false;
+  var ctx = Sim.canvas(document.getElementById('tela'), function (w, h) { larg = w; alt = h; desenhar(); });
+  [fonte, led, res].forEach(function (el) { el.addEventListener('change', atualizar); });
+  valor.addEventListener('input', function () { desafios.verificar(); });
+
+  function rotulo(v) { return v >= 1000 ? Sim.num(v / 1000, v % 1000 ? 1 : 0).replace(',0', '') + ' kΩ' : v + ' Ω'; }
+  function faixas(v) { var s = String(v), d1 = +s[0], d2 = +(s[1] || 0), mult = s.length - 2; return [d1, d2, Math.max(0, mult)]; }
+  function atualizar() {
+    var V = +fonte.value, Vf = +led.value, R = +res.value;
+    var sobra = V - Vf, I = sobra <= 0 ? 0 : (R === 0 ? 999 : sobra / R * 1000);
+    var estado = sobra <= 0 ? ['apagado (a fonte não chega na tensão do LED)', 'alerta'] : I > 30 ? ['queimou! corrente alta demais', 'erro'] : I > 20 ? ['muito forte: vai durar pouco', 'alerta'] : I < 1 ? ['quase apagado', 'alerta'] : ['aceso, corrente segura', 'ok'];
+    if (I > 30) viuQueimar = true;
+    r = { V: V, Vf: Vf, R: R, I: I, estado: estado, P: R ? Math.pow(I / 1000, 2) * R : 0 };
+    var ul = document.getElementById('medidas'); ul.innerHTML = '';
+    [['Tensão no resistor', Sim.num(Math.max(0, sobra), 1) + ' V'], ['Corrente', R === 0 && sobra > 0 ? 'altíssima' : Sim.num(I, 1) + ' mA'], ['Potência no resistor', Sim.num(r.P * 1000, 0) + ' mW']].forEach(function (l) {
+      var li = document.createElement('li'); li.innerHTML = '<span>' + l[0] + '</span><strong>' + l[1] + '</strong>'; ul.appendChild(li);
+    });
+    var selo = document.getElementById('selo'); selo.textContent = estado[0]; selo.className = 'selo ' + estado[1];
+    document.getElementById('leitura').hidden = !(desafios && desafios.feitos()[3]);
+    desenhar();
+    if (desafios) desafios.verificar();
+  }
+  function resistor(x, y, w, h, v) {
+    ctx.fillStyle = '#e8d3a6'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, h / 2) : ctx.rect(x, y, w, h); ctx.fill();
+    faixas(v).forEach(function (d, i) { ctx.fillStyle = CORES[d]; ctx.fillRect(x + w * (0.22 + i * 0.16), y, w * 0.08, h); });
+    ctx.fillStyle = '#c9a227'; ctx.fillRect(x + w * 0.78, y, w * 0.08, h); // tolerância (dourado)
+  }
+  function desenhar() {
+    if (!ctx || !r.V) return;
+    ctx.clearRect(0, 0, larg, alt); ctx.fillStyle = '#fbfdff'; ctx.fillRect(0, 0, larg, alt);
+    var x0 = larg * 0.12, x1 = larg * 0.82, y0 = alt * 0.25, y1 = alt * 0.75;
+    ctx.strokeStyle = r.I > 30 ? '#d33' : '#333'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.lineTo(x1, y1); ctx.lineTo(x0, y1); ctx.stroke();
+    // fonte
+    ctx.fillStyle = '#fbfdff'; ctx.fillRect(x0 - 20, (y0 + y1) / 2 - 28, 40, 56);
+    ctx.fillStyle = '#333'; ctx.fillRect(x0 - 18, (y0 + y1) / 2 - 10, 36, 4); ctx.fillRect(x0 - 10, (y0 + y1) / 2 + 6, 20, 4);
+    ctx.font = '600 13px system-ui'; ctx.fillText(Sim.num(r.V, 1) + ' V', x0 + 26, (y0 + y1) / 2 + 4);
+    // resistor
+    var rx = (x0 + x1) / 2 - 50;
+    if (r.R > 0) { ctx.fillStyle = '#fbfdff'; ctx.fillRect(rx - 4, y0 - 14, 108, 28); resistor(rx, y0 - 11, 100, 22, r.R); ctx.fillStyle = '#1b2333'; ctx.textAlign = 'center'; ctx.fillText(rotulo(r.R), rx + 50, y0 - 20); ctx.textAlign = 'start'; }
+    else { ctx.fillStyle = '#a3261d'; ctx.textAlign = 'center'; ctx.fillText('sem resistor!', rx + 50, y0 - 18); ctx.textAlign = 'start'; }
+    // LED
+    var lx = x1, ly = (y0 + y1) / 2, brilho = r.I > 30 ? 0 : Math.min(1, r.I / 20);
+    if (brilho > 0) { var g = ctx.createRadialGradient(lx, ly, 4, lx, ly, 70 * brilho + 10); g.addColorStop(0, CORLED[led.value]); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(lx, ly, 70 * brilho + 10, 0, 2 * Math.PI); ctx.fill(); }
+    ctx.fillStyle = r.I > 30 ? '#555' : CORLED[led.value]; ctx.strokeStyle = '#333'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(lx - 16, ly - 14); ctx.lineTo(lx + 16, ly - 14); ctx.lineTo(lx, ly + 12); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(lx - 16, ly + 14); ctx.lineTo(lx + 16, ly + 14); ctx.stroke();
+    if (r.I > 30) { ctx.fillStyle = '#a3261d'; ctx.font = '600 13px system-ui'; ctx.fillText('💥 queimou', lx + 22, ly + 4); }
+    // resistor misterioso
+    if (desafios && desafios.feitos()[3]) { ctx.fillStyle = '#5b6578'; ctx.font = '12px system-ui'; ctx.fillText('Resistor misterioso:', 12, 18); resistor(12, 26, 110, 22, misterio); }
+    // seta de corrente
+    if (r.I > 0 && r.I <= 30) { ctx.fillStyle = '#0070b8'; ctx.font = '600 13px system-ui'; ctx.fillText('→ ' + Sim.num(r.I, 1) + ' mA', (x0 + x1) / 2 - 30, y1 + 22); }
+  }
+  desafios = Sim.desafios('desafios', [
+    { texto: 'Escolha <strong>Sem resistor</strong> e veja o que acontece com o LED. Depois volte a colocar um resistor.', teste: function () { return viuQueimar && r.R > 0; } },
+    { texto: 'LED <strong>vermelho</strong> no Arduino (<strong>5 V</strong>): escolha um resistor que deixe a corrente entre <strong>10 e 20 mA</strong>.', teste: function () { return r.V === 5 && led.value === '2.0' && r.I >= 10 && r.I <= 20; } },
+    { texto: 'LED <strong>azul</strong> no ESP32 (<strong>3,3 V</strong>): sobra pouca tensão. Ache um resistor que dê <strong>entre 4 e 15 mA</strong>.', teste: function () { return r.V === 3.3 && led.value === '3.0' && r.I >= 4 && r.I <= 15; } },
+    { texto: 'Com a <strong>bateria de 9 V</strong> e LED vermelho, deixe a corrente <strong>abaixo de 20 mA</strong> com o <strong>menor</strong> resistor possível.', teste: function () { return r.V === 9 && led.value === '2.0' && r.I <= 20 && r.R === 470; } },
+    { texto: 'Leia as <strong>faixas de cor</strong> do resistor misterioso e escreva o valor em ohms.', teste: function () { return +valor.value === misterio; } }
+  ], 'Parabéns! Agora monte o circuito de verdade (ou no Tinkercad/Wokwi) e confira com o multímetro.');
+  atualizar();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robô no labirinto: sequência e repetição</title>
+<link rel="stylesheet" href="comum.css">
+<style>
+  .blocos { display: flex; flex-wrap: wrap; gap: 6px; }
+  .blocos button { font-weight: 600; }
+  .b-mov { border-color: #257de0; color: #1b5fb0; }
+  .b-rep { border-color: #f2a600; color: #8a5a00; }
+  .programa { list-style: none; margin: 8px 0 0; padding: 8px; min-height: 90px; background: var(--fundo); border-radius: 8px; font: 14px/1.7 ui-monospace, Menlo, Consolas, monospace; }
+  .programa li.ativo { background: #ffe9a8; border-radius: 4px; }
+  .fases { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fases button.atual { background: var(--primaria); color: #fff; }
+</style>
+</head>
+<body>
+<div class="sim">
+  <div>
+    <div class="palco" style="height:380px"><canvas id="tela" aria-label="Labirinto com o robô e o objetivo"></canvas></div>
+    <div class="caixa" style="margin-top:12px">
+      <h2>Fases</h2>
+      <div class="fases" id="fases"></div>
+      <p class="pequeno" id="missao" style="margin:8px 0 0"></p>
+    </div>
+  </div>
+  <div class="painel">
+    <div class="caixa">
+      <h2>Blocos</h2>
+      <div class="blocos">
+        <button type="button" class="b-mov" data-cmd="F">⬆ Avançar</button>
+        <button type="button" class="b-mov" data-cmd="L">↶ Virar à esquerda</button>
+        <button type="button" class="b-mov" data-cmd="R">↷ Virar à direita</button>
+        <button type="button" class="b-rep" data-cmd="REP">🔁 Repetir</button>
+        <button type="button" class="b-rep" data-cmd="FIM">Fim do repetir</button>
+      </div>
+      <div class="campo" style="margin-top:6px"><label for="vezes">Vezes no próximo "Repetir"</label><input type="number" id="vezes" min="2" max="9" step="1" value="4"></div>
+      <ol class="programa" id="programa" aria-label="Programa"></ol>
+      <p style="margin:6px 0 0;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="cheio" id="rodar">▶ Rodar</button><button type="button" id="desfazer">Apagar último</button><button type="button" id="limpar">Limpar</button></p>
+      <p class="aviso" id="aviso" hidden></p>
+    </div>
+    <div class="caixa">
+      <h2>Desafios</h2>
+      <ol class="desafios" id="desafios"></ol>
+    </div>
+  </div>
+</div>
+<script src="comum.js"></script>
+<script>
+(function () {
+  var N = 6;
+  function paredesFora(caminho) { var ok = {}; caminho.forEach(function (c) { ok[c] = 1; }); var p = []; for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) if (!ok[x + ',' + y]) p.push(x + ',' + y); return p; }
+  var FASES = [
+    { nome: 'Em frente', missao: 'Leve o robô até a estrela.', ini: [0, 2, 0], alvo: [3, 2], paredes: ['0,1', '1,1', '2,1', '3,1', '0,3', '1,3', '2,3', '3,3', '4,2'], limite: 99 },
+    { nome: 'A esquina', missao: 'Vire na hora certa para chegar à estrela.', ini: [0, 4, 0], alvo: [3, 1], paredes: ['0,3', '1,3', '2,3', '2,2', '2,1', '4,4', '4,3', '4,2', '4,1', '3,0'], limite: 99 },
+    { nome: 'Quadrado', missao: 'Passe pelas 4 bandeiras e volte ao começo usando no máximo 5 blocos (use o Repetir!).', ini: [1, 1, 0], bandeiras: ['4,1', '4,4', '1,4', '1,1'], paredes: ['2,2', '3,2', '2,3', '3,3'], limite: 5 },
+    { nome: 'Escada', missao: 'Suba a escada até a estrela com no máximo 5 blocos.', ini: [0, 5, 0], alvo: [5, 0],
+      paredes: paredesFora(['0,5', '1,5', '1,4', '2,4', '2,3', '3,3', '3,2', '4,2', '4,1', '5,1', '5,0']), limite: 5 }
+  ];
+  var fase = 0, prog = [], robo = null, visitadas = {}, rodando = false, feitas = [false, false, false, false], larg = 600, alt = 380, ativa = -1, resultado = null, desafios;
+  var ctx = Sim.canvas(document.getElementById('tela'), function (w, h) { larg = w; alt = h; desenhar(); });
+  var aviso = document.getElementById('aviso');
+
+  function reiniciarRobo() { var f = FASES[fase]; robo = { x: f.ini[0], y: f.ini[1], d: f.ini[2], bateu: false }; visitadas = {}; visitadas[robo.x + ',' + robo.y] = 1; ativa = -1; resultado = null; }
+  function trocarFase(i) { fase = i; prog = []; reiniciarRobo(); mostrar(); }
+  function blocos() { return prog.filter(function (c) { return c.t !== 'FIM'; }).length; }
+  function mostrar() {
+    var fs = document.getElementById('fases'); fs.innerHTML = '';
+    FASES.forEach(function (f, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = (feitas[i] ? '✓ ' : '') + (i + 1) + '. ' + f.nome; if (i === fase) b.className = 'atual'; b.onclick = function () { if (!rodando) trocarFase(i); }; fs.appendChild(b); });
+    var f = FASES[fase];
+    document.getElementById('missao').textContent = f.missao + (f.limite < 99 ? ' Blocos usados: ' + blocos() + ' de ' + f.limite + '.' : '');
+    var ul = document.getElementById('programa'); ul.innerHTML = ''; var nivel = 0;
+    prog.forEach(function (c, i) {
+      if (c.t === 'FIM') nivel = Math.max(0, nivel - 1);
+      var li = document.createElement('li'); li.style.paddingLeft = (nivel * 18 + 4) + 'px';
+      li.textContent = { F: 'avançar()', L: 'virar_esquerda()', R: 'virar_direita()', REP: 'repetir ' + c.n + ' vezes:', FIM: 'fim' }[c.t];
+      if (i === ativa) li.className = 'ativo';
+      ul.appendChild(li);
+      if (c.t === 'REP') nivel++;
+    });
+    if (!prog.length) ul.innerHTML = '<li class="pequeno">Clique nos blocos para montar o programa.</li>';
+    desenhar(); Sim.avisarAltura();
+    if (desafios) desafios.verificar();
+  }
+  function expandir() {
+    // devolve a lista de passos [{t, i}] ou um erro de estrutura
+    var pilha = [[]], reps = [];
+    for (var i = 0; i < prog.length; i++) {
+      var c = prog[i];
+      if (c.t === 'REP') { pilha.push([]); reps.push(c.n); }
+      else if (c.t === 'FIM') {
+        if (pilha.length < 2) return { erro: 'Há um "Fim do repetir" sem um "Repetir" antes.' };
+        var corpo = pilha.pop(), n = reps.pop(), top = pilha[pilha.length - 1];
+        for (var k = 0; k < n; k++) Array.prototype.push.apply(top, corpo);
+      } else pilha[pilha.length - 1].push({ t: c.t, i: i });
+    }
+    if (pilha.length > 1) return { erro: 'Falta fechar um "Repetir" com "Fim do repetir".' };
+    return { passos: pilha[0] };
+  }
+  function parede(x, y) { return x < 0 || y < 0 || x >= N || y >= N || FASES[fase].paredes.indexOf(x + ',' + y) >= 0; }
+  function venceu() {
+    var f = FASES[fase];
+    if (f.bandeiras) return f.bandeiras.every(function (b) { return visitadas[b]; }) && robo.x === f.ini[0] && robo.y === f.ini[1];
+    return robo.x === f.alvo[0] && robo.y === f.alvo[1];
+  }
+  function rodar() {
+    if (rodando) return;
+    var e = expandir();
+    if (e.erro) { aviso.hidden = false; aviso.className = 'aviso erro'; aviso.textContent = e.erro; return; }
+    var f = FASES[fase];
+    if (blocos() > f.limite) { aviso.hidden = false; aviso.className = 'aviso alerta'; aviso.textContent = 'Use no máximo ' + f.limite + ' blocos nesta fase. Dica: o que se repete pode ficar dentro de um Repetir.'; return; }
+    aviso.hidden = true; reiniciarRobo(); rodando = true;
+    var k = 0;
+    (function passo() {
+      if (k >= e.passos.length || robo.bateu) {
+        rodando = false; ativa = -1;
+        resultado = robo.bateu ? 'bateu' : venceu() ? 'ok' : 'faltou';
+        if (resultado === 'ok') feitas[fase] = true;
+        aviso.hidden = false; aviso.className = 'aviso ' + (resultado === 'ok' ? 'ok' : 'erro');
+        aviso.textContent = resultado === 'ok' ? 'Conseguiu! 🎉' : resultado === 'bateu' ? 'O robô bateu na parede. Confira a ordem dos blocos.' : 'O programa terminou, mas o robô não chegou ao objetivo.';
+        mostrar(); return;
+      }
+      var p = e.passos[k++]; ativa = p.i;
+      if (p.t === 'L') robo.d = (robo.d + 3) % 4;
+      else if (p.t === 'R') robo.d = (robo.d + 1) % 4;
+      else { var dx = [1, 0, -1, 0][robo.d], dy = [0, 1, 0, -1][robo.d]; if (parede(robo.x + dx, robo.y + dy)) robo.bateu = true; else { robo.x += dx; robo.y += dy; visitadas[robo.x + ',' + robo.y] = 1; } }
+      mostrar(); setTimeout(passo, 320);
+    })();
+  }
+  function desenhar() {
+    if (!ctx || !robo) return;
+    ctx.clearRect(0, 0, larg, alt); ctx.fillStyle = '#fbfdff'; ctx.fillRect(0, 0, larg, alt);
+    var t = Math.min((larg - 20) / N, (alt - 20) / N), ox = (larg - t * N) / 2, oy = (alt - t * N) / 2, f = FASES[fase];
+    for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
+      ctx.fillStyle = parede(x, y) ? '#8b96a5' : (visitadas[x + ',' + y] ? '#e3f0fb' : '#fff');
+      ctx.fillRect(ox + x * t + 1, oy + y * t + 1, t - 2, t - 2);
+    }
+    ctx.font = Math.round(t * 0.5) + 'px system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (f.alvo) ctx.fillText('⭐', ox + (f.alvo[0] + 0.5) * t, oy + (f.alvo[1] + 0.5) * t);
+    (f.bandeiras || []).forEach(function (b) { var p = b.split(','); ctx.globalAlpha = visitadas[b] ? 0.35 : 1; ctx.fillText('🚩', ox + (+p[0] + 0.5) * t, oy + (+p[1] + 0.5) * t); ctx.globalAlpha = 1; });
+    // robô (triângulo apontando para a direção)
+    var cx = ox + (robo.x + 0.5) * t, cy = oy + (robo.y + 0.5) * t, a = [0, Math.PI / 2, Math.PI, -Math.PI / 2][robo.d];
+    ctx.save(); ctx.translate(cx, cy); ctx.rotate(a);
+    ctx.fillStyle = robo.bateu ? '#d9534f' : '#0070b8'; ctx.beginPath(); ctx.moveTo(t * 0.32, 0); ctx.lineTo(-t * 0.26, -t * 0.26); ctx.lineTo(-t * 0.26, t * 0.26); ctx.closePath(); ctx.fill();
+    ctx.restore(); ctx.textAlign = 'start'; ctx.textBaseline = 'alphabetic';
+  }
+  document.querySelectorAll('[data-cmd]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (rodando || prog.length >= 30) return;
+      var c = { t: b.dataset.cmd };
+      if (c.t === 'REP') c.n = Math.max(2, Math.min(9, +document.getElementById('vezes').value || 2));
+      prog.push(c); aviso.hidden = true; reiniciarRobo(); mostrar();
+    });
+  });
+  document.getElementById('rodar').addEventListener('click', rodar);
+  document.getElementById('desfazer').addEventListener('click', function () { if (!rodando) { prog.pop(); reiniciarRobo(); mostrar(); } });
+  document.getElementById('limpar').addEventListener('click', function () { if (!rodando) { prog = []; reiniciarRobo(); mostrar(); } });
+  desafios = Sim.desafios('desafios', FASES.map(function (f, i) {
+    return { texto: 'Fase ' + (i + 1) + ': <strong>' + f.nome + '</strong>' + (f.limite < 99 ? ' (até ' + f.limite + ' blocos)' : ''), teste: function () { return feitas[i]; } };
+  }), 'Parabéns! Você usou sequência e repetição, as bases de qualquer programa.');
+  trocarFase(0);
+})();
+</script>
+</body>
+</html>

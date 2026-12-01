@@ -121,9 +121,33 @@ versão nova**. Ele só aparece enquanto o curso **não tem alunos, vendas nem l
 são mantidos, mas edições feitas nas aulas desse curso são substituídas. Com alunos, a troca não é
 oferecida, para não perder o progresso de ninguém.
 
+## Painel de dados (acompanhamento de tudo)
+
+Em **Administração → 📈 Painel de dados** você vê, num lugar só, todos os cursos, escolas, alunos de
+venda direta e alunos particulares. Filtre por **período** (30 dias, 90 dias, 12 meses, desde o início
+ou datas escolhidas), **curso** e **alunos** (todos, uma escola, venda direta ou particulares).
+
+- **Números:** alunos matriculados e ativos, novas matrículas, aulas concluídas, projetos enviados e
+  aprovados, nota média, certificados, matrículas paradas, vendas pagas, aulas particulares (e horas) e
+  quanto delas o responsável confirmou.
+- **Gráficos:** aulas concluídas, projetos enviados, novas matrículas por origem e aulas particulares,
+  por semana (ou por mês em períodos longos), o funil dos alunos e as horas por professor. Passe o mouse
+  (ou toque) numa barra para ver o número; "Ver em tabela" mostra os mesmos dados em tabela.
+- **Tabelas:** por curso, por escola (com mensalidade e situação financeira), por professor das aulas
+  particulares e a lista de quem precisa de atenção (sem começar ou parado há 14 dias ou mais).
+- **Planilhas para análise:** *Alunos × cursos* (uma linha por aluno em cada curso), *Atividades*
+  (cada aula, projeto, correção, certificado e aula particular com data e hora), *Aulas particulares* e
+  *Vendas*. Abrem no Excel e no Google Planilhas, com os mesmos filtros da tela.
+
+Só o administrador abre o painel geral. A coordenação de cada escola continua com o **Relatório de
+progresso** da própria escola.
+
+Horas de aula particular contam só aulas com chegada e saída registradas e até 8 horas de duração; aulas
+esquecidas "abertas" aparecem como "Sem horário de saída válido" na tabela de professores.
+
 ## Simuladores da plataforma
 
-O curso de Modelagem 3D tem 8 simuladores próprios, que funcionam dentro da aula, no computador e no
+A plataforma tem 14 simuladores próprios. Os 8 do curso de Modelagem 3D, que funcionam dentro da aula, no computador e no
 celular, sem conta em outro site. Cada um tem desafios que se corrigem sozinhos:
 
 | Simulador | Onde está |
@@ -136,6 +160,21 @@ celular, sem conta em outro site. Cada um tem desafios que se corrigem sozinhos:
 | Suportes e posição de impressão | Módulo 3, Aula 5 |
 | Suporte de celular: vai tombar? | Módulo 4, Aula 2 |
 | Caixa paramétrica | Módulo 5, Aula 5 |
+
+Os cursos de Robótica e de Programação ganharam outros 6:
+
+| Simulador | Onde está |
+|---|---|
+| LED, resistor e Lei de Ohm | Robótica M1 (Componentes) e M2 (Lei de Ohm); Programação M5 (Saídas) |
+| PWM: brilho do LED e velocidade do motor | Robótica M2 (Saída PWM) |
+| Sensor ultrassônico e decisões | Robótica M3 (Sensor ultrassônico); Programação M5 (Decisões com limiares) |
+| Robô no labirinto: sequência e repetição | Robótica M1 e Programação M1 (Sequência e Repetição) |
+| Condições: se, senão se, senão | Robótica M1 (Condição); Programação M1 e M2 (if, elif, else) |
+| Laço for e range | Programação M2 (Laço for e range) e M3 (Listas e laços) |
+
+Nos cursos que você já importou, os simuladores entram pelo botão **Atualizar textos** de cada curso
+(em **Administração → Cursos prontos**). Ele só coloca simulador em aula que ainda não tem um; não muda
+progresso, entregas nem textos editados por você.
 
 Eles ficam na pasta `cursos/simuladores/`. Ao editar qualquer aula (de qualquer curso), o campo
 **Simulador** sugere esses 8 simuladores; também continua aceitando links do Tinkercad e do Wokwi.

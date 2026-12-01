@@ -60,10 +60,13 @@
     function verificar() {
       // Só o desafio atual é corrigido: assim o aluno faz um de cada vez, na ordem.
       var atual = feitos.indexOf(false);
-      if (atual >= 0) {
-        try { if (itens[atual].teste()) feitos[atual] = true; } catch (e) { /* estado incompleto */ }
+      // se a mesma ação cumpre também o próximo desafio, ele é marcado em seguida
+      while (atual >= 0) {
+        var passou = false;
+        try { passou = itens[atual].teste(); } catch (e) { /* estado incompleto */ }
+        if (!passou) break;
+        feitos[atual] = true; atual = feitos.indexOf(false);
       }
-      atual = feitos.indexOf(false);
       lis.forEach(function (li, i) {
         li.classList.toggle('feito', feitos[i]);
         li.classList.toggle('atual', i === atual);

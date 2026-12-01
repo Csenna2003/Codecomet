@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PWM: brilho do LED e velocidade do motor</title>
+<link rel="stylesheet" href="comum.css">
+<style>.codigo { font: 14px ui-monospace, Menlo, Consolas, monospace; background: #1b2333; color: #e8eef7; padding: 8px 10px; border-radius: 8px; margin: 6px 0 0; }</style>
+</head>
+<body>
+<div class="sim">
+  <div class="palco" style="height:400px">
+    <canvas id="tela" aria-label="Onda PWM, LED e motor"></canvas>
+    <span class="dica-palco">O pino liga e desliga muito rápido (cerca de 490 vezes por segundo). O que muda é quanto tempo ele fica ligado.</span>
+  </div>
+  <div class="painel">
+    <div class="caixa">
+      <h2>Programa</h2>
+      <div class="campo"><label for="pwm">Valor do analogWrite (0 a 255)</label><input type="number" id="pwm" min="0" max="255" step="1" value="200"><input type="range"></div>
+      <p class="codigo" id="codigo"></p>
+      <div class="campo" style="margin-top:8px"><label for="carga">Ligado no pino</label><select id="carga"><option value="led">LED</option><option value="motor">Motor (com ponte H)</option></select></div>
+    </div>
+    <div class="caixa">
+      <h2>Medidas</h2>
+      <ul class="medidas" id="medidas"></ul>
+    </div>
+    <div class="caixa">
+      <h2>Desafios</h2>
+      <ol class="desafios" id="desafios"></ol>
+    </div>
+  </div>
+</div>
+<script src="comum.js"></script>
+<script>
+(function () {
+  var larg = 600, alt = 400, r = {}, desafios, giro = 0, ultimo = 0;
+  var pwm = Sim.campo('pwm', atualizar), carga = document.getElementById('carga');
+  carga.addEventListener('change', atualizar);
+  var ctx = Sim.canvas(document.getElementById('tela'), function (w, h) { larg = w; alt = h; desenhar(); });
+  function atualizar() {
+    var v = Math.max(0, Math.min(255, Math.round(pwm.valor())));
+    r = { v: v, ciclo: v / 255, media: 5 * v / 255 };
+    document.getElementById('codigo').textContent = 'analogWrite(' + (carga.value === 'led' ? '9' : 'ENA') + ', ' + v + ');';
+    var ul = document.getElementById('medidas'); ul.innerHTML = '';
+    [['Tempo ligado (ciclo de trabalho)', Math.round(r.ciclo * 100) + '%'], ['Tensão média no pino', Sim.num(r.media, 2) + ' V'],
+     [carga.value === 'led' ? 'Brilho aparente' : 'Velocidade do motor', carga.value === 'led' ? Math.round(r.ciclo * 100) + '%' : (r.media < 1.5 ? 'parado (força insuficiente)' : Math.round((r.media - 1.5) / 3.5 * 100) + '% da máxima')]].forEach(function (l) {
+      var li = document.createElement('li'); li.innerHTML = '<span>' + l[0] + '</span><strong>' + l[1] + '</strong>'; ul.appendChild(li);
+    });
+    if (desafios) desafios.verificar();
+  }
+  function desenhar() {
+    if (!ctx || r.v === undefined) return;
+    ctx.clearRect(0, 0, larg, alt); ctx.fillStyle = '#fbfdff'; ctx.fillRect(0, 0, larg, alt);
+    // onda
+    var x0 = 50, w = larg - 70, top = 40, h = 110, periodos = 4, p = w / periodos;
+    ctx.strokeStyle = '#dde8f3'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, top + h); ctx.lineTo(x0 + w, top + h); ctx.moveTo(x0, top); ctx.lineTo(x0 + w, top); ctx.stroke();
+    ctx.fillStyle = '#5b6578'; ctx.font = '12px system-ui'; ctx.fillText('5 V', 14, top + 4); ctx.fillText('0 V', 14, top + h + 4);
+    ctx.strokeStyle = '#257de0'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x0, top + h);
+    for (var i = 0; i < periodos; i++) {
+      var a = x0 + i * p, b = a + p * r.ciclo;
+      if (r.ciclo > 0) { ctx.lineTo(a, top); ctx.lineTo(b, top); }
+      ctx.lineTo(b, top + h); ctx.lineTo(a + p, top + h);
+    }
+    ctx.stroke();
+    var ym = top + h - h * r.ciclo;
+    ctx.strokeStyle = '#f47230'; ctx.setLineDash([6, 4]); ctx.beginPath(); ctx.moveTo(x0, ym); ctx.lineTo(x0 + w, ym); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = '#a34a12'; ctx.fillText('média ' + Sim.num(r.media, 2) + ' V', x0 + w - 90, ym - 6);
+    // carga
+    var cy = top + h + 120, cx = larg / 2;
+    if (carga.value === 'led') {
+      var g = ctx.createRadialGradient(cx, cy, 5, cx, cy, 90); g.addColorStop(0, 'rgba(255,40,40,' + (0.15 + 0.85 * r.ciclo) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, 90, 0, 2 * Math.PI); ctx.fill();
+      ctx.fillStyle = 'rgb(' + Math.round(120 + 135 * r.ciclo) + ',30,30)'; ctx.beginPath(); ctx.arc(cx, cy, 24, 0, 2 * Math.PI); ctx.fill();
+    } else {
+      ctx.fillStyle = '#c9d2dc'; ctx.beginPath(); ctx.arc(cx, cy, 60, 0, 2 * Math.PI); ctx.fill();
+      ctx.strokeStyle = '#1b2333'; ctx.lineWidth = 4;
+      for (var k = 0; k < 4; k++) { var t = giro + k * Math.PI / 2; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + 55 * Math.cos(t), cy + 55 * Math.sin(t)); ctx.stroke(); }
+      ctx.fillStyle = '#1b2333'; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, 2 * Math.PI); ctx.fill();
+    }
+  }
+  function animar(t) {
+    var dt = Math.min(50, t - ultimo); ultimo = t;
+    if (carga.value === 'motor' && r.media >= 1.5) giro += dt / 1000 * (r.media - 1.5) / 3.5 * 12;
+    desenhar(); requestAnimationFrame(animar);
+  }
+  desafios = Sim.desafios('desafios', [
+    { texto: 'Deixe o LED com <strong>metade do brilho</strong> (o pino ligado 50% do tempo).', teste: function () { return carga.value === 'led' && (r.v === 127 || r.v === 128); } },
+    { texto: 'Brilho de <strong>25%</strong>: qual valor de analogWrite?', teste: function () { return carga.value === 'led' && (r.v === 63 || r.v === 64); } },
+    { texto: 'Troque para o <strong>motor</strong> e descubra o <strong>menor valor</strong> que ainda faz ele girar.', teste: function () { return carga.value === 'motor' && r.media >= 1.5 && 5 * (r.v - 1) / 255 < 1.5; } },
+    { texto: 'Motor com <strong>3 V de média</strong> (para um motor de 3 V num Arduino de 5 V): qual valor?', teste: function () { return carga.value === 'motor' && Math.abs(r.media - 3) <= 0.02; } }
+  ], 'Parabéns! No Arduino, analogWrite só funciona nos pinos com ~ (3, 5, 6, 9, 10 e 11 no Uno).');
+  atualizar(); requestAnimationFrame(animar);
+})();
+</script>
+</body>
+</html>

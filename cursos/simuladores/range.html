@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laço for e range</title>
+<link rel="stylesheet" href="comum.css">
+<style>
+  .codigo { font: 15px/1.8 ui-monospace, Menlo, Consolas, monospace; background: #1b2333; color: #e8eef7; padding: 10px 12px; border-radius: 10px; margin: 0; overflow-x: auto; }
+  .codigo input { font: inherit; width: 3.2em; background: #2b3448; color: #fff; border: 1px solid #56627a; border-radius: 5px; padding: 1px 4px; text-align: center; }
+  .codigo .k { color: #ffb86b; }
+  .saida { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; min-height: 34px; }
+  .saida span { font: 600 15px ui-monospace, Menlo, Consolas, monospace; background: #e3f0fb; color: #0b4c80; border-radius: 6px; padding: 4px 9px; }
+  .alvo span { background: var(--fundo); color: var(--suave); }
+</style>
+</head>
+<body>
+<div class="sim">
+  <div class="painel">
+    <div class="caixa">
+      <h2>Programa em Python</h2>
+      <pre class="codigo"><span class="k">for</span> i <span class="k">in</span> range(<input id="ini" type="number" value="1" aria-label="início">, <input id="fim" type="number" value="4" aria-label="fim">, <input id="passo" type="number" value="1" aria-label="passo">):
+    print(i)</pre>
+      <p class="pequeno" style="margin:6px 0 0">range(início, fim, passo): começa no <strong>início</strong>, anda de <strong>passo</strong> em passo e <strong>para antes</strong> de chegar ao fim.</p>
+    </div>
+    <div class="caixa">
+      <h2>Saída</h2>
+      <div class="saida" id="saida" aria-live="polite"></div>
+      <p class="pequeno" id="info" style="margin:6px 0 0"></p>
+    </div>
+  </div>
+  <div class="painel">
+    <div class="caixa">
+      <h2>Desafio atual: faça a saída ficar assim</h2>
+      <div class="saida alvo" id="alvo"></div>
+    </div>
+    <div class="caixa">
+      <h2>Desafios</h2>
+      <ol class="desafios" id="desafios"></ol>
+    </div>
+  </div>
+</div>
+<script src="comum.js"></script>
+<script>
+(function () {
+  var ALVOS = [[0, 1, 2, 3, 4], [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [2, 4, 6, 8, 10, 12, 14, 16, 18, 20], [10, 9, 8, 7, 6, 5, 4, 3, 2, 1], [0, 5, 10, 15, 20, 25, 30]];
+  var feitos = [], saida = [], desafios;
+  function gerar(a, b, c) {
+    var r = [];
+    if (c === 0) return { erro: 'O passo não pode ser 0: o laço nunca terminaria (o Python dá erro).' };
+    for (var i = a; c > 0 ? i < b : i > b; i += c) { r.push(i); if (r.length > 60) return { lista: r, muitos: true }; }
+    return { lista: r };
+  }
+  function atualizar() {
+    var a = parseInt(document.getElementById('ini').value, 10), b = parseInt(document.getElementById('fim').value, 10), c = parseInt(document.getElementById('passo').value, 10);
+    var el = document.getElementById('saida'), info = document.getElementById('info'); el.innerHTML = '';
+    if ([a, b, c].some(isNaN)) { info.textContent = 'Preencha os três números (inteiros).'; return; }
+    var g = gerar(a, b, c);
+    if (g.erro) { info.textContent = g.erro; saida = []; }
+    else {
+      saida = g.lista;
+      g.lista.forEach(function (v) { var s = document.createElement('span'); s.textContent = v; el.appendChild(s); });
+      info.textContent = g.lista.length ? 'O laço repetiu ' + g.lista.length + (g.lista.length === 1 ? ' vez.' : ' vezes.') + (g.muitos ? ' (mostrando só o começo)' : '') : 'Nenhuma repetição: com esse passo, o início já passou do fim.';
+    }
+    var atual = feitos.indexOf(false); if (atual < 0) atual = ALVOS.length - 1;
+    ALVOS.forEach(function (al, i) { if (!feitos[i] && i === atual && JSON.stringify(al) === JSON.stringify(saida)) feitos[i] = true; });
+    var prox = feitos.indexOf(false), alvo = document.getElementById('alvo'); alvo.innerHTML = '';
+    (ALVOS[prox < 0 ? ALVOS.length - 1 : prox]).forEach(function (v) { var s = document.createElement('span'); s.textContent = v; alvo.appendChild(s); });
+    if (desafios) desafios.verificar();
+  }
+  ALVOS.forEach(function () { feitos.push(false); });
+  ['ini', 'fim', 'passo'].forEach(function (id) { document.getElementById(id).addEventListener('input', atualizar); });
+  var nomes = ['0 a 4 (como range(5))', '1 a 10', 'pares de 2 a 20', 'contagem regressiva de 10 a 1', 'de 5 em 5, de 0 a 30'];
+  desafios = Sim.desafios('desafios', ALVOS.map(function (al, i) { return { texto: 'Saída: <strong>' + nomes[i] + '</strong>', teste: function () { return feitos[i]; } }; }),
+    'Parabéns! Lembre: o fim do range nunca aparece na saída.');
+  atualizar();
+})();
+</script>
+</body>
+</html>
