@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tartaruga que desenha: blocos e repetição</title>
+<link rel="stylesheet" href="comum.css">
+<style>
+  .blocos { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .bloco { font-weight: 700; font-size: 14px; color: #fff; border: 0; border-radius: 10px; padding: 9px 8px; text-align: left; cursor: pointer; }
+  .b-mov { background: #4c97ff; } .b-ctl { background: #ffab19; } .b-caneta { background: #0fbd8c; }
+  .bloco:focus-visible { outline: 3px solid #1b2333; }
+  .num { width: 4.2em; padding: 4px; border: 1px solid var(--borda); border-radius: 6px; font: inherit; }
+  .programa { list-style: none; margin: 8px 0 0; padding: 6px; min-height: 90px; background: var(--fundo); border-radius: 10px; display: flex; flex-direction: column; gap: 4px; }
+  .programa li { color: #fff; font-weight: 700; font-size: 14px; border-radius: 8px; padding: 6px 10px; }
+  .programa li.ativo { outline: 3px solid #1b2333; }
+  .metas { display: flex; gap: 6px; flex-wrap: wrap; }
+  .metas button.atual { background: var(--primaria); color: #fff; }
+</style>
+</head>
+<body>
+<div class="sim">
+  <div>
+    <div class="palco" style="height:400px"><canvas id="tela" aria-label="Área de desenho da tartaruga"></canvas></div>
+    <div class="caixa" style="margin-top:12px">
+      <h2>Desenhe</h2>
+      <div class="metas" id="metas"></div>
+      <p class="pequeno" id="meta" style="margin:8px 0 0"></p>
+    </div>
+  </div>
+  <div class="painel">
+    <div class="caixa">
+      <h2>Blocos</h2>
+      <div class="campo"><label for="n">Número do bloco (passos, graus ou vezes)</label><input class="num" type="number" id="n" min="1" max="360" value="100"></div>
+      <div class="blocos">
+        <button type="button" class="bloco b-mov" data-cmd="A">🐢 andar</button>
+        <button type="button" class="bloco b-mov" data-cmd="D">↷ virar à direita</button>
+        <button type="button" class="bloco b-mov" data-cmd="E">↶ virar à esquerda</button>
+        <button type="button" class="bloco b-caneta" data-cmd="C">🎨 trocar a cor</button>
+        <button type="button" class="bloco b-ctl" data-cmd="R">🔁 repetir</button>
+        <button type="button" class="bloco b-ctl" data-cmd="F">fim do repetir</button>
+      </div>
+      <ol class="programa" id="programa" aria-label="Programa"></ol>
+      <p style="margin:6px 0 0;display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="cheio" id="rodar">▶ Rodar</button><button type="button" id="desfazer">Apagar último</button><button type="button" id="limpar">Limpar</button></p>
+      <p class="aviso" id="aviso" hidden></p>
+    </div>
+    <div class="caixa">
+      <h2>Desafios</h2>
+      <ol class="desafios" id="desafios"></ol>
+    </div>
+  </div>
+</div>
+<script src="comum.js"></script>
+<script>
+(function () {
+  // Metas: o desenho certo é gerado por um programa-modelo; o da criança precisa desenhar os mesmos traços.
+  var METAS = [
+    { nome: 'Linha', texto: 'Faça a tartaruga desenhar uma linha de 100 passos.', modelo: [['A', 100]], limite: 99 },
+    { nome: 'Quadrado', texto: 'Desenhe um quadrado com lados de 100 passos.', modelo: [['A', 100], ['D', 90], ['A', 100], ['D', 90], ['A', 100], ['D', 90], ['A', 100], ['D', 90]], limite: 99 },
+    { nome: 'Quadrado esperto', texto: 'Desenhe o mesmo quadrado usando no máximo 3 blocos (use o repetir!).', modelo: [['A', 100], ['D', 90], ['A', 100], ['D', 90], ['A', 100], ['D', 90], ['A', 100], ['D', 90]], limite: 3 },
+    { nome: 'Triângulo', texto: 'Desenhe um triângulo com lados de 100 passos. Dica: a tartaruga vira 120 graus em cada canto.', modelo: [['A', 100], ['D', 120], ['A', 100], ['D', 120], ['A', 100], ['D', 120]], limite: 99 },
+    { nome: 'Estrela', texto: 'Desenhe uma estrela de 5 pontas com lados de 150 passos, com no máximo 4 blocos (dá para trocar a cor em cada ponta!). Dica: vire 144 graus.', modelo: [['A', 150], ['D', 144], ['A', 150], ['D', 144], ['A', 150], ['D', 144], ['A', 150], ['D', 144], ['A', 150], ['D', 144]], limite: 4 }
+  ];
+  var CORES = ['#e6007e', '#4c97ff', '#0fbd8c', '#ff8c1a', '#9966ff'];
+  var meta = 0, prog = [], tracos = [], tart = null, rodando = false, ativa = -1, feitas = METAS.map(function () { return false; }), larg = 600, alt = 400, desafios;
+  var aviso = document.getElementById('aviso');
+  var ctx = Sim.canvas(document.getElementById('tela'), function (w, h) { larg = w; alt = h; desenhar(); });
+
+  function inicio() { tart = { x: 0, y: 0, ang: 0, cor: 0 }; tracos = []; ativa = -1; }
+  function blocos() { return prog.filter(function (c) { return c.t !== 'F'; }).length; }
+  function expandir(lista) {
+    var pilha = [[]], reps = [];
+    for (var i = 0; i < lista.length; i++) {
+      var c = lista[i];
+      if (c.t === 'R') { pilha.push([]); reps.push(c.n); }
+      else if (c.t === 'F') { if (pilha.length < 2) return { erro: 'Tem um "fim do repetir" sem um "repetir" antes.' }; var corpo = pilha.pop(), n = reps.pop(), top = pilha[pilha.length - 1]; for (var k = 0; k < n; k++) Array.prototype.push.apply(top, corpo); }
+      else pilha[pilha.length - 1].push({ t: c.t, n: c.n, i: i });
+    }
+    if (pilha.length > 1) return { erro: 'Falta um "fim do repetir".' };
+    return { passos: pilha[0] };
+  }
+  function executar(passo, t, lista) {
+    if (passo.t === 'A') { var r = t.ang * Math.PI / 180, nx = t.x + passo.n * Math.cos(r), ny = t.y + passo.n * Math.sin(r); lista.push([t.x, t.y, nx, ny, t.cor]); t.x = nx; t.y = ny; }
+    else if (passo.t === 'D') t.ang = (t.ang + passo.n) % 360;
+    else if (passo.t === 'E') t.ang = (t.ang - passo.n + 360) % 360;
+    else if (passo.t === 'C') t.cor = (t.cor + 1) % CORES.length;
+  }
+  function chave(s) {
+    var a = [Math.round(s[0]), Math.round(s[1])], b = [Math.round(s[2]), Math.round(s[3])];
+    var p = a[0] < b[0] || (a[0] === b[0] && a[1] <= b[1]) ? [a, b] : [b, a];
+    return p[0].join(',') + '-' + p[1].join(',');
+  }
+  function conjunto(lista) { var s = {}; lista.forEach(function (t) { if (Math.hypot(t[2] - t[0], t[3] - t[1]) > 0.5) s[chave(t)] = 1; }); return Object.keys(s).sort().join('|'); }
+  function alvo(i) { var t = { x: 0, y: 0, ang: 0, cor: 0 }, l = []; METAS[i].modelo.forEach(function (p) { executar({ t: p[0], n: p[1] }, t, l); }); return l; }
+
+  function mostrar() {
+    var ms = document.getElementById('metas'); ms.innerHTML = '';
+    METAS.forEach(function (m, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = (feitas[i] ? '⭐ ' : '') + m.nome; if (i === meta) b.className = 'atual'; b.onclick = function () { if (!rodando) { meta = i; prog = []; inicio(); mostrar(); } }; ms.appendChild(b); });
+    var m = METAS[meta];
+    document.getElementById('meta').textContent = m.texto + (m.limite < 99 ? ' Blocos usados: ' + blocos() + ' de ' + m.limite + '.' : '');
+    var ul = document.getElementById('programa'); ul.innerHTML = ''; var nivel = 0;
+    prog.forEach(function (c, i) {
+      if (c.t === 'F') nivel = Math.max(0, nivel - 1);
+      var li = document.createElement('li');
+      li.style.marginLeft = (nivel * 22) + 'px';
+      li.style.background = { A: '#4c97ff', D: '#4c97ff', E: '#4c97ff', C: '#0fbd8c', R: '#ffab19', F: '#ffab19' }[c.t];
+      li.textContent = { A: '🐢 andar ' + c.n + ' passos', D: '↷ virar ' + c.n + '° à direita', E: '↶ virar ' + c.n + '° à esquerda', C: '🎨 trocar a cor', R: '🔁 repetir ' + c.n + ' vezes', F: 'fim do repetir' }[c.t];
+      if (i === ativa) li.className = 'ativo';
+      ul.appendChild(li);
+      if (c.t === 'R') nivel++;
+    });
+    if (!prog.length) ul.innerHTML = '<li style="color:var(--suave);font-weight:400">Clique nos blocos para montar o programa.</li>';
+    desenhar(); Sim.avisarAltura();
+    if (desafios) desafios.verificar();
+  }
+  function desenhar() {
+    if (!ctx || !tart) return;
+    ctx.clearRect(0, 0, larg, alt); ctx.fillStyle = '#fbfdff'; ctx.fillRect(0, 0, larg, alt);
+    var esc = Math.min(larg, alt) / 360, ox = larg / 2 - 60 * esc, oy = alt / 2 + 40 * esc;
+    var P = function (x, y) { return [ox + x * esc, oy + y * esc]; };
+    // modelo em cinza claro
+    ctx.setLineDash([6, 6]); ctx.strokeStyle = '#c9d2dc'; ctx.lineWidth = 3;
+    alvo(meta).forEach(function (s) { var a = P(s[0], s[1]), b = P(s[2], s[3]); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); });
+    ctx.setLineDash([]); ctx.lineWidth = 4; ctx.lineCap = 'round';
+    tracos.forEach(function (s) { var a = P(s[0], s[1]), b = P(s[2], s[3]); ctx.strokeStyle = CORES[s[4]]; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); });
+    var c = P(tart.x, tart.y);
+    ctx.save(); ctx.translate(c[0], c[1]); ctx.rotate(tart.ang * Math.PI / 180);
+    ctx.fillStyle = '#2e9e4f'; ctx.beginPath(); ctx.ellipse(0, 0, 13, 10, 0, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillStyle = '#7ccf8a'; ctx.beginPath(); ctx.arc(15, 0, 6, 0, 2 * Math.PI); ctx.fill();
+    ctx.restore();
+  }
+  function rodar() {
+    if (rodando) return;
+    var e = expandir(prog), m = METAS[meta];
+    if (e.erro) { aviso.hidden = false; aviso.className = 'aviso erro'; aviso.textContent = e.erro; return; }
+    if (blocos() > m.limite) { aviso.hidden = false; aviso.className = 'aviso alerta'; aviso.textContent = 'Use no máximo ' + m.limite + ' blocos. O que se repete pode ir dentro do repetir!'; return; }
+    if (e.passos.length > 400) { aviso.hidden = false; aviso.className = 'aviso alerta'; aviso.textContent = 'Programa grande demais. Diminua o número de repetições.'; return; }
+    aviso.hidden = true; inicio(); rodando = true; var k = 0;
+    (function passo() {
+      if (k >= e.passos.length) {
+        rodando = false; ativa = -1;
+        var certo = conjunto(tracos) === conjunto(alvo(meta));
+        // o mesmo desenho também vale para as metas com o mesmo modelo e regra mais fácil
+        if (certo) METAS.forEach(function (m2, i) { if (JSON.stringify(m2.modelo) === JSON.stringify(m.modelo) && m2.limite >= m.limite) feitas[i] = true; });
+        aviso.hidden = false; aviso.className = 'aviso ' + (certo ? 'ok' : 'alerta');
+        aviso.textContent = certo ? 'Muito bem! Desenho certinho! ⭐' : 'Quase! Compare o seu desenho com o tracejado cinza e mude os números ou a ordem dos blocos.';
+        mostrar(); return;
+      }
+      var p = e.passos[k++]; ativa = p.i; executar(p, tart, tracos); mostrar(); setTimeout(passo, 220);
+    })();
+  }
+  document.querySelectorAll('[data-cmd]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (rodando || prog.length >= 40) return;
+      var c = { t: b.dataset.cmd }, n = Math.max(1, Math.min(360, Math.round(+document.getElementById('n').value || 1)));
+      if (c.t === 'A' || c.t === 'D' || c.t === 'E') c.n = n;
+      if (c.t === 'R') c.n = Math.min(20, n);
+      prog.push(c); aviso.hidden = true; inicio(); mostrar();
+    });
+  });
+  document.getElementById('rodar').addEventListener('click', rodar);
+  document.getElementById('desfazer').addEventListener('click', function () { if (!rodando) { prog.pop(); inicio(); mostrar(); } });
+  document.getElementById('limpar').addEventListener('click', function () { if (!rodando) { prog = []; inicio(); mostrar(); } });
+  desafios = Sim.desafios('desafios', METAS.map(function (m, i) { return { texto: '<strong>' + m.nome + '</strong>' + (m.limite < 99 ? ' (até ' + m.limite + ' blocos)' : ''), teste: function () { return feitas[i]; } }; }),
+    'Parabéns, você é um(a) programador(a)! Invente agora o seu próprio desenho.');
+  inicio(); mostrar();
+})();
+</script>
+</body>
+</html>

@@ -109,11 +109,12 @@ Clique no nome do aluno no painel da escola, nas correções ou nas aulas partic
 e-mail em **Administração**. Mostra cada curso aula por aula (com a data de conclusão), as entregas e notas,
 os certificados e todas as aulas particulares. O aluno vê o próprio em **Meu painel → Meu acompanhamento**.
 
-## Seus cursos prontos (Robótica, Programação, Formação Maker e Modelagem 3D)
+## Seus cursos prontos (Robótica, Programação, Formação Maker, Modelagem 3D e Programação para crianças)
 
 Em **Administração → Cursos prontos da Adoro Robótica** aparecem os cursos prontos. Os três primeiros foram montados a partir das suas
 apostilas do Google Drive; o de Modelagem 3D foi escrito para a plataforma, seguindo a sequência
-do seu material (Tinkercad e depois Fusion 360):
+do seu material (Tinkercad e depois Fusion 360), e o de Programação para crianças (7 a 11 anos) também:
+começa sem computador, passa pela programação em blocos e termina com um jogo no Scratch.
 
 | Curso | Módulos | Aulas | Carga |
 |---|---|---|---|
@@ -121,6 +122,7 @@ do seu material (Tinkercad e depois Fusion 360):
 | Curso de Programação | 6 | 78 | 72h |
 | Formação Maker (Currículo de 70 horas) | 6 | 60 | 70h |
 | Modelagem 3D: do Tinkercad ao Fusion 360 | 6 | 51 | 54h |
+| Programação para crianças: dos blocos aos jogos | 5 | 39 | 35h |
 
 Clique em **Importar curso**. Ele entra como **rascunho**, com preço zero: revise, defina o preço e o
 status **Publicado** em **Editar conteúdo**. Cada módulo termina com um projeto que o aluno entrega e o
@@ -165,7 +167,7 @@ esquecidas "abertas" aparecem como "Sem horário de saída válido" na tabela de
 
 ## Simuladores da plataforma
 
-A plataforma tem 14 simuladores próprios. Os 8 do curso de Modelagem 3D, que funcionam dentro da aula, no computador e no
+A plataforma tem 15 simuladores próprios. Os 8 do curso de Modelagem 3D, que funcionam dentro da aula, no computador e no
 celular, sem conta em outro site. Cada um tem desafios que se corrigem sozinhos:
 
 | Simulador | Onde está |
@@ -190,12 +192,16 @@ Os cursos de Robótica e de Programação ganharam outros 6:
 | Condições: se, senão se, senão | Robótica M1 (Condição); Programação M1 e M2 (if, elif, else) |
 | Laço for e range | Programação M2 (Laço for e range) e M3 (Listas e laços) |
 
+O curso de Programação para crianças usa o **Robô no labirinto** (Módulo 2, Aulas 1 e 2), o novo
+**Tartaruga que desenha** (blocos coloridos que desenham linha, quadrado, triângulo e estrela; Módulo 2,
+Aulas 3 e 4) e o de **Condições** (Módulo 4, Aula 2, como curiosidade para os maiores).
+
 Nos cursos que você já importou, os simuladores entram pelo botão **Atualizar textos** de cada curso
 (em **Administração → Cursos prontos**). Ele só coloca simulador em aula que ainda não tem um; não muda
 progresso, entregas nem textos editados por você.
 
 Eles ficam na pasta `cursos/simuladores/`. Ao editar qualquer aula (de qualquer curso), o campo
-**Simulador** sugere esses 8 simuladores; também continua aceitando links do Tinkercad e do Wokwi.
+**Simulador** sugere todos os simuladores da plataforma; também continua aceitando links do Tinkercad e do Wokwi.
 
 ## Editar aulas pela tela
 

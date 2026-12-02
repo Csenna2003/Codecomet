@@ -1,0 +1,603 @@
+{
+ "slug": "programacao-para-criancas",
+ "titulo": "Programação para crianças: dos blocos aos jogos",
+ "descricao": "Curso de programação para crianças de 7 a 11 anos que começa sem computador e com programação em blocos: algoritmos, sequência, repetição e depuração com simuladores do labirinto e da tartaruga, depois o Scratch (personagens, eventos, condições, variáveis) e um jogo criado pela própria criança. Para 5 a 7 anos, o ScratchJr (tablet) é uma boa porta de entrada.",
+ "nivel": "INICIANTE",
+ "versao": 1,
+ "carga_horaria": 35,
+ "modulos": [
+  {
+   "titulo": "Pensando como programador (sem computador)",
+   "aulas": [
+    {
+     "titulo": "Boas-vindas ao Módulo 1",
+     "tipo": "TEXTO",
+     "conteudo": "Olá, futuro programador! Neste curso você vai aprender a mandar o computador fazer o que você quer: primeiro com o corpo e com papel, depois montando **blocos coloridos**, e no fim criando o **seu próprio jogo**. Cada aula tem um desafio, uma explicação, uma atividade mão na massa e, em algumas, um **simulador** com desafios que se corrigem sozinhos.\n\n## O que você vai aprender\n\n- Entender que programar é dar instruções em uma ordem certinha.\n\n- Criar algoritmos para coisas do dia a dia.\n\n- Encontrar e consertar erros (depurar) sem medo de errar.\n\n- Descobrir padrões que se repetem.\n\n- Trabalhar em dupla, dando e seguindo instruções.\n\n## Materiais\n\n- Papel, lápis e lápis de cor\n\n- Fita crepe (para o chão)\n\n- Cartões de setas (o professor imprime)\n\n- Caderno de bordo\n\n## Combinados de segurança\n\n- Errar faz parte: todo programador conserta erros o tempo todo.\n\n- Respeite o colega: quem segue as instruções faz exatamente o que foi dito.\n\n- Brincadeiras de \"robô humano\" só andando, sem correr.\n\n## Projeto do módulo\n\n**Meu algoritmo do dia a dia:** Cada criança escolhe uma tarefa (escovar os dentes, fazer um sanduíche, arrumar a mochila), escreve o algoritmo em passos numerados, testa com alguém da família e conserta o que der errado. Entrega: foto do algoritmo e um vídeo curto (ou foto) da pessoa seguindo os passos.",
+     "notas": "",
+     "duracao_min": 10
+    },
+    {
+     "titulo": "Aula 1 · O que é programar?",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 7 a 11 · Turma toda · Sem computador\n\n[[Desafio · 5 min]] Um robô de brinquedo está parado na sua frente. Como você faria ele pegar uma bola do outro lado da sala?\n\n## Conceito · 10 min\n\n**Programar** é dar instruções para uma máquina. O computador é muito rápido, mas não adivinha nada: ele faz **exatamente** o que mandamos, na **ordem** em que mandamos.\n\nProgramas estão em todo lugar: no videogame, no celular, no micro-ondas, no semáforo e nos robôs. Por trás de cada um, alguém escreveu as instruções.\n\nUma lista de instruções em ordem para resolver um problema se chama **algoritmo**. Uma receita de bolo é um algoritmo!\n\n[[Ideia-chave]] Computador não adivinha: ele segue as instruções exatamente, uma de cada vez, na ordem.\n\n## Vocabulário\n\n- **Programar:** Dar instruções para uma máquina.\n\n- **Algoritmo:** Lista de passos em ordem para resolver um problema.\n\n- **Instrução:** Uma ordem, como \"ande um passo\".\n\n- **Programador:** Quem escreve as instruções.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Uma bola ou bichinho de pelúcia\n\n- Fita crepe\n\n- Caderno de bordo (1 por criança)\n\n1. **Robô humano:** Um colega é o \"robô\" e fica de costas para a bola. Ele só faz o que mandarem.\n\n2. **Instruções simples:** A turma dá comandos: \"ande 1 passo\", \"vire para a direita\", \"abaixe\", \"pegue\".\n\n3. **Robô obediente demais:** O robô faz exatamente o que ouviu, mesmo que esteja errado (sem adivinhar!).\n\n4. **Escrevam juntos:** No quadro, escrevam o algoritmo que funcionou, com os passos numerados.\n\n5. **Troquem os papéis:** Outra criança vira robô, com a bola em outro lugar.\n\n[[Resultado esperado]] O \"robô humano\" pega a bola seguindo uma lista de passos numerados escrita pela turma.\n\n## E se não funcionar?\n\n- **O robô foi para o lado errado:** A instrução ficou confusa. Diga exatamente: \"vire para a SUA direita\".\n\n- **Faltou um passo:** Encontre onde o robô parou e acrescente a instrução que faltou.\n\n[[Dica]] Programadores falam \"bug\" para um erro no programa. Achar e consertar bugs é parte da diversão!\n\n## Caderno de bordo · 5 min\n\nDesenhe o robô humano e escreva 3 instruções que você deu para ele.\n\n[[Desafio extra]] Escreva um algoritmo para o robô dar a volta numa cadeira e voltar ao lugar.",
+     "notas": "**Preparação:** Marque o chão com fita crepe e escolha crianças confortáveis para serem \"robôs\" (ninguém é obrigado).\n\n**O que observar:**\n\n- Crianças que \"ajudam\" o robô a adivinhar: reforce que o robô só faz o que ouviu.\n\n- Turmas agitadas: um robô por vez e comandos dados por um \"programador\" escolhido.\n\n**Respostas esperadas:**\n\n- Desafio: com instruções curtas e em ordem: ande, vire, ande, abaixe, pegue.\n\n**Adaptação:**\n\n- 6 a 7 anos: use cartões de setas desenhadas em vez de palavras.",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Aula 2 · Algoritmos do dia a dia",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 7 a 11 · Duplas · Sem computador\n\n[[Desafio · 5 min]] Se você explicar como fazer um sanduíche para um robô que nunca viu um, o que pode dar errado?\n\n## Conceito · 10 min\n\nTudo o que fazemos tem passos: escovar os dentes, se vestir, fazer um sanduíche. Escrever esses passos em ordem é criar um **algoritmo**.\n\nUm bom algoritmo é **claro** (sem dúvidas), **completo** (sem pular passos) e está na **ordem certa**. Calçar o tênis antes da meia não funciona!\n\nQuando um algoritmo não funciona, a gente **testa**, descobre o erro e **conserta**.\n\n[[Regra]] Um bom algoritmo é claro, completo e está na ordem certa.\n\n## Vocabulário\n\n- **Sequência:** Instruções uma depois da outra, na ordem.\n\n- **Testar:** Fazer seguindo o algoritmo para ver se funciona.\n\n- **Passo:** Cada instrução do algoritmo.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Papel e lápis\n\n- Cartões com os passos de \"escovar os dentes\" embaralhados (o professor prepara)\n\n- Caderno de bordo (1 por criança)\n\n1. **Cartões embaralhados:** Coloquem os cartões de \"escovar os dentes\" na ordem certa.\n\n2. **Confiram:** Leiam em voz alta: falta algum passo? Algum está fora do lugar?\n\n3. **Escolham uma tarefa:** Fazer um sanduíche, arrumar a mochila ou regar a planta.\n\n4. **Escrevam o algoritmo:** Numerem os passos (1, 2, 3...).\n\n5. **Troquem com outra dupla:** A outra dupla finge ser um robô e segue os passos exatamente como estão escritos.\n\n[[Resultado esperado]] Um algoritmo com passos numerados que outra dupla consegue seguir sem fazer perguntas.\n\n## E se não funcionar?\n\n- **A outra dupla ficou com dúvida:** O passo não está claro. Escreva com mais detalhes.\n\n- **Deu tudo errado no meio:** Algum passo está fora da ordem. Troque de lugar e teste de novo.\n\n[[Dica]] Use palavras de ação no começo de cada passo: pegue, abra, coloque, feche.\n\n## Caderno de bordo · 5 min\n\nCopie o algoritmo da dupla e marque o passo que precisou ser consertado.\n\n[[Desafio extra]] Faça o algoritmo da sua manhã, do acordar até chegar na escola.",
+     "notas": "**Preparação:** Prepare os cartões embaralhados (6 a 8 passos) e algumas opções de tarefas.\n\n**O que observar:**\n\n- Algoritmos curtos demais (\"faça o sanduíche\"): peça os detalhes.\n\n**Respostas esperadas:**\n\n- Desafio: o robô não sabe abrir o pão, passar a manteiga etc.; cada detalhe precisa virar um passo.",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Aula 3 · Setas e caminhos: programando no papel",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 7 a 11 · Duplas · Papel quadriculado\n\n[[Desafio · 5 min]] Como levar um personagem de um quadradinho até o tesouro usando só setas?\n\n## Conceito · 10 min\n\nNo computador, muitas vezes damos ordens com **comandos curtos**, como setas: ⬆ (para frente), ↶ (vira à esquerda), ↷ (vira à direita).\n\nUm caminho é uma **sequência** de comandos. Se trocar a ordem, o personagem vai para outro lugar.\n\nQuando o caminho fica longo, a gente percebe **padrões**: partes que se repetem.\n\n[[Ideia-chave]] A ordem das setas muda tudo: a mesma lista em outra ordem leva para outro lugar.\n\n## Vocabulário\n\n- **Comando:** Uma ordem curta, como uma seta.\n\n- **Grade:** Papel dividido em quadradinhos.\n\n- **Padrão:** Algo que se repete.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Papel quadriculado (grade 6 × 6)\n\n- Lápis de cor\n\n- Cartões de setas\n\n- Caderno de bordo (1 por criança)\n\n1. **Monte o mapa:** Na grade, desenhe o personagem, o tesouro e alguns \"muros\".\n\n2. **Escreva o programa:** Com setas, escreva o caminho até o tesouro.\n\n3. **Troque o mapa:** Dê o mapa e o programa para o colega seguir com o dedo.\n\n4. **Depure:** Se ele bateu num muro, achem juntos a seta errada e consertem.\n\n5. **Ache padrões:** Circulem as partes que se repetem no programa.\n\n[[Resultado esperado]] Um mapa com tesouro e um programa de setas que leva até ele sem bater nos muros.\n\n## E se não funcionar?\n\n- **Confundi esquerda e direita:** Gire o papel ou o corpo junto com o personagem.\n\n- **O caminho ficou enorme:** Procure um caminho mais curto ou partes repetidas.\n\n[[Dica]] Desenhe o personagem com uma \"frente\" (um nariz ou uma setinha) para saber para onde ele olha.\n\n## Caderno de bordo · 5 min\n\nCole o mapa e o programa e escreva quantos comandos você usou.\n\n[[Desafio extra]] Crie um mapa mais difícil, com 2 tesouros, e desafie a família.",
+     "notas": "**Preparação:** Imprima grades 6 × 6 e cartões de setas. Esta aula prepara o simulador do labirinto do Módulo 2.\n\n**O que observar:**\n\n- Crianças que esquecem que \"virar\" não sai do lugar: mostre com o próprio corpo.\n\n**Respostas esperadas:**\n\n- Desafio: uma sequência de setas (frente, vira, frente...).",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Aula 4 · Repetição: padrões que se repetem",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 7 a 11 · Turma toda · Sem computador\n\n[[Desafio · 5 min]] Se uma dança tem o mesmo passo 10 vezes, precisa escrever o passo 10 vezes?\n\n## Conceito · 10 min\n\nQuando algo se repete, podemos dizer **\"repita 10 vezes\"** em vez de escrever 10 vezes. Isso é uma **repetição** (ou **laço**).\n\nRepetições deixam o programa **mais curto** e mais fácil de entender e de consertar.\n\nMúsicas, danças, desenhos e até a escova de dentes (vai e volta, vai e volta) têm repetições.\n\n[[Ideia-chave]] O que se repete pode ficar dentro de um \"repita\".\n\n## Vocabulário\n\n- **Repetição (laço):** Fazer as mesmas instruções várias vezes.\n\n- **Repita N vezes:** Comando que repete as instruções de dentro.\n\n- **Padrão:** Sequência que aparece de novo e de novo.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Música animada\n\n- Papel e lápis de cor\n\n- Caderno de bordo (1 por criança)\n\n1. **Dança programada:** O professor mostra uma dança: palma, palma, pulo... e a turma escreve o \"programa\".\n\n2. **Encurte:** Reescrevam usando \"repita 3 vezes: palma, palma, pulo\".\n\n3. **Crie a sua dança:** Cada dupla cria uma dança com um repita.\n\n4. **Apresentem:** A turma segue o programa da dupla.\n\n5. **Desenho com padrão:** Desenhe uma faixa com um padrão de cores repetido (azul, vermelho, azul, vermelho...).\n\n[[Resultado esperado]] Uma dança escrita com \"repita\" e um desenho com padrão de cores.\n\n## E se não funcionar?\n\n- **A dança não bate com a música:** Contem quantas vezes o passo aparece e ajustem o número do repita.\n\n- **Esqueceram o que fica dentro:** Circulem as instruções que ficam dentro do repita.\n\n[[Dica]] Desenhe uma \"caixa\" em volta das instruções que ficam dentro do repita.\n\n## Caderno de bordo · 5 min\n\nEscreva o programa da sua dança e desenhe o padrão.\n\n[[Desafio extra]] Ache 3 repetições na sua casa (escada, azulejos, música).",
+     "notas": "**Preparação:** Escolha uma música curta. A dança deve ter 3 ou 4 movimentos fáceis.\n\n**O que observar:**\n\n- Crianças que repetem tudo, até o que não se repete: mostre o que fica fora do repita.\n\n**Respostas esperadas:**\n\n- Desafio: não; basta escrever uma vez e dizer quantas vezes repetir.",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Aula 5 · Caçando bugs: depuração",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 7 a 11 · Duplas · Sem computador\n\n[[Desafio · 5 min]] Este algoritmo tem um erro: \"1. Coloque a meia. 2. Calce o tênis. 3. Amarre o cadarço. 4. Tire a meia.\" Qual é?\n\n## Conceito · 10 min\n\nUm erro no programa se chama **bug** (inseto, em inglês). Achar e consertar bugs é **depurar**.\n\nPara depurar: siga o programa **passo a passo**, encontre **onde** deu errado, descubra **por quê** e **conserte**. Depois, teste de novo!\n\nBugs mais comuns: passo na ordem errada, passo faltando, passo sobrando ou número errado.\n\n[[Regra]] Depurar é seguir passo a passo até achar o erro, consertar e testar de novo.\n\n## Vocabulário\n\n- **Bug:** Erro no programa.\n\n- **Depurar:** Encontrar e consertar o erro.\n\n- **Testar de novo:** Conferir se o conserto funcionou.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Fichas com algoritmos \"com bug\" (o professor prepara)\n\n- Mapas de setas da aula 3\n\n- Caderno de bordo (1 por criança)\n\n1. **Detetives de bugs:** Cada dupla recebe 3 fichas com algoritmos que têm um erro escondido.\n\n2. **Sigam passo a passo:** Leiam devagar e marquem onde o erro aparece.\n\n3. **Expliquem:** Escrevam que tipo de bug é: ordem, faltando, sobrando ou número errado.\n\n4. **Consertem:** Reescrevam o passo certo.\n\n5. **Bug de propósito:** Coloquem um bug no mapa de setas e desafiem outra dupla a achar.\n\n[[Resultado esperado]] Três fichas consertadas, cada uma com o tipo de bug escrito.\n\n## E se não funcionar?\n\n- **Não achamos o bug:** Leia em voz alta e faça os movimentos com o corpo.\n\n- **Achamos mais de um:** Ótimo! Conserte um de cada vez e teste depois de cada um.\n\n[[Dica]] Todo mundo erra, inclusive os melhores programadores. O importante é saber consertar.\n\n## Caderno de bordo · 5 min\n\nEscreva o bug mais difícil que você achou e como consertou.\n\n[[Desafio extra]] Crie uma ficha com 2 bugs escondidos para a família achar.",
+     "notas": "**Preparação:** Prepare fichas variadas (ordem, faltando, sobrando, número errado).\n\n**O que observar:**\n\n- Crianças frustradas com o erro: reforce que bug é normal e faz parte do processo.\n\n**Respostas esperadas:**\n\n- Desafio: o passo 4 desfaz o passo 1 (sobrando); deveria ser removido.",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Quiz do Módulo 1",
+     "tipo": "QUIZ",
+     "conteudo": "Vamos ver o que você aprendeu! É preciso acertar a maioria para seguir. Pode tentar de novo quantas vezes quiser.",
+     "notas": "",
+     "duracao_min": 10,
+     "quiz": [
+      {
+       "pergunta": "O que é um algoritmo?",
+       "opcoes": [
+        "Um tipo de computador",
+        "Uma lista de passos em ordem para resolver um problema",
+        "Um jogo de videogame"
+       ],
+       "correta": 1
+      },
+      {
+       "pergunta": "O computador faz o que mandamos...",
+       "opcoes": [
+        "Do jeito que ele acha melhor",
+        "Exatamente como mandamos, na ordem",
+        "Só quando quer"
+       ],
+       "correta": 1
+      },
+      {
+       "pergunta": "Como se chama um erro no programa?",
+       "opcoes": [
+        "Bug",
+        "Bola",
+        "Byte"
+       ],
+       "correta": 0
+      },
+      {
+       "pergunta": "Para não escrever a mesma coisa 10 vezes, usamos...",
+       "opcoes": [
+        "Uma repetição (repita 10 vezes)",
+        "Uma borracha",
+        "Outro computador"
+       ],
+       "correta": 0
+      },
+      {
+       "pergunta": "Depurar quer dizer...",
+       "opcoes": [
+        "Apagar tudo",
+        "Encontrar e consertar erros",
+        "Desligar o computador"
+       ],
+       "correta": 1
+      }
+     ]
+    },
+    {
+     "titulo": "Projeto · Meu algoritmo do dia a dia",
+     "tipo": "EXERCICIO",
+     "conteudo": "Idade 7 a 11 · Individual · Sem computador\n\n[[Desafio · 5 min]] Que tarefa do seu dia você conseguiria ensinar a um robô?\n\n## O que fazer\n\n1. **Escolha a tarefa:** escovar os dentes, fazer um sanduíche, arrumar a mochila, regar a planta...\n\n2. **Escreva o algoritmo:** passos numerados, claros e na ordem certa (pelo menos 6 passos).\n\n3. **Use um repita** em alguma parte que se repete (se tiver).\n\n4. **Teste:** peça para alguém da família seguir exatamente o que está escrito.\n\n5. **Conserte:** se algo deu errado, ache o bug e reescreva.\n\n[[Resultado esperado]] Um algoritmo que outra pessoa consegue seguir sem fazer perguntas.\n\n[[Entrega]] Foto do algoritmo e um vídeo curto (ou foto) de alguém seguindo os passos.",
+     "notas": "**Preparação:** Combine com as famílias: o teste em casa é parte do projeto. Aceite foto do caderno.\n\n**O que observar:**\n\n- Algoritmos muito curtos: peça mais detalhes.\n\n**Adaptação:**\n\n- 6 a 7 anos: o algoritmo pode ser feito com desenhos em vez de frases.",
+     "duracao_min": 90,
+     "exercicio": {
+      "enunciado": "Envie uma **foto do seu algoritmo** (no caderno ou no papel) e, se puder, um **vídeo curto** ou foto de alguém da família seguindo os passos. No recado, conte se teve algum bug e como você consertou.",
+      "rubrica": [
+       "Passos numerados e na ordem certa",
+       "Instruções claras, que outra pessoa consegue seguir",
+       "Algoritmo completo, sem passos faltando",
+       "Testou com alguém e consertou o que deu errado (depuração)",
+       "Capricho e criatividade"
+      ],
+      "tipo_entrega": "LINK_VIDEO"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Primeiros blocos: sequência e repetição",
+   "aulas": [
+    {
+     "titulo": "Boas-vindas ao Módulo 2",
+     "tipo": "TEXTO",
+     "conteudo": "## O que você vai aprender\n\n- Montar programas com blocos na tela.\n\n- Usar sequência e repetição com blocos.\n\n- Programar uma tartaruga que desenha formas.\n\n- Entender ângulos fazendo desenhos.\n\n- Depurar programas de blocos.\n\n## Materiais\n\n- Computador ou tablet com navegador\n\n- Caderno de bordo\n\n## Combinados de segurança\n\n- Use o computador sentado, com a tela a um braço de distância.\n\n- Faça uma pausa para os olhos a cada 20 minutos (olhe para longe).\n\n## Projeto do módulo\n\n**Desenho com repetição:** Criar um desenho com o simulador da tartaruga (ou no papel, seguindo o programa) que use pelo menos um bloco de repetir. Entrega: imagem do desenho e o programa.",
+     "notas": "",
+     "duracao_min": 10
+    },
+    {
+     "titulo": "Aula 1 · Do papel para a tela: blocos de sequência",
+     "tipo": "SIMULADOR",
+     "conteudo": "Idade 7 a 11 · Duplas · Simulador\n\n[[Desafio · 5 min]] No Módulo 1 você deu ordens com setas no papel. Como seria fazer isso na tela, clicando em blocos?\n\n## Conceito · 10 min\n\nNa tela, as instruções viram **blocos** que a gente encaixa um embaixo do outro. O programa roda **de cima para baixo**, um bloco de cada vez.\n\nO robô do labirinto conhece três blocos: **avançar**, **virar à esquerda** e **virar à direita**. Virar não sai do lugar: só muda para onde o robô olha.\n\nSe o robô bater num muro, não tem problema: é um **bug**. Olhe onde ele parou e conserte o programa.\n\n[[Ideia-chave]] O programa roda de cima para baixo, um bloco de cada vez.\n\n## Vocabulário\n\n- **Bloco:** Peça de programa que a gente encaixa.\n\n- **Rodar:** Mandar o computador executar o programa.\n\n- **Sequência:** Blocos um depois do outro.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador ou tablet com navegador (1 por dupla)\n\n- Simulador \"Robô no labirinto\" (no fim desta aula)\n\n- Caderno de bordo (1 por criança)\n\n1. **Fase 1 do simulador:** Leve o robô até a estrela clicando em \"Avançar\" e depois em \"Rodar\".\n\n2. **Fase 2:** Agora tem uma esquina. Descubra quando virar.\n\n3. **Errou?:** Use \"Apagar último\" para tirar o bloco errado e tente de novo.\n\n4. **Desafie a dupla:** Um monta o programa e o outro prevê, antes de rodar, onde o robô vai parar.\n\n5. **Registre:** Copie no caderno o programa da fase 2 com setas.\n\n[[Resultado esperado]] O robô chega à estrela nas fases 1 e 2 do simulador.\n\n## E se não funcionar?\n\n- **O robô bateu no muro:** Conte os quadradinhos e confira quantos \"avançar\" você colocou.\n\n- **Virou para o lado errado:** Imagine-se no lugar do robô, olhando para onde ele olha.\n\n[[Dica]] Antes de rodar, aponte com o dedo na tela o caminho que o programa vai fazer.\n\n## Caderno de bordo · 5 min\n\nDesenhe o labirinto da fase 2 e escreva o programa que funcionou.\n\n[[Desafio extra]] Tente resolver a fase 2 com outro caminho (se existir).",
+     "notas": "**Preparação:** Teste o simulador nos computadores da escola. Em tablets, funciona tocando nos blocos.\n\n**O que observar:**\n\n- Duplas em que só um mexe: troquem a cada fase.\n\n**Respostas esperadas:**\n\n- Desafio: clicando nos blocos avançar e virar, na ordem, e depois em Rodar.\n\n**Adaptação:**\n\n- 6 a 7 anos: o professor lê as fases em voz alta e a dupla aponta antes de clicar.",
+     "duracao_min": 60,
+     "simulador_url": "simuladores/labirinto.html"
+    },
+    {
+     "titulo": "Aula 2 · Repetição com blocos",
+     "tipo": "SIMULADOR",
+     "conteudo": "Idade 7 a 11 · Duplas · Simulador\n\n[[Desafio · 5 min]] Para dar a volta num quadrado, o robô repete a mesma coisa 4 vezes. Dá para usar menos blocos?\n\n## Conceito · 10 min\n\nO bloco **repetir** faz os blocos de dentro acontecerem várias vezes. Tudo o que fica entre \"repetir\" e \"fim do repetir\" se repete.\n\nCom repetição, um programa enorme fica **curtinho**. Nas fases 3 e 4 do labirinto você só pode usar 5 blocos: sem o repetir, não dá!\n\nPara achar o que repetir, olhe o caminho e procure o **pedaço que se repete**.\n\n[[Ideia-chave]] Ache o pedaço que se repete, coloque dentro do \"repetir\" e diga quantas vezes.\n\n## Vocabulário\n\n- **Repetir:** Bloco que faz os de dentro acontecerem várias vezes.\n\n- **Fim do repetir:** Marca onde termina o que se repete.\n\n- **Laço:** Outro nome para repetição.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador ou tablet com navegador (1 por dupla)\n\n- Simulador \"Robô no labirinto\" (no fim desta aula)\n\n- Caderno de bordo (1 por criança)\n\n1. **Fase 3: Quadrado:** O robô passa pelas 4 bandeiras. Use: repetir 4 vezes, com avançar e virar dentro.\n\n2. **Conte os blocos:** O simulador mostra quantos blocos você usou. Máximo: 5.\n\n3. **Fase 4: Escada:** Descubra o \"degrau\" que se repete: avançar, virar, avançar, virar.\n\n4. **Compare:** Quantos blocos você usaria sem o repetir?\n\n5. **Registre:** Escreva o programa da escada no caderno.\n\n[[Resultado esperado]] As fases 3 e 4 resolvidas com no máximo 5 blocos.\n\n## E se não funcionar?\n\n- **Esqueci o fim do repetir:** O simulador avisa: coloque o \"Fim do repetir\" depois dos blocos que se repetem.\n\n- **O robô repetiu demais:** Diminua o número do repetir antes de clicar nele.\n\n[[Dica]] Escolha o número de vezes no campo antes de clicar em \"Repetir\".\n\n## Caderno de bordo · 5 min\n\nEscreva quantos blocos você usou com repetir e quantos usaria sem.\n\n[[Desafio extra]] Invente um caminho em zigue-zague no papel e escreva o programa com repetir.",
+     "notas": "**Preparação:** A fase 3 é o momento \"uau\": deixe as duplas descobrirem antes de mostrar.\n\n**O que observar:**\n\n- Crianças que colocam o repetir no fim: lembre que ele vem antes dos blocos que se repetem.\n\n**Respostas esperadas:**\n\n- Desafio: sim: repetir 4 vezes { avançar, avançar, avançar, virar à direita } usa 5 blocos.",
+     "duracao_min": 60,
+     "simulador_url": "simuladores/labirinto.html"
+    },
+    {
+     "titulo": "Aula 3 · A tartaruga que desenha",
+     "tipo": "SIMULADOR",
+     "conteudo": "Idade 7 a 11 · Duplas · Simulador\n\n[[Desafio · 5 min]] Uma tartaruga anda e deixa um rastro de tinta. Que programa faz ela desenhar um quadrado?\n\n## Conceito · 10 min\n\nA **tartaruga** anda pela tela deixando um risco. Ela entende: **andar** (quantos passos), **virar à direita** e **virar à esquerda** (quantos graus) e **trocar a cor**.\n\nPara desenhar um quadrado, ela anda, vira um canto, anda, vira... 4 vezes. Cada canto de um quadrado é uma virada de **90 graus** (um \"cantinho reto\").\n\nO desenho tracejado cinza mostra o que ela deve desenhar. Compare com o seu!\n\n[[Ideia-chave]] Um quadrado é: repetir 4 vezes { andar, virar 90 }.\n\n## Vocabulário\n\n- **Passos:** Quanto a tartaruga anda.\n\n- **Graus:** Quanto ela vira: 90 graus é um canto reto.\n\n- **Rastro:** O risco que ela deixa.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador ou tablet com navegador (1 por dupla)\n\n- Simulador \"Tartaruga que desenha\" (no fim desta aula)\n\n- Caderno de bordo (1 por criança)\n\n1. **Linha:** Digite 100 no número e clique em \"andar\". Rode.\n\n2. **Quadrado com muitos blocos:** Monte andar 100, virar 90, andar 100, virar 90... até fechar.\n\n3. **Quadrado esperto:** Agora com no máximo 3 blocos: repetir 4, andar 100, virar 90, fim do repetir.\n\n4. **Cores:** Coloque \"trocar a cor\" dentro do repetir e veja cada lado de uma cor.\n\n5. **Registre:** Desenhe no caderno o quadrado e o programa esperto.\n\n[[Resultado esperado]] Os desafios Linha, Quadrado e Quadrado esperto com estrela.\n\n## E se não funcionar?\n\n- **O quadrado não fechou:** Confira se todos os \"virar\" são de 90 graus.\n\n- **Saiu um retângulo:** Os \"andar\" estão com números diferentes; use o mesmo número.\n\n[[Dica]] Mude o número da caixa antes de clicar no bloco: ele guarda o número na hora do clique.\n\n## Caderno de bordo · 5 min\n\nDesenhe o programa do quadrado esperto com cores de bloco (azul para andar e virar, laranja para repetir).\n\n[[Desafio extra]] Faça um quadrado gigante (andar 150) e um pequenininho (andar 30).",
+     "notas": "**Preparação:** Mostre o canto de uma folha como exemplo de 90 graus.\n\n**O que observar:**\n\n- Confusão entre passos e graus: os dois usam a mesma caixa de número.\n\n**Respostas esperadas:**\n\n- Desafio: repetir 4 vezes { andar 100, virar 90 à direita }.",
+     "duracao_min": 60,
+     "simulador_url": "simuladores/tartaruga.html"
+    },
+    {
+     "titulo": "Aula 4 · Ângulos e formas: triângulo e estrela",
+     "tipo": "SIMULADOR",
+     "conteudo": "Idade 9 a 11 · Duplas · Simulador\n\n[[Desafio · 5 min]] Se no quadrado a tartaruga vira 90 graus, quanto ela vira para fazer um triângulo?\n\n## Conceito · 10 min\n\nPara dar a volta completa e voltar olhando para o mesmo lado, a tartaruga gira **360 graus** no total.\n\nNo quadrado: 4 cantos × 90 = 360. No triângulo: 3 cantos, então 360 ÷ 3 = **120 graus** em cada canto.\n\nA estrela é diferente: ela dá **duas voltas** inteiras enquanto desenha, então vira 720 ÷ 5 = **144 graus**.\n\n[[Regra]] Forma de N lados: repetir N vezes { andar, virar 360 ÷ N }.\n\n## Vocabulário\n\n- **Ângulo:** Quanto a tartaruga vira.\n\n- **Volta completa:** 360 graus.\n\n- **Polígono:** Forma com lados retos (triângulo, quadrado, hexágono).\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador ou tablet com navegador (1 por dupla)\n\n- Simulador \"Tartaruga que desenha\" (no fim desta aula)\n\n- Caderno de bordo (1 por criança)\n\n1. **Triângulo:** Repetir 3 vezes { andar 100, virar 120 }.\n\n2. **Hexágono:** Tente: repetir 6 vezes { andar 60, virar 60 }. (No simulador fica de desafio livre.)\n\n3. **Estrela:** Repetir 5 vezes { andar 150, virar 144 }, com no máximo 4 blocos.\n\n4. **Cores:** Coloque \"trocar a cor\" dentro do repetir da estrela.\n\n5. **Tabela:** No caderno: forma, número de lados, quanto vira.\n\n[[Resultado esperado]] Triângulo e estrela com estrela nos desafios, e a tabela de ângulos no caderno.\n\n## E se não funcionar?\n\n- **Virou para fora e não fechou:** Confira a conta: 360 dividido pelo número de lados.\n\n- **A estrela virou um pentágono:** Use 144 graus, não 72.\n\n[[Dica]] Se a conta parecer difícil, teste números e veja o que acontece: programadores também experimentam!\n\n## Caderno de bordo · 5 min\n\nComplete a tabela: triângulo 120, quadrado 90, hexágono 60.\n\n[[Desafio extra]] Descubra o programa de um círculo: repetir 36 vezes { andar 10, virar 10 }.",
+     "notas": "**Preparação:** Para os mais novos, dê os números prontos e foque na repetição; a conta é desafio extra.\n\n**O que observar:**\n\n- Crianças que viram para lados diferentes no mesmo desenho.\n\n**Respostas esperadas:**\n\n- Desafio: 120 graus.\n\n**Adaptação:**\n\n- 7 a 8 anos: faça só o triângulo e a estrela com os números do texto.",
+     "duracao_min": 60,
+     "simulador_url": "simuladores/tartaruga.html"
+    },
+    {
+     "titulo": "Aula 5 · Hora do Código: um jogo de blocos",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 7 a 11 · Duplas · Navegador\n\n[[Desafio · 5 min]] Programadores do mundo todo começam com atividades de blocos. Que tal resolver os desafios de um jogo?\n\n## Conceito · 10 min\n\nA **Hora do Código** (site code.org) tem atividades gratuitas em português, com personagens de jogos e filmes, todas com blocos.\n\nVocê vai usar o que já sabe: **sequência**, **repetição** e **depuração**. Algumas atividades também têm **condições** (\"se tiver um caminho à esquerda, vire\").\n\nNão precisa de conta para jogar. Se a escola tiver turma no code.org, o professor acompanha o progresso de cada um.\n\n[[Ideia-chave]] Os mesmos blocos (sequência e repetição) aparecem em todos os jogos de programação.\n\n## Vocabulário\n\n- **Hora do Código:** Atividades de programação gratuitas do code.org.\n\n- **Condição:** Bloco \"se... então\": só faz se algo for verdade.\n\n- **Fase:** Cada desafio do jogo.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador ou tablet com navegador (1 por dupla)\n\n- Acesso ao site code.org (Hora do Código, em português)\n\n- Caderno de bordo (1 por criança)\n\n1. **Abra a atividade:** O professor indica uma atividade da Hora do Código em português (por exemplo, \"Labirinto Clássico\").\n\n2. **Jogue em dupla:** Um monta, o outro confere; troquem a cada fase.\n\n3. **Use o menor número de blocos:** O site mostra quando dá para usar menos.\n\n4. **Anote:** Qual fase foi mais difícil e por quê.\n\n5. **Certificado da Hora do Código:** Ao terminar, o site oferece um certificado: mostre para a turma!\n\n[[Resultado esperado]] Pelo menos 10 fases concluídas em dupla.\n\n## E se não funcionar?\n\n- **O site está em inglês:** Troque o idioma no rodapé da página para Português.\n\n- **Travou numa fase:** Peça uma dica ao colega antes de pedir ao professor.\n\n[[Dica]] Leia a instrução de cada fase antes de mexer nos blocos.\n\n## Caderno de bordo · 5 min\n\nEscreva o nome da atividade, quantas fases fez e um bloco novo que conheceu.\n\n[[Desafio extra]] Em casa, faça outra atividade da Hora do Código com a família.",
+     "notas": "**Preparação:** Escolha antes a atividade (Labirinto Clássico, Minecraft ou Dança) e teste o acesso na rede da escola. Se quiser acompanhar, crie uma turma no code.org (gratuita).\n\n**O que observar:**\n\n- Crianças que pulam as instruções e clicam aleatoriamente.\n\n**Respostas esperadas:**\n\n- Desafio: usando sequência, repetição e depuração para passar as fases.",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Quiz do Módulo 2",
+     "tipo": "QUIZ",
+     "conteudo": "Mostre o que você aprendeu sobre blocos! É preciso acertar a maioria para seguir.",
+     "notas": "",
+     "duracao_min": 10,
+     "quiz": [
+      {
+       "pergunta": "Em que ordem o programa de blocos roda?",
+       "opcoes": [
+        "De baixo para cima",
+        "De cima para baixo, um bloco de cada vez",
+        "Todos ao mesmo tempo"
+       ],
+       "correta": 1
+      },
+      {
+       "pergunta": "O bloco \"virar à direita\" faz o robô...",
+       "opcoes": [
+        "Andar para a direita",
+        "Ficar no lugar e mudar para onde olha",
+        "Pular"
+       ],
+       "correta": 1
+      },
+      {
+       "pergunta": "Qual programa desenha um quadrado?",
+       "opcoes": [
+        "repetir 4 vezes { andar 100, virar 90 }",
+        "repetir 2 vezes { andar 100 }",
+        "andar 400"
+       ],
+       "correta": 0
+      },
+      {
+       "pergunta": "Quanto a tartaruga vira em cada canto de um triângulo?",
+       "opcoes": [
+        "90 graus",
+        "120 graus",
+        "45 graus"
+       ],
+       "correta": 1
+      },
+      {
+       "pergunta": "Para que serve o bloco \"repetir\"?",
+       "opcoes": [
+        "Apagar o programa",
+        "Fazer os blocos de dentro várias vezes",
+        "Trocar a cor"
+       ],
+       "correta": 1
+      }
+     ]
+    },
+    {
+     "titulo": "Projeto · Desenho com repetição",
+     "tipo": "EXERCICIO",
+     "conteudo": "Idade 7 a 11 · Individual · Simulador ou papel\n\n[[Desafio · 5 min]] Que desenho bonito dá para fazer repetindo uma forma várias vezes?\n\n## O que fazer\n\n1. **Imagine o desenho:** uma flor, um sol, uma estrela colorida, um prédio, uma cerca...\n\n2. **Monte o programa** no simulador da tartaruga (Aulas 3 e 4) usando **pelo menos um repetir**.\n\n3. **Teste e conserte** até ficar do jeito que você quer.\n\n4. **Tire uma foto ou imagem da tela** com o desenho e o programa aparecendo.\n\n5. **Sem computador?** Desenhe no papel quadriculado seguindo o seu programa passo a passo.\n\n[[Resultado esperado]] Um desenho feito com um programa que usa repetição.\n\n[[Entrega]] Imagem do desenho e do programa.",
+     "notas": "**Preparação:** Mostre como tirar print da tela no computador da escola (ou foto com o celular).\n\n**O que observar:**\n\n- Projetos que só copiam o quadrado: peça uma modificação (cor, tamanho, mais repetições).",
+     "duracao_min": 90,
+     "exercicio": {
+      "enunciado": "Envie uma **imagem (foto ou print)** do desenho com o programa aparecendo. Se fez no papel, envie a foto do desenho e do programa escrito. No recado, conte quantas vezes você usou o repetir e qual foi o bug mais difícil.",
+      "rubrica": [
+       "Usa pelo menos um bloco de repetir",
+       "O programa e o desenho combinam",
+       "Desenho criativo (não é só o quadrado da aula)",
+       "Explicou o programa no recado",
+       "Capricho"
+      ],
+      "tipo_entrega": "LINK_VIDEO"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Scratch: personagens e eventos",
+   "aulas": [
+    {
+     "titulo": "Boas-vindas ao Módulo 3",
+     "tipo": "TEXTO",
+     "conteudo": "Agora vamos usar o **Scratch**, a linguagem de blocos mais usada no mundo, criada no MIT. É gratuita, funciona no navegador e também pode ser instalada para usar sem internet. Os blocos que você já conhece (sequência e repetição) estão todos lá, e muitos outros!\n\n## O que você vai aprender\n\n- Conhecer o Scratch: palco, atores, blocos e cenários.\n\n- Começar programas com eventos (bandeira verde, teclas, cliques).\n\n- Movimentar atores e criar animações com trajes.\n\n- Fazer atores conversarem com falas e esperas.\n\n- Usar sons e cenários para contar uma história.\n\n## Materiais\n\n- Computador com navegador (scratch.mit.edu) ou o Scratch instalado\n\n- Fones de ouvido (para os sons)\n\n- Caderno de bordo\n\n## Combinados de segurança\n\n- Na internet, nunca escreva seu nome completo, endereço, escola ou telefone nos projetos e comentários.\n\n- Contas do Scratch para menores de 13 anos precisam do e-mail de um responsável, ou de uma turma criada pelo professor.\n\n- Comentários gentis: elogie e sugira, nunca ofenda.\n\n## Projeto do módulo\n\n**Cartão animado:** Um cartão animado no Scratch para alguém especial (aniversário, Dia das Mães, Dia dos Pais, Natal): pelo menos 2 atores, um cenário, uma fala e uma animação que começa na bandeira verde. Entrega: link do projeto compartilhado ou vídeo da tela.",
+     "notas": "",
+     "duracao_min": 10
+    },
+    {
+     "titulo": "Aula 1 · Conhecendo o Scratch",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 7 a 11 · Duplas · Scratch\n\n[[Desafio · 5 min]] O gato do Scratch está parado no palco. Como fazer ele andar e miar quando você clicar na bandeira verde?\n\n## Conceito · 10 min\n\nO Scratch tem três partes: o **palco** (onde as coisas acontecem), os **atores** (personagens, como o gato) e a **área de blocos** (onde você monta o programa).\n\nOs blocos têm cores por categoria: **Movimento** (azul), **Aparência** (roxo), **Som** (rosa), **Eventos** (amarelo), **Controle** (laranja).\n\nTodo programa começa com um bloco de **evento**, que tem o topo arredondado, como um chapéu: **\"quando a bandeira verde for clicada\"**.\n\n[[Ideia-chave]] Programa no Scratch = evento (chapéu amarelo) + blocos encaixados embaixo.\n\n## Vocabulário\n\n- **Palco:** A tela onde aparece a animação.\n\n- **Ator:** Personagem ou objeto que tem seus próprios blocos.\n\n- **Evento:** Algo que acontece e faz o programa começar.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador com navegador e o Scratch (1 por dupla)\n\n- Caderno de bordo (1 por criança)\n\n1. **Abra o Scratch:** Entre em scratch.mit.edu e clique em **Criar** (ou abra o Scratch instalado). Se aparecer em inglês, clique no globo e escolha Português (Brasil).\n\n2. **Primeiro programa:** Arraste \"quando a bandeira verde for clicada\", depois \"mova 10 passos\" e \"toque o som Miau\".\n\n3. **Rode:** Clique na bandeira verde. Clique várias vezes!\n\n4. **Repetição:** Coloque os blocos dentro de \"repita 10 vezes\" (Controle). O que mudou?\n\n5. **Volte ao começo:** Use \"vá para x: 0 y: 0\" logo depois da bandeira para o gato sempre começar no meio.\n\n[[Resultado esperado]] O gato anda e mia ao clicar na bandeira verde, sempre começando do meio.\n\n## E se não funcionar?\n\n- **O gato sumiu do palco:** Arraste o gato de volta com o mouse ou use \"vá para x: 0 y: 0\".\n\n- **Nada acontece:** Confira se os blocos estão encaixados no \"quando a bandeira verde for clicada\" (eles grudam).\n\n[[Dica]] Clique num bloco solto para testar só ele, antes de encaixar.\n\n## Caderno de bordo · 5 min\n\nDesenhe o Scratch: palco, atores e blocos. Pinte cada categoria com a cor certa.\n\n[[Desafio extra]] Troque o gato por outro ator (botão do gatinho no canto de baixo) e faça ele dançar.",
+     "notas": "**Preparação:** Teste o Scratch nos computadores antes da aula. Se a internet for instável, instale o Scratch para computador (scratch.mit.edu/download), que funciona sem internet. Para turmas, crie uma conta de professor (scratch.mit.edu/educators), que cria contas de alunos sem e-mail.\n\n**O que observar:**\n\n- Crianças que encaixam blocos fora do chapéu da bandeira.\n\n- Volume alto: use fones.\n\n**Respostas esperadas:**\n\n- Desafio: quando a bandeira verde for clicada → mova 10 passos → toque o som Miau.\n\n**Adaptação:**\n\n- 6 a 7 anos: use o ScratchJr (aplicativo gratuito para tablet), que tem blocos com figuras e sem leitura.",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Aula 2 · Movimento e coordenadas",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 8 a 11 · Duplas · Scratch\n\n[[Desafio · 5 min]] Como fazer um ator ir exatamente para o canto do palco, sem arrastar com o mouse?\n\n## Conceito · 10 min\n\nO palco é como um **mapa**: cada ponto tem um **x** (esquerda e direita) e um **y** (baixo e cima). O centro é x: 0, y: 0.\n\nx vai de −240 (esquerda) até 240 (direita). y vai de −180 (embaixo) até 180 (em cima).\n\nCom **\"deslize por 1 segundo até x: y:\"** o ator vai suave até o lugar. Com **\"aponte para a direção\"** ele vira.\n\n[[Regra]] x maior: mais para a direita. y maior: mais para cima. Centro: x 0, y 0.\n\n## Vocabulário\n\n- **Coordenada:** Número que diz onde algo está.\n\n- **x:** Posição de lado (esquerda e direita).\n\n- **y:** Posição de altura (baixo e cima).\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador com navegador e o Scratch (1 por dupla)\n\n- Cenário \"Xy-grid\" (na biblioteca de cenários do Scratch)\n\n- Caderno de bordo (1 por criança)\n\n1. **Cenário de mapa:** Escolha o cenário **Xy-grid**: ele mostra os números no palco.\n\n2. **Caça ao canto:** Programe o ator para ir até os 4 cantos, um por vez, com \"deslize até x: y:\".\n\n3. **Desenhe um quadrado andando:** Use os cantos para o ator passear em volta do palco.\n\n4. **Repetir sempre:** Coloque tudo dentro de \"sempre\" para o passeio não parar.\n\n5. **Pare:** Clique no botão vermelho para parar o programa.\n\n[[Resultado esperado]] O ator passeia pelos 4 cantos do palco sem parar até clicar no botão vermelho.\n\n## E se não funcionar?\n\n- **O ator saiu do palco:** Confira os números: x até 240 e y até 180.\n\n- **Foi para o lado errado:** Lembre: número negativo é esquerda (x) ou embaixo (y).\n\n[[Dica]] Clique no ator e olhe x e y embaixo do palco: o Scratch mostra a posição dele.\n\n## Caderno de bordo · 5 min\n\nDesenhe o palco com os 4 cantos e escreva o x e o y de cada um.\n\n[[Desafio extra]] Faça o ator desenhar uma estrela com a extensão **Caneta** (botão azul no canto inferior esquerdo).",
+     "notas": "**Preparação:** Números negativos são novidade para muitos: compare com um termômetro abaixo de zero.\n\n**O que observar:**\n\n- Troca de x e y.\n\n**Respostas esperadas:**\n\n- Desafio: com \"vá para x: 240 y: 180\" (ou outro canto), sem arrastar com o mouse.\n\n**Adaptação:**\n\n- 7 a 8 anos: use só \"mova\", \"gire\" e \"deslize até posição aleatória\".",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Aula 3 · Animação com trajes",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 7 a 11 · Duplas · Scratch\n\n[[Desafio · 5 min]] Num desenho animado, o personagem parece andar. Mas são só desenhos parados trocando rápido. Como fazer isso no Scratch?\n\n## Conceito · 10 min\n\nCada ator pode ter vários desenhos, chamados **trajes**. Trocar de traje rapidinho faz parecer que ele se mexe.\n\nO bloco **\"próximo traje\"** troca o desenho. Com **\"espere 0.2 segundos\"** a troca fica no ritmo certo.\n\nJuntando \"mova\", \"próximo traje\" e \"espere\" dentro de um \"sempre\", o ator **anda de verdade**. Com **\"se tocar na borda, volte\"**, ele não sai do palco.\n\n[[Ideia-chave]] Animação = trocar de traje + esperar um pouquinho, repetindo.\n\n## Vocabulário\n\n- **Traje:** Um dos desenhos do ator.\n\n- **Animação:** Desenhos trocando rápido para parecer movimento.\n\n- **Esperar:** Fazer uma pausa no programa.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador com navegador e o Scratch (1 por dupla)\n\n- Caderno de bordo (1 por criança)\n\n1. **Veja os trajes:** Clique na aba **Fantasias** (trajes) do gato: ele tem 2.\n\n2. **Anime:** Bandeira verde → sempre { mova 10 passos, próximo traje, espere 0.2 segundos }.\n\n3. **Não fuja!:** Coloque \"se tocar na borda, volte\" dentro do sempre.\n\n4. **Não fique de cabeça para baixo:** Use \"defina o estilo de rotação para esquerda-direita\" antes do sempre.\n\n5. **Experimente:** Mude o tempo de espera: 0.1 e 0.5. Qual parece mais natural?\n\n[[Resultado esperado]] O ator anda de um lado para o outro mexendo as pernas, sem sair do palco e sem virar de cabeça para baixo.\n\n## E se não funcionar?\n\n- **Anda rápido demais e as pernas piscam:** Aumente a espera.\n\n- **Ficou de cabeça para baixo:** Coloque o estilo de rotação esquerda-direita.\n\n[[Dica]] Escolha atores com vários trajes (como o Dinossauro ou a Bailarina) para animações mais legais.\n\n## Caderno de bordo · 5 min\n\nDesenhe 2 trajes de um personagem seu e explique como eles viram animação.\n\n[[Desafio extra]] Pinte um traje novo para o ator na aba Fantasias e use na animação.",
+     "notas": "**Preparação:** Mostre um flipbook (bloquinho com desenhos) para explicar animação.\n\n**O que observar:**\n\n- Esquecer a espera: o traje troca rápido demais e parece piscar.\n\n**Respostas esperadas:**\n\n- Desafio: com sempre { mova, próximo traje, espere }.",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Aula 4 · Conversas e eventos",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 7 a 11 · Duplas · Scratch\n\n[[Desafio · 5 min]] Dois personagens precisam conversar sem falar ao mesmo tempo. Como combinar a vez de cada um?\n\n## Conceito · 10 min\n\nO bloco **\"diga ... por 2 segundos\"** mostra um balão de fala. Para um ator esperar o outro, use **\"espere 2 segundos\"** antes da fala dele.\n\nTambém dá para começar um programa com outros eventos: **\"quando a tecla espaço for pressionada\"** ou **\"quando este ator for clicado\"**.\n\nUm jeito esperto de combinar a vez é a **mensagem**: um ator **envia** uma mensagem e o outro tem o bloco **\"quando receber\"** a mensagem.\n\n[[Ideia-chave]] Eventos começam programas: bandeira, tecla, clique ou mensagem.\n\n## Vocabulário\n\n- **Diga:** Mostra um balão de fala.\n\n- **Mensagem:** Um aviso que um ator envia e outros recebem.\n\n- **Diálogo:** Conversa entre personagens.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador com navegador e o Scratch (1 por dupla)\n\n- Caderno de bordo (1 por criança)\n\n1. **Dois atores:** Coloque dois atores no palco, um de frente para o outro.\n\n2. **Conversa com esperas:** Ator 1: diga \"Oi!\" por 2 s. Ator 2: espere 2 s, diga \"Oi, tudo bem?\" por 2 s.\n\n3. **Conversa com mensagem:** Ator 1: depois da fala, envie a mensagem \"sua vez\". Ator 2: quando receber \"sua vez\", responda.\n\n4. **Clique e tecla:** Faça um ator pular quando for clicado e o outro mudar de cor quando apertar espaço.\n\n5. **Teste em dupla:** Um aperta as teclas, o outro confere se cada coisa acontece na hora certa.\n\n[[Resultado esperado]] Uma conversa de 4 falas em que ninguém fala ao mesmo tempo, mais um clique e uma tecla funcionando.\n\n## E se não funcionar?\n\n- **Falaram juntos:** Confira os tempos de espera ou use mensagens.\n\n- **A tecla não funciona:** Clique no palco antes de apertar a tecla.\n\n[[Dica]] Mensagens são mais fáceis de mudar do que esperas: se uma fala ficar mais longa, o outro ator espera sozinho.\n\n## Caderno de bordo · 5 min\n\nEscreva o roteiro da conversa: quem fala, o que fala e qual evento começa cada parte.\n\n[[Desafio extra]] Grave sua voz na aba **Sons** e use no lugar de um balão de fala.",
+     "notas": "**Preparação:** Mensagens são o conceito mais abstrato do módulo: mostre com dois alunos, um \"envia\" um bilhete e o outro só fala depois de receber.\n\n**O que observar:**\n\n- Atores que falam ao mesmo tempo.\n\n**Respostas esperadas:**\n\n- Desafio: com esperas ou com mensagens (enviar e quando receber).",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Aula 5 · Cenários, sons e histórias",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 7 a 11 · Duplas · Scratch\n\n[[Desafio · 5 min]] Uma história tem começo, meio e fim, e às vezes muda de lugar. Como trocar o cenário no meio da animação?\n\n## Conceito · 10 min\n\nO **palco** também tem blocos: ele pode ter vários **cenários** e trocar com **\"mude para o cenário\"**.\n\nAtores podem saber quando o cenário mudou com **\"quando o cenário mudar para\"**. Assim cada cena tem seus próprios acontecimentos.\n\nSons e músicas (categoria **Som**) deixam a história mais viva. Use **\"toque o som até o fim\"** para o som não cortar.\n\n[[Ideia-chave]] Uma história no Scratch é uma sequência de cenas: cada cena tem cenário, falas e sons.\n\n## Vocabulário\n\n- **Cenário:** Fundo do palco.\n\n- **Cena:** Pedaço da história num lugar.\n\n- **Roteiro:** Plano da história antes de programar.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador com navegador e o Scratch (1 por dupla)\n\n- Fones de ouvido\n\n- Caderno de bordo (1 por criança)\n\n1. **Roteiro em 3 quadrinhos:** No caderno, desenhe começo, meio e fim da sua história.\n\n2. **Cenários:** Escolha 2 ou 3 cenários na biblioteca (botão no canto inferior direito).\n\n3. **Comece certo:** Na bandeira verde, o palco muda para o cenário 1 e os atores vão para o lugar inicial.\n\n4. **Troque a cena:** Depois das falas, mude para o cenário 2. Use \"quando o cenário mudar para\" nos atores.\n\n5. **Som:** Coloque uma música no começo e um som no fim.\n\n[[Resultado esperado]] Uma história curta com pelo menos 2 cenários, falas e som, que sempre recomeça certinho na bandeira verde.\n\n## E se não funcionar?\n\n- **A história começou no meio:** Na bandeira verde, defina o cenário inicial e a posição dos atores.\n\n- **Ator aparece na cena errada:** Use \"esconda\" e \"mostre\" quando o cenário mudar.\n\n[[Dica]] Planeje no papel antes: programar fica muito mais rápido.\n\n## Caderno de bordo · 5 min\n\nCole ou desenhe os 3 quadrinhos do roteiro e marque qual evento começa cada cena.\n\n[[Desafio extra]] Coloque um botão \"Recomeçar\" (um ator que, ao ser clicado, volta tudo para o começo).",
+     "notas": "**Preparação:** Esta aula prepara o projeto do cartão animado: incentive temas pessoais.\n\n**O que observar:**\n\n- Histórias longas demais: 3 cenas bastam.\n\n**Respostas esperadas:**\n\n- Desafio: com o bloco \"mude para o cenário\" (no palco ou em um ator).",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Quiz do Módulo 3",
+     "tipo": "QUIZ",
+     "conteudo": "Mostre o que você aprendeu sobre o Scratch! É preciso acertar a maioria para seguir.",
+     "notas": "",
+     "duracao_min": 10,
+     "quiz": [
+      {
+       "pergunta": "Que bloco começa um programa quando clicamos na bandeira verde?",
+       "opcoes": [
+        "mova 10 passos",
+        "quando a bandeira verde for clicada",
+        "próximo traje"
+       ],
+       "correta": 1
+      },
+      {
+       "pergunta": "No palco do Scratch, onde fica x: 0, y: 0?",
+       "opcoes": [
+        "No canto de cima",
+        "No meio do palco",
+        "No canto de baixo"
+       ],
+       "correta": 1
+      },
+      {
+       "pergunta": "Como fazer o ator parecer que está andando?",
+       "opcoes": [
+        "Trocar de traje e esperar um pouquinho, repetindo",
+        "Mudar o cenário",
+        "Apagar o ator"
+       ],
+       "correta": 0
+      },
+      {
+       "pergunta": "Para um ator falar só depois do outro, podemos usar...",
+       "opcoes": [
+        "Mensagens (enviar e quando receber)",
+        "Dois blocos de bandeira no mesmo ator",
+        "O botão vermelho"
+       ],
+       "correta": 0
+      },
+      {
+       "pergunta": "Por que nunca colocar seu endereço num projeto do Scratch?",
+       "opcoes": [
+        "Porque o Scratch não aceita números",
+        "Porque qualquer pessoa na internet pode ver",
+        "Porque o projeto fica lento"
+       ],
+       "correta": 1
+      }
+     ]
+    },
+    {
+     "titulo": "Projeto · Cartão animado",
+     "tipo": "EXERCICIO",
+     "conteudo": "Idade 7 a 11 · Individual ou dupla · Scratch\n\n[[Desafio · 5 min]] Para quem você quer fazer um cartão animado? Aniversário, Dia das Mães, Natal, um amigo que mudou de escola...\n\n## O que fazer\n\n1. **Planeje** no caderno: para quem é, a mensagem, os atores e o cenário.\n\n2. **Monte** no Scratch: pelo menos **2 atores**, **1 cenário**, **uma fala** e **uma animação** (trajes ou movimento).\n\n3. **Comece certo:** tudo começa na **bandeira verde** e volta ao lugar inicial.\n\n4. **Capriche:** som, música, mudança de cor ou um ator que reage ao clique.\n\n5. **Teste com alguém** e conserte o que não ficou bom.\n\n6. **Entregue:** Para entregar um projeto do Scratch: **compartilhe** o projeto e copie o link da página (scratch.mit.edu/projects/...). Sem conta? Use **Arquivo → Baixar para o seu computador** e grave um vídeo curto da tela, ou peça ao professor para enviar pelo link da turma.\n\n[[Resultado esperado]] Um cartão animado que funciona do começo ao fim na bandeira verde.\n\n[[Entrega]] Link do projeto compartilhado no Scratch ou vídeo da tela.",
+     "notas": "**Preparação:** Projeto bom para mostrar às famílias. Sem contas de aluno, baixe o .sb3 de cada criança num pendrive ou grave a tela com o celular. Não publique o nome completo das crianças nos projetos.\n\n**O que observar:**\n\n- Cartões sem bandeira verde inicial: ao rodar de novo, tudo começa no lugar errado.",
+     "duracao_min": 120,
+     "exercicio": {
+      "enunciado": "Cole o **link do seu projeto do Scratch** (compartilhado) ou de um **vídeo** da tela mostrando o cartão funcionando. No recado, conte para quem é o cartão e qual parte foi mais difícil de programar.",
+      "rubrica": [
+       "Tem 2 atores, cenário e fala",
+       "Tem animação (trajes ou movimento)",
+       "Começa certinho na bandeira verde",
+       "Usa um evento além da bandeira (clique, tecla ou mensagem)",
+       "Criatividade e capricho"
+      ],
+      "tipo_entrega": "LINK_VIDEO"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Scratch: criando jogos",
+   "aulas": [
+    {
+     "titulo": "Boas-vindas ao Módulo 4",
+     "tipo": "TEXTO",
+     "conteudo": "Agora a parte que todo mundo espera: **criar jogos!** Um jogo é um programa que **reage ao jogador** e **toma decisões**. Para isso vamos aprender condições, sensores e variáveis, as mesmas ideias usadas por programadores profissionais.\n\n## O que você vai aprender\n\n- Controlar um ator com as setas do teclado.\n\n- Usar condições: \"se... então\" e \"se... senão\".\n\n- Usar sensores: tocar em outro ator, tocar numa cor.\n\n- Guardar pontos e vidas em variáveis.\n\n- Usar sorteio (números aleatórios) e tempo.\n\n## Materiais\n\n- Computador com o Scratch\n\n- Caderno de bordo\n\n## Combinados de segurança\n\n- Combine o tempo de tela: jogar o próprio jogo para testar, sim; passar a aula jogando, não.\n\n- Nos comentários do Scratch, só elogios e sugestões gentis.\n\n## Projeto do módulo\n\n**Jogo de pegar objetos:** Um jogo em que o jogador controla um ator com as setas e pega objetos que caem do céu. Cada objeto pego vale ponto, e o jogo tem fim (tempo ou vidas). Entrega: link do projeto compartilhado ou vídeo jogando.",
+     "notas": "",
+     "duracao_min": 10
+    },
+    {
+     "titulo": "Aula 1 · Controlando com as setas",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 8 a 11 · Duplas · Scratch\n\n[[Desafio · 5 min]] Num jogo, o personagem anda quando você aperta as setas. Como o programa sabe qual seta você apertou?\n\n## Conceito · 10 min\n\nUm jeito simples é usar o evento **\"quando a tecla seta para a direita for pressionada\"**, com \"mude x por 10\".\n\nOs jogos usam outro jeito, mais suave: um **\"sempre\"** que pergunta o tempo todo **\"se tecla seta para a direita pressionada? então\"** mude x por 10.\n\nEssa pergunta é uma **condição**: o bloco de dentro só acontece **se** ela for verdade.\n\n[[Ideia-chave]] Sempre + se tecla pressionada = controle suave do jogador.\n\n## Vocabulário\n\n- **Condição:** Pergunta que é verdade ou mentira.\n\n- **Se... então:** Faz os blocos de dentro só se a condição for verdade.\n\n- **Sensor:** Bloco azul-claro que pergunta algo (tecla, toque, cor).\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador com navegador e o Scratch (1 por dupla)\n\n- Caderno de bordo (1 por criança)\n\n1. **Jogador:** Escolha um ator para ser o jogador (cesta, gato, robô) e coloque-o embaixo no palco.\n\n2. **Controle com eventos:** Faça andar com \"quando a tecla ... for pressionada\". Repare que ele dá uma travadinha.\n\n3. **Controle de jogo:** Troque por: bandeira → sempre { se seta direita pressionada então mude x por 10; se seta esquerda pressionada então mude x por −10 }.\n\n4. **Compare:** Qual dos dois é mais suave?\n\n5. **Desenhe no caderno:** O \"sempre\" com os dois \"se\".\n\n[[Resultado esperado]] O jogador anda suave para os dois lados com as setas.\n\n## E se não funcionar?\n\n- **Só anda para um lado:** Confira o sinal: direita +10, esquerda −10.\n\n- **Não anda:** Os \"se\" precisam estar dentro do \"sempre\", e clique no palco antes de testar.\n\n[[Dica]] Os blocos de pergunta (sensores) são hexagonais e se encaixam no buraco do \"se\".\n\n## Caderno de bordo · 5 min\n\nEscreva o que significa \"se ... então\" com um exemplo da vida: \"se chover, então levo guarda-chuva\".\n\n[[Desafio extra]] Faça o jogador andar também para cima e para baixo (mude y).",
+     "notas": "**Preparação:** Mostre os dois jeitos de controle lado a lado: a diferença convence mais do que a explicação.\n\n**O que observar:**\n\n- \"se\" fora do \"sempre\" (só testa uma vez).\n\n**Respostas esperadas:**\n\n- Desafio: com sensores \"tecla ... pressionada?\" dentro de um \"se\" num \"sempre\".",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Aula 2 · Tocou? Sensores e \"se... senão\"",
+     "tipo": "SIMULADOR",
+     "conteudo": "Idade 8 a 11 · Duplas · Scratch\n\n[[Desafio · 5 min]] Como o jogo sabe que a cesta pegou a maçã?\n\n## Conceito · 10 min\n\nO sensor **\"tocando em [ator]?\"** é verdade quando dois atores se encostam. Com ele dentro de um \"se\", o jogo **reage ao toque**.\n\nTambém existe **\"tocando na cor ...?\"**: ótimo para labirintos (tocou na parede, volta para o começo).\n\nO **\"se... senão\"** escolhe entre dois caminhos: se tocou, faz uma coisa; **senão**, faz outra.\n\n[[Ideia-chave]] Se (condição) faça isto, senão faça aquilo: o programa toma decisões.\n\n## Vocabulário\n\n- **Tocando em:** Sensor que pergunta se encostou em outro ator.\n\n- **Senão:** O que fazer quando a condição é mentira.\n\n- **Decisão:** Escolher um caminho conforme a condição.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador com navegador e o Scratch (1 por dupla)\n\n- Simulador \"Condições\" (no fim desta aula, para ver o \"se\" em outra linguagem)\n\n- Caderno de bordo (1 por criança)\n\n1. **Objeto:** Crie o ator Maçã (ou outro objeto) no alto do palco.\n\n2. **Cair:** Maçã: bandeira → sempre { mude y por −5 }.\n\n3. **Pegou?:** Dentro do sempre: se tocando em Cesta então { toque um som, vá para o alto }.\n\n4. **Caiu no chão?:** Outro se: se y < −170 então vá para o alto.\n\n5. **Labirinto bônus:** Desenhe uma parede de uma cor e faça: se tocando na cor então volte para o começo.\n\n[[Resultado esperado]] A maçã cai sem parar, faz som e volta para cima quando a cesta pega.\n\n## E se não funcionar?\n\n- **A maçã não volta:** Confira se o \"vá para\" é para um y alto (por exemplo, y: 170).\n\n- **O toque não funciona:** Confira se o nome do ator no sensor é o mesmo do jogador.\n\n[[Dica]] Teste cada \"se\" sozinho antes de juntar tudo.\n\n## Caderno de bordo · 5 min\n\nEscreva 3 regras do seu jogo no formato \"se ... então ...\".\n\n[[Desafio extra]] No simulador, veja como um programa em Python decide com \"if\" e \"else\": é a mesma ideia do \"se\" e \"senão\" do Scratch!",
+     "notas": "**Preparação:** O simulador de condições usa Python e é para os maiores (10 e 11 anos) verem que a ideia é a mesma: deixe como curiosidade, sem cobrança.\n\n**O que observar:**\n\n- Esquecer que a maçã precisa voltar para cima também quando cai no chão.\n\n**Respostas esperadas:**\n\n- Desafio: com o sensor \"tocando em Cesta?\" dentro de um \"se\".\n\n**Adaptação:**\n\n- 7 a 9 anos: pule o simulador e faça o labirinto de cor.",
+     "duracao_min": 60,
+     "simulador_url": "simuladores/condicoes.html"
+    },
+    {
+     "titulo": "Aula 3 · Pontos e vidas: variáveis",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 8 a 11 · Duplas · Scratch\n\n[[Desafio · 5 min]] Como o jogo lembra quantos pontos você fez?\n\n## Conceito · 10 min\n\nUma **variável** é uma caixinha com um nome que guarda um número (ou palavra). Os jogos guardam **pontos**, **vidas** e **tempo** em variáveis.\n\nCrie em **Variáveis → Criar uma variável**. Ela aparece no palco, mostrando o valor.\n\nUse **\"mude pontos para 0\"** no começo do jogo e **\"adicione 1 a pontos\"** quando pegar um objeto.\n\n[[Regra]] Toda variável começa com um valor na bandeira verde (\"mude ... para\"), senão o jogo continua com os pontos da partida anterior.\n\n## Vocabulário\n\n- **Variável:** Caixinha com nome que guarda um valor.\n\n- **Valor:** O que está guardado agora.\n\n- **Placar:** Mostrar os pontos no palco.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador com navegador e o Scratch (1 por dupla)\n\n- Caderno de bordo (1 por criança)\n\n1. **Criar:** Crie as variáveis **pontos** e **vidas**.\n\n2. **Começar:** No palco: bandeira → mude pontos para 0, mude vidas para 3.\n\n3. **Ganhar ponto:** Na maçã, quando a cesta pegar: adicione 1 a pontos.\n\n4. **Perder vida:** Quando a maçã cair no chão: adicione −1 a vidas.\n\n5. **Fim de jogo:** se vidas = 0 então { diga \"Fim de jogo!\", pare todos }.\n\n[[Resultado esperado]] Os pontos sobem ao pegar, as vidas descem ao deixar cair e o jogo para quando as vidas acabam.\n\n## E se não funcionar?\n\n- **Os pontos não zeram:** Coloque \"mude pontos para 0\" na bandeira verde.\n\n- **Ganha vários pontos de uma vez:** Depois de pegar, mande a maçã para cima na hora, para não tocar de novo.\n\n[[Dica]] Clique com o botão direito na variável no palco para mostrar em tamanho grande.\n\n## Caderno de bordo · 5 min\n\nDesenhe as caixinhas \"pontos\" e \"vidas\" e escreva o que muda o valor de cada uma.\n\n[[Desafio extra]] Faça uma fruta podre que tira 1 ponto quando a cesta pega.",
+     "notas": "**Preparação:** Use caixinhas de verdade com papéis para mostrar variável: o nome fica fora, o valor dentro.\n\n**O que observar:**\n\n- Variáveis \"para todos os atores\" vs \"só este ator\": use \"para todos\" neste jogo.\n\n**Respostas esperadas:**\n\n- Desafio: numa variável, que muda com \"adicione 1 a pontos\".",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Aula 4 · Sorteio e tempo",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 8 a 11 · Duplas · Scratch\n\n[[Desafio · 5 min]] Se a maçã cai sempre no mesmo lugar, o jogo fica fácil. Como fazer ela aparecer em lugares diferentes?\n\n## Conceito · 10 min\n\nO bloco **\"número aleatório entre 1 e 10\"** sorteia um número. Com **\"vá para x: (aleatório entre −220 e 220) y: 170\"** a maçã aparece num lugar novo cada vez.\n\nO Scratch tem um **cronômetro** (em Sensores). Com **\"zere o cronômetro\"** no começo, dá para fazer o jogo acabar em 30 segundos.\n\nPara o jogo ficar mais difícil com o tempo, a velocidade pode ser uma variável que **aumenta** a cada ponto.\n\n[[Ideia-chave]] Sorteio deixa o jogo surpreendente; tempo e velocidade deixam desafiador.\n\n## Vocabulário\n\n- **Aleatório:** Sorteado, cada vez um diferente.\n\n- **Cronômetro:** Conta os segundos desde que foi zerado.\n\n- **Dificuldade:** Quanto o jogo é difícil.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador com navegador e o Scratch (1 por dupla)\n\n- Caderno de bordo (1 por criança)\n\n1. **Lugar sorteado:** Troque o \"vá para\" da maçã por x aleatório entre −220 e 220.\n\n2. **Velocidade:** Crie a variável velocidade (começa em 3). A maçã cai com \"mude y por (0 − velocidade)\".\n\n3. **Mais difícil:** Cada vez que pegar: adicione 0.5 a velocidade.\n\n4. **Tempo:** Na bandeira, zere o cronômetro. Se cronômetro > 30, diga a pontuação e pare tudo.\n\n5. **Teste justo:** Jogue 3 vezes e anote os pontos. O jogo está fácil, difícil ou justo?\n\n[[Resultado esperado]] A maçã aparece em lugares sorteados, cai cada vez mais rápido e o jogo acaba em 30 segundos.\n\n## E se não funcionar?\n\n- **A maçã sobe em vez de cair:** Confira o sinal: para cair, y diminui (número negativo).\n\n- **Ficou impossível:** Aumente menos a velocidade a cada ponto (0.2).\n\n[[Dica]] Ajustar a dificuldade testando é o trabalho de um designer de jogos.\n\n## Caderno de bordo · 5 min\n\nAnote os pontos das 3 partidas e o que você mudou para o jogo ficar justo.\n\n[[Desafio extra]] Faça aparecer uma estrela rara (sorteio de 1 em 10) que vale 5 pontos.",
+     "notas": "**Preparação:** Este é o momento de ajustar o jogo do projeto: deixe as duplas testarem os jogos umas das outras.\n\n**O que observar:**\n\n- Velocidade crescendo rápido demais.\n\n**Respostas esperadas:**\n\n- Desafio: sorteando o x com \"número aleatório entre −220 e 220\".",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Aula 5 · Clones: muitos objetos de uma vez",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 9 a 11 · Duplas · Scratch\n\n[[Desafio · 5 min]] E se você quiser 10 maçãs caindo ao mesmo tempo? Precisa criar 10 atores?\n\n## Conceito · 10 min\n\nNão! O Scratch faz **clones**: cópias de um ator, criadas pelo programa, que seguem os mesmos blocos.\n\nUse **\"crie clone de mim mesmo\"** para fazer uma cópia e **\"quando eu começar como clone\"** para dizer o que o clone faz.\n\nQuando o clone não serve mais (pegou ou caiu), use **\"apague este clone\"**. Senão o jogo fica lento.\n\n[[Ideia-chave]] Um ator, muitos clones: cada clone segue os blocos de \"quando eu começar como clone\".\n\n## Vocabulário\n\n- **Clone:** Cópia de um ator criada pelo programa.\n\n- **Original:** O ator de verdade, que cria os clones.\n\n- **Apagar clone:** Tirar a cópia do jogo.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador com navegador e o Scratch (1 por dupla)\n\n- Caderno de bordo (1 por criança)\n\n1. **Esconda o original:** Maçã: bandeira → esconda → sempre { crie clone de mim mesmo, espere 1 segundo }.\n\n2. **O clone aparece:** Quando eu começar como clone: vá para x aleatório, y 170, mostre.\n\n3. **O clone cai:** Ainda no clone: repita até y < −170 { mude y por −5; se tocando em Cesta então { adicione 1 a pontos, apague este clone } }.\n\n4. **Limpeza:** Depois do repita até: apague este clone.\n\n5. **Teste:** Várias maçãs caem ao mesmo tempo?\n\n[[Resultado esperado]] Várias maçãs caindo ao mesmo tempo, cada uma contando ponto e sumindo quando é pega ou cai.\n\n## E se não funcionar?\n\n- **Aparecem maçãs paradas no alto:** O original precisa ficar escondido.\n\n- **O jogo ficou lento:** Confira se todos os clones são apagados.\n\n[[Dica]] Clones são avançados: se ficar difícil, o jogo com uma maçã que volta para cima também está ótimo para o projeto.\n\n## Caderno de bordo · 5 min\n\nExplique com suas palavras a diferença entre o original e um clone.\n\n[[Desafio extra]] Faça o tempo entre os clones ser sorteado (espere aleatório entre 0.5 e 1.5).",
+     "notas": "**Preparação:** Aula para quem está adiantado; os mais novos podem continuar caprichando no jogo com uma maçã.\n\n**O que observar:**\n\n- Clones que nunca são apagados.\n\n**Respostas esperadas:**\n\n- Desafio: não, com clones de um único ator.\n\n**Adaptação:**\n\n- 8 anos ou menos: continue com uma maçã só e capriche no visual.",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Quiz do Módulo 4",
+     "tipo": "QUIZ",
+     "conteudo": "Mostre o que você aprendeu sobre jogos! É preciso acertar a maioria para seguir.",
+     "notas": "",
+     "duracao_min": 10,
+     "quiz": [
+      {
+       "pergunta": "O que faz o bloco \"se ... então\"?",
+       "opcoes": [
+        "Repete para sempre",
+        "Faz os blocos de dentro só se a condição for verdade",
+        "Apaga o ator"
+       ],
+       "correta": 1
+      },
+      {
+       "pergunta": "Para saber se a cesta pegou a maçã, usamos...",
+       "opcoes": [
+        "O sensor \"tocando em Cesta?\"",
+        "O bloco \"próximo traje\"",
+        "O cenário"
+       ],
+       "correta": 0
+      },
+      {
+       "pergunta": "O que é uma variável?",
+       "opcoes": [
+        "Um ator do jogo",
+        "Uma caixinha com nome que guarda um valor, como os pontos",
+        "Um som"
+       ],
+       "correta": 1
+      },
+      {
+       "pergunta": "Por que colocar \"mude pontos para 0\" na bandeira verde?",
+       "opcoes": [
+        "Para o jogo começar sempre do zero",
+        "Para o jogo ficar mais rápido",
+        "Não precisa"
+       ],
+       "correta": 0
+      },
+      {
+       "pergunta": "Para a maçã aparecer cada vez num lugar diferente, usamos...",
+       "opcoes": [
+        "Número aleatório",
+        "O botão vermelho",
+        "Mensagens"
+       ],
+       "correta": 0
+      }
+     ]
+    },
+    {
+     "titulo": "Projeto · Jogo de pegar objetos",
+     "tipo": "EXERCICIO",
+     "conteudo": "Idade 8 a 11 · Individual ou dupla · Scratch\n\n[[Desafio · 5 min]] O que vai cair do céu no seu jogo? Frutas, estrelas, presentes, gotas de chuva? E quem vai pegar?\n\n## O que fazer\n\n1. **Planeje** no caderno: o jogador, os objetos, como ganha ponto e como o jogo acaba.\n\n2. **Jogador** controlado pelas setas (sempre + se tecla pressionada).\n\n3. **Objetos** que caem de lugares sorteados e voltam para cima (ou clones).\n\n4. **Pontos** numa variável, que começa em 0 na bandeira verde.\n\n5. **Fim de jogo:** por tempo (cronômetro) ou por vidas.\n\n6. **Teste com 2 pessoas** e ajuste a dificuldade.\n\n7. **Instruções:** escreva na página do projeto como jogar.\n\n8. **Entregue:** Para entregar um projeto do Scratch: **compartilhe** o projeto e copie o link da página (scratch.mit.edu/projects/...). Sem conta? Use **Arquivo → Baixar para o seu computador** e grave um vídeo curto da tela, ou peça ao professor para enviar pelo link da turma.\n\n[[Resultado esperado]] Um jogo que alguém consegue jogar sozinho, lendo as instruções, do começo até o fim de jogo.\n\n[[Entrega]] Link do projeto compartilhado no Scratch ou vídeo jogando.",
+     "notas": "**Preparação:** Reserve tempo para um \"dia de jogos\": cada dupla joga o jogo das outras e deixa um elogio e uma sugestão.\n\n**O que observar:**\n\n- Jogos sem fim de jogo.\n\n- Placar que não zera.",
+     "duracao_min": 120,
+     "exercicio": {
+      "enunciado": "Cole o **link do seu jogo no Scratch** (compartilhado) ou de um **vídeo** jogando do começo até o fim de jogo. No recado, explique como se joga e o que você mudou depois que outra pessoa testou.",
+      "rubrica": [
+       "Jogador controlado pelas setas",
+       "Usa condição e sensor (pegar o objeto)",
+       "Placar com variável que começa em 0",
+       "O jogo tem fim (tempo ou vidas)",
+       "Testado e ajustado; instruções claras"
+      ],
+      "tipo_entrega": "LINK_VIDEO"
+     }
+    }
+   ]
+  },
+  {
+   "titulo": "Projeto final: meu jogo",
+   "aulas": [
+    {
+     "titulo": "Boas-vindas ao Módulo 5",
+     "tipo": "TEXTO",
+     "conteudo": "Chegou a hora de juntar tudo o que você aprendeu e criar **o seu próprio jogo**. Programadores de verdade trabalham assim: **planejam**, **constroem aos pouquinhos**, **testam com outras pessoas** e **melhoram**. No fim, você recebe o certificado do curso!\n\n## O que você vai aprender\n\n- Planejar um jogo do zero, como um designer de jogos.\n\n- Dividir um projeto grande em partes pequenas.\n\n- Construir, testar e consertar com a ajuda de outras pessoas.\n\n- Apresentar o seu jogo para a turma e a família.\n\n## Materiais\n\n- Computador com o Scratch\n\n- Papel para o plano e o rascunho das telas\n\n- Caderno de bordo\n\n## Projeto do módulo\n\n**Meu jogo:** Um jogo original no Scratch, do tipo que você quiser (pegar objetos, labirinto, corrida, perguntas, plataforma simples), usando eventos, condições, variáveis e repetição. Entrega: link do projeto compartilhado ou vídeo jogando, e a apresentação para a turma.",
+     "notas": "",
+     "duracao_min": 10
+    },
+    {
+     "titulo": "Aula 1 · Planejando o jogo",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 7 a 11 · Individual ou dupla · Papel\n\n[[Desafio · 5 min]] Qual é o seu jogo favorito? O que faz ele ser divertido?\n\n## Conceito · 10 min\n\nTodo jogo tem: um **objetivo** (o que o jogador quer), **regras** (o que pode e o que não pode), um **desafio** (o que atrapalha) e um **fim** (ganhar ou perder).\n\nAntes de programar, designers de jogos fazem um **plano** no papel: desenham as telas e escrevem as regras com \"se... então\".\n\nUm jogo pequeno e caprichado é **muito melhor** do que um jogo enorme que não fica pronto.\n\n[[Ideia-chave]] Objetivo + regras + desafio + fim = jogo.\n\n## Vocabulário\n\n- **Objetivo:** O que o jogador tenta fazer.\n\n- **Regra:** O que acontece no jogo, escrito como \"se... então\".\n\n- **Plano:** O desenho do jogo antes de programar.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Folha de plano (o professor imprime ou desenhe no caderno)\n\n- Lápis de cor\n\n- Caderno de bordo (1 por criança)\n\n1. **Escolha o tipo:** Pegar objetos, labirinto, fuga do monstro, corrida, perguntas e respostas...\n\n2. **Objetivo e fim:** Escreva em uma frase como ganha e como perde.\n\n3. **Atores:** Liste os atores: jogador, inimigos, objetos, botões.\n\n4. **Regras:** Escreva pelo menos 4 regras com \"se... então\" (por exemplo: se tocar no monstro, então perde uma vida).\n\n5. **Desenhe as telas:** Tela de início, tela do jogo e tela de fim.\n\n[[Resultado esperado]] O plano do jogo pronto no papel: objetivo, atores, 4 regras e 3 telas.\n\n## E se não funcionar?\n\n- **Não sei que jogo fazer:** Pegue o jogo do Módulo 4 e mude o tema e uma regra.\n\n- **Meu plano ficou enorme:** Marque com estrela o que é essencial e deixe o resto para \"se der tempo\".\n\n[[Dica]] Mostre o plano para um colega: se ele entender como joga, o plano está bom.\n\n## Caderno de bordo · 5 min\n\nCole ou desenhe o plano do jogo no caderno.\n\n[[Desafio extra]] Invente um nome e um desenho de capa para o seu jogo.",
+     "notas": "**Preparação:** Imprima uma folha de plano com os campos: nome, objetivo, como perde, atores, regras e 3 quadros para as telas. Ajude cada criança a reduzir o escopo para caber em 3 aulas.\n\n**O que observar:**\n\n- Planos grandes demais.\n\n- Jogos que são cópias de jogos famosos: incentive personagens e temas próprios.\n\n**Respostas esperadas:**\n\n- Desafio: resposta pessoal; puxe objetivo, regras, desafio e fim.",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Aula 2 · Construindo aos pouquinhos",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 7 a 11 · Individual ou dupla · Scratch\n\n[[Desafio · 5 min]] Se você montar o jogo todo de uma vez e não funcionar, como vai saber onde está o erro?\n\n## Conceito · 10 min\n\nProgramadores constroem **uma parte de cada vez** e testam cada parte antes de seguir. Isso se chama **desenvolvimento incremental**.\n\nComece pelo **jogador** (andar), depois os **objetos ou inimigos**, depois **pontos**, e por último o **fim de jogo** e as telas.\n\nSalve muitas vezes! No Scratch online o projeto salva sozinho se você tiver conta; sem conta, use **Arquivo → Baixar para o seu computador**.\n\n[[Regra]] Construa uma parte, teste, salve. Depois a próxima parte.\n\n## Vocabulário\n\n- **Incremental:** Pouquinho por pouquinho.\n\n- **Versão:** Uma cópia do projeto num momento.\n\n- **Salvar:** Guardar o projeto para não perder.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador com navegador e o Scratch (1 por criança ou dupla)\n\n- O plano do jogo (aula anterior)\n\n- Caderno de bordo (1 por criança)\n\n1. **Parte 1: jogador:** Monte o controle do jogador e teste.\n\n2. **Parte 2: desafio:** Coloque os objetos ou inimigos e teste.\n\n3. **Parte 3: regras:** Programe as regras do plano, uma de cada vez, testando cada uma.\n\n4. **Parte 4: placar e fim:** Variáveis que começam no valor certo e fim de jogo.\n\n5. **Salve uma versão:** Ao fim da aula, salve ou baixe o projeto com o nome do jogo e o número da versão.\n\n[[Resultado esperado]] O jogo funcionando com jogador, desafio, regras e fim, mesmo que ainda sem capricho.\n\n## E se não funcionar?\n\n- **Parou de funcionar depois que mudei algo:** Desfaça a última mudança (Editar → Restaurar) e tente de novo com calma.\n\n- **Perdi o projeto:** Por isso salvamos versões: abra a última que você baixou.\n\n[[Dica]] Risque no plano cada regra que já está funcionando: dá para ver o progresso.\n\n## Caderno de bordo · 5 min\n\nAnote quais partes ficaram prontas e qual foi o maior bug do dia.\n\n[[Desafio extra]] Comece a tela de início com um botão \"Jogar\".",
+     "notas": "**Preparação:** Circule pela sala e pergunte \"o que você está testando agora?\". Crianças sem conta: garanta que baixam o .sb3 no fim da aula (pendrive ou pasta da turma).\n\n**O que observar:**\n\n- Crianças desenhando atores a aula toda: o visual vem depois que o jogo funciona.\n\n**Respostas esperadas:**\n\n- Desafio: fica difícil; por isso montamos e testamos uma parte de cada vez.",
+     "duracao_min": 90
+    },
+    {
+     "titulo": "Aula 3 · Testar, consertar e melhorar",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 7 a 11 · Duplas · Scratch\n\n[[Desafio · 5 min]] Você já sabe jogar o seu jogo. Mas e uma pessoa que nunca viu, entende o que fazer?\n\n## Conceito · 10 min\n\nUm **teste de jogo** é deixar outra pessoa jogar **sem ajudar** e observar: onde ela trava? o que ela não entendeu? estava fácil ou difícil?\n\nAnote o que viu e conserte os **bugs** primeiro. Depois faça **melhorias**: instruções, sons, telas, dificuldade.\n\nSugestões são presentes: ninguém faz um jogo bom sozinho.\n\n[[Ideia-chave]] Teste com outra pessoa, observe sem ajudar, conserte e melhore.\n\n## Vocabulário\n\n- **Teste de jogo:** Outra pessoa jogar enquanto você observa.\n\n- **Bug:** Erro no programa.\n\n- **Melhoria:** Mudança que deixa o jogo melhor.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador com navegador e o Scratch (1 por criança ou dupla)\n\n- Ficha de teste (no caderno)\n\n- Caderno de bordo (1 por criança)\n\n1. **Troque de lugar:** Jogue o jogo de um colega enquanto ele observa, e depois inverta.\n\n2. **Ficha de teste:** Anote: 1 coisa que eu gostei, 1 bug que achei, 1 sugestão.\n\n3. **Conserte os bugs:** Primeiro tudo o que impede de jogar.\n\n4. **Melhore:** Escolha 2 sugestões e faça.\n\n5. **Instruções:** Escreva na tela de início ou na página do projeto como jogar.\n\n[[Resultado esperado]] O jogo sem bugs que impedem de jogar, com instruções e pelo menos 2 melhorias.\n\n## E se não funcionar?\n\n- **O colega achou difícil demais:** Diminua a velocidade ou aumente as vidas e teste de novo.\n\n- **Não concordo com a sugestão:** Tudo bem: o jogo é seu. Mas pense no porquê da sugestão.\n\n[[Dica]] Na ficha de teste, comece sempre pelo elogio.\n\n## Caderno de bordo · 5 min\n\nCole a ficha de teste que você recebeu e escreva o que mudou por causa dela.\n\n[[Desafio extra]] Coloque uma música de fundo e um som de vitória.",
+     "notas": "**Preparação:** Ensine a regra \"observe sem ajudar\": quem fez o jogo não pode explicar durante o teste.\n\n**O que observar:**\n\n- Testes em que o autor joga pelo colega.\n\n**Respostas esperadas:**\n\n- Desafio: nem sempre; por isso fazemos o teste de jogo.",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Aula 4 · Feira de jogos: apresentação",
+     "tipo": "TEXTO",
+     "conteudo": "Idade 7 a 11 · Turma toda · Apresentação\n\n[[Desafio · 5 min]] Como você contaria o seu jogo para alguém em 1 minuto?\n\n## Conceito · 10 min\n\nNa **feira de jogos**, cada um apresenta o seu jogo e depois todo mundo joga os jogos dos colegas.\n\nUma boa apresentação diz: o **nome** do jogo, o **objetivo**, **como jogar** e **uma parte do programa** de que você se orgulha.\n\nSe puder, convide a família: eles vão adorar jogar o que você criou!\n\n[[Ideia-chave]] Nome, objetivo, como jogar e o bloco de que eu mais me orgulho.\n\n## Vocabulário\n\n- **Apresentação:** Mostrar e explicar o projeto para outras pessoas.\n\n- **Feira:** Momento em que todos mostram e jogam os projetos.\n\n- **Portfólio:** Coleção dos seus projetos.\n\n## Mão na massa · 30 min\n\n**Materiais**\n\n- Computador com navegador e o Scratch (1 por criança ou dupla)\n\n- Projetor (se tiver)\n\n- Caderno de bordo (1 por criança)\n\n1. **Prepare a fala:** Escreva no caderno os 4 pontos da apresentação.\n\n2. **Ensaie:** Apresente para o colega da dupla.\n\n3. **Apresente:** Em 1 minuto, para a turma.\n\n4. **Jogue os jogos dos colegas:** Deixe um elogio para cada um.\n\n5. **Entregue:** Envie o seu jogo no projeto final desta plataforma.\n\n[[Resultado esperado]] Todos apresentaram e jogaram os jogos dos colegas.\n\n## E se não funcionar?\n\n- **Fiquei com vergonha:** Apresente junto com o colega da dupla ou grave um vídeo.\n\n- **O jogo travou na hora:** Explique o que deveria acontecer: isso acontece até com programadores famosos!\n\n[[Dica]] Mostre o programa na tela, não só o jogo: a turma quer ver como você fez.\n\n## Caderno de bordo · 5 min\n\nEscreva: o que eu aprendi no curso, o projeto de que mais gostei e o que eu quero criar depois.\n\n[[Desafio extra]] Continue em casa: faça um jogo novo ou uma versão 2 do seu.",
+     "notas": "**Preparação:** Organize a feira como evento: convide famílias, faça crachás \"Programador(a)\". Grave as apresentações só com autorização.\n\n**O que observar:**\n\n- Crianças tímidas: ofereça apresentar em dupla ou por vídeo.\n\n**Respostas esperadas:**\n\n- Desafio: com nome, objetivo, como jogar e o bloco de que mais se orgulha.",
+     "duracao_min": 60
+    },
+    {
+     "titulo": "Quiz final",
+     "tipo": "QUIZ",
+     "conteudo": "Último quiz do curso! É preciso acertar a maioria para seguir.",
+     "notas": "",
+     "duracao_min": 10,
+     "quiz": [
+      {
+       "pergunta": "O que vem primeiro ao criar um jogo?",
+       "opcoes": [
+        "Desenhar todos os atores",
+        "Planejar: objetivo, regras e telas",
+        "Apresentar para a turma"
+       ],
+       "correta": 1
+      },
+      {
+       "pergunta": "Por que construir uma parte de cada vez?",
+       "opcoes": [
+        "Para achar os erros mais fácil",
+        "Porque o Scratch obriga",
+        "Para o jogo ficar mais curto"
+       ],
+       "correta": 0
+      },
+      {
+       "pergunta": "Num teste de jogo, quem fez o jogo deve...",
+       "opcoes": [
+        "Jogar no lugar do colega",
+        "Observar sem ajudar e anotar",
+        "Sair da sala"
+       ],
+       "correta": 1
+      },
+      {
+       "pergunta": "Qual destas é uma regra escrita como programador?",
+       "opcoes": [
+        "O jogo é legal",
+        "Se tocar no monstro, então perde uma vida",
+        "Meu jogo tem cores"
+       ],
+       "correta": 1
+      },
+      {
+       "pergunta": "Um algoritmo é...",
+       "opcoes": [
+        "Um tipo de computador",
+        "Uma lista de passos em ordem para resolver um problema",
+        "Um personagem do Scratch"
+       ],
+       "correta": 1
+      }
+     ]
+    },
+    {
+     "titulo": "Projeto final · Meu jogo",
+     "tipo": "EXERCICIO",
+     "conteudo": "Idade 7 a 11 · Individual ou dupla · Scratch\n\n[[Desafio · 5 min]] O seu jogo está pronto para alguém jogar sem a sua ajuda?\n\n## Lista de conferência\n\n- **Começo:** a bandeira verde coloca tudo no lugar e zera as variáveis.\n\n- **Controle:** o jogador responde ao teclado ou ao mouse.\n\n- **Regras:** pelo menos 3 condições (se... então) funcionando.\n\n- **Placar:** pontos, vidas ou tempo em variáveis.\n\n- **Fim:** o jogo mostra quando ganha ou perde.\n\n- **Instruções:** escritas na tela de início ou na página do projeto.\n\n- **Testado:** alguém jogou e você melhorou.\n\n## Entrega\n\nPara entregar um projeto do Scratch: **compartilhe** o projeto e copie o link da página (scratch.mit.edu/projects/...). Sem conta? Use **Arquivo → Baixar para o seu computador** e grave um vídeo curto da tela, ou peça ao professor para enviar pelo link da turma.\n\n[[Resultado esperado]] Um jogo original, completo e testado, que você tem orgulho de mostrar.\n\n[[Entrega]] Link do projeto compartilhado no Scratch ou vídeo jogando do começo ao fim.",
+     "notas": "**Preparação:** Corrija pelo link ou vídeo e dê um retorno com um elogio e uma sugestão para a versão 2. Depois desta entrega aprovada, o aluno recebe o certificado.\n\n**O que observar:**\n\n- Jogos sem instruções.\n\n- Variáveis que não zeram.",
+     "duracao_min": 120,
+     "exercicio": {
+      "enunciado": "Cole o **link do seu jogo no Scratch** (compartilhado) ou de um **vídeo** jogando do começo ao fim. No recado, conte o objetivo do jogo, como se joga e a parte do programa de que você mais se orgulha.",
+      "rubrica": [
+       "Jogo original, com objetivo e fim",
+       "Usa eventos, repetição, condições e variáveis",
+       "Funciona do começo ao fim, sem bugs que impeçam de jogar",
+       "Tem instruções e foi testado por outra pessoa",
+       "Apresentação e explicação do programa"
+      ],
+      "tipo_entrega": "LINK_VIDEO"
+     }
+    }
+   ]
+  }
+ ]
+}
