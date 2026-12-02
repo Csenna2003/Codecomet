@@ -66,7 +66,8 @@ function mensagem_whatsapp(array $a, string $link): string
 {
     return "Olá, {$a['responsavel_nome']}! A aula particular de {$a['aluno_nome']} com {$a['professor_nome']} em "
         . data_br($a['chegada']) . ' foi registrada (chegada ' . hora($a['chegada']) . ', saída ' . hora($a['saida']) . ").\n"
-        . ($link !== '' ? "Veja o conteúdo da aula e confirme por este link: $link" : 'Veja o conteúdo da aula e confirme pelo botão abaixo.');
+        . ($link !== '' ? "Veja o conteúdo da aula e confirme por este link: $link" : 'Veja o conteúdo da aula e confirme pelo botão abaixo.')
+        . (!empty($a['particular_id']) ? "\nPara conversar com o professor: " . link_conversa_responsavel($a['particular_id']) : '');
 }
 
 function carregar_aula_particular(string $id): ?array

@@ -511,6 +511,7 @@ function acao_excluir_aluno(): void
     }
     if (mb_strtolower(trim(post('confirmacao'))) !== mb_strtolower(trim($al['nome']))) $f('Para excluir, digite o nome completo do aluno exatamente como aparece no cadastro.');
     $arquivos = array_column(todos('SELECT ea.arquivo FROM entrega_arquivos ea JOIN entregas e ON e.id = ea.entrega_id WHERE e.usuario_id = ?', [$al['id']]), 'arquivo');
+    $arquivos = array_merge($arquivos, array_filter(array_column(todos('SELECT m.arquivo FROM mensagens m JOIN particulares p ON p.id = m.particular_id WHERE p.aluno_id = ?', [$al['id']]), 'arquivo')));
     $orgs = array_column(todos("SELECT org_id FROM membros WHERE usuario_id = ?", [$al['id']]), 'org_id');
     q('DELETE FROM usuarios WHERE id = ?', [$al['id']]); // o resto sai junto (matrículas, progresso, entregas, certificados, cadastro)
     foreach ($arquivos as $a) @unlink(pasta_arquivos() . '/' . basename($a));

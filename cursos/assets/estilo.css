@@ -206,3 +206,21 @@ input[type=file] { display: block; margin: .35rem 0; max-width: 100%; }
 @media print { .ver-tabela { display: none; } .grade-graficos { display: block; } .bloco-grafico { break-inside: avoid; } }
 .zona-perigo { border-color: var(--erro); margin-top: 2rem; }
 .zona-perigo summary { color: var(--erro); font-weight: 600; cursor: pointer; }
+.badge { display: inline-block; min-width: 1.3em; padding: 0 .35em; border-radius: 99px; background: var(--erro); color: #fff; font-size: .75rem; font-weight: 700; text-align: center; line-height: 1.4; }
+.lista-conversas { display: grid; gap: .5rem; }
+.conversa-item { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; text-decoration: none; color: var(--texto); margin: 0; }
+.conversa-item:hover { border-color: var(--primaria); }
+.conversa { max-height: 60vh; overflow-y: auto; padding: .75rem; }
+.mensagens { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
+.msg { max-width: 80%; background: var(--fundo); border: 1px solid var(--borda); border-radius: 12px; padding: .45rem .7rem; align-self: flex-start; }
+.msg.minha { align-self: flex-end; background: #e3f0fb; border-color: #b9d8f2; }
+.msg.adm { background: var(--alerta-fundo); }
+.msg-autor { margin: 0 0 .15rem; font-size: .78rem; color: var(--suave); }
+.msg-texto { margin: 0; white-space: normal; overflow-wrap: anywhere; }
+.msg-foto { display: block; max-width: 100%; max-height: 260px; border-radius: 8px; margin: .25rem 0; }
+.msg-denuncia { color: var(--erro); margin: .2rem 0 0; }
+.form-mensagem textarea { width: 100%; }
+.form-mensagem .linha { align-items: end; }
+button.link { background: none; border: 0; padding: 0; color: var(--suave); text-decoration: underline; cursor: pointer; }
+.sr > textarea { margin-top: 0; }
+@media (max-width: 560px) { .msg { max-width: 92%; } }

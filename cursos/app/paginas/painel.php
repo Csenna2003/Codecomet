@@ -35,6 +35,10 @@ cabecalho('Meu painel');
   <span class="pequeno" data-instalar-ios hidden>No iPhone: toque em <strong>Compartilhar</strong> (quadrado com seta) e depois em <strong>Adicionar à Tela de Início</strong>.</span>
 </div>
 
+<?php foreach (todos('SELECT p.id, pr.nome AS professor FROM particulares p JOIN usuarios pr ON pr.id = p.professor_id WHERE p.aluno_id = ? AND p.ativo = 1', [$u['id']]) as $pc): ?>
+  <p class="cartao linha"><span>💬 Conversa com o(a) professor(a) <strong><?= e($pc['professor']) ?></strong> (seu responsável também participa)</span><a class="btn mini" href="<?= e(url('conversa', ['id' => $pc['id']])) ?>">Abrir conversa</a></p>
+<?php endforeach ?>
+
 <h2>Meus cursos</h2>
 <?php if (!$acessos): ?>
   <p class="suave">Você ainda não está em nenhum curso. <a href="<?= e(url()) ?>">Veja os cursos</a> ou use o código da sua escola abaixo.</p>

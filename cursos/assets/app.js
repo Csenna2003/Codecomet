@@ -159,6 +159,38 @@
     document.querySelectorAll('[data-datas]').forEach(function (el) { el.hidden = periodo.value !== 'outro'; });
   });
 
+  // Conversa: rola para o fim, busca mensagens novas a cada 12 s (só com a aba visível) e denúncia.
+  var conversa = document.querySelector('[data-conversa]');
+  if (conversa) {
+    var lista = document.getElementById('mensagens');
+    var fim = function () { conversa.scrollTop = conversa.scrollHeight; };
+    fim();
+    var ultimo = function () { var m = lista.querySelectorAll('li[data-id]'); return m.length ? m[m.length - 1].getAttribute('data-id') : '0'; };
+    setInterval(function () {
+      if (document.hidden) return;
+      fetch(conversa.getAttribute('data-conversa') + '&depois=' + ultimo(), { credentials: 'same-origin' })
+        .then(function (r) { return r.ok ? r.text() : ''; })
+        .then(function (html) {
+          if (!html.trim()) return;
+          var vazio = lista.querySelector('.vazio'); if (vazio) vazio.remove();
+          var perto = conversa.scrollHeight - conversa.scrollTop - conversa.clientHeight < 80;
+          lista.insertAdjacentHTML('beforeend', html);
+          if (perto) fim();
+        }).catch(function () {});
+    }, 12000);
+    var formDen = document.querySelector('input[name=acao][value=denunciar_mensagem]');
+    formDen = formDen && formDen.form;
+    lista.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-denunciar]');
+      if (!b || !formDen) return;
+      var motivo = window.prompt('Denunciar esta mensagem para a administração. Conte o motivo (opcional):', '');
+      if (motivo === null) return;
+      formDen.querySelector('[name=mensagem_id]').value = b.getAttribute('data-denunciar');
+      formDen.querySelector('[name=motivo]').value = motivo;
+      formDen.submit();
+    });
+  }
+
   // QR Code do Pix, desenhado no próprio navegador (assets/qrcode.js).
   document.querySelectorAll('[data-qr]').forEach(function (el) {
     if (typeof qrcode !== 'function') return;

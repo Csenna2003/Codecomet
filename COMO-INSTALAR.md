@@ -87,6 +87,22 @@ Seus cursos, alunos e o `config.php` (senha do banco e Pix) não são apagados: 
 5. Em **Administração → Aulas particulares** você vê o resumo do mês por professor (aulas, confirmadas,
    horas confirmadas), útil para pagar os professores.
 
+## Conversa (alunos particulares)
+
+Cada aluno particular tem uma conversa com o **professor, o aluno e o responsável** juntos.
+
+- **Professor:** em **Aulas particulares**, botão **💬 Conversa** no cartão do aluno. Lá ele abre
+  **Enviar o link da conversa ao responsável** e manda pelo WhatsApp: o responsável entra **sem senha** por
+  esse link. O link também vai junto na mensagem de confirmação de cada aula.
+- **Aluno:** no **Meu painel**, botão **Abrir conversa**.
+- **Menu Mensagens:** mostra quantas mensagens não lidas a pessoa tem.
+- Dá para mandar texto e fotos. As mensagens novas aparecem sozinhas a cada 12 segundos.
+- Quem não abriu a conversa recebe um aviso por e-mail (um só, até abrir).
+- **Segurança:** a administração vê todas as conversas (Mensagens → todas). Qualquer participante pode
+  **Denunciar** uma mensagem: você recebe um e-mail e o número aparece no seu menu **Mensagens**.
+  Ninguém apaga mensagens. Quando as aulas particulares são desativadas, a conversa fica só para leitura.
+- Se o link do responsável vazar, o professor ou você podem **trocar o link** (o antigo para de funcionar).
+
 ## Acompanhamento por aluno
 
 Clique no nome do aluno no painel da escola, nas correções ou nas aulas particulares, ou busque pelo

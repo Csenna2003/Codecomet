@@ -12,7 +12,7 @@ function cabecalho(string $titulo, bool $estreito = false): void
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($titulo === '' ? $site : "$titulo — $site") ?></title>
-<link rel="stylesheet" href="assets/estilo.css?v=12">
+<link rel="stylesheet" href="assets/estilo.css?v=13">
 <link rel="icon" href="assets/icone-32.png" sizes="32x32">
 <link rel="icon" href="assets/icone-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="assets/icone-180.png">
@@ -33,6 +33,7 @@ function cabecalho(string $titulo, bool $estreito = false): void
         <a href="<?= e(url('painel')) ?>">Meu painel</a>
         <?php if (eh_equipe($u)): ?><a href="<?= e(url('professor')) ?>">Correções</a><?php endif ?>
         <?php if (da_aulas_particulares($u)): ?><a href="<?= e(url('particulares')) ?>">Aulas particulares</a><?php endif ?>
+        <?php $nMsg = mensagens_no_menu($u); if ($nMsg !== null): ?><a href="<?= e(url('conversas')) ?>">Mensagens<?= $nMsg ? ' <span class="badge" title="' . (eh_admin($u) ? 'denúncias para ver' : 'não lidas') . '">' . $nMsg . '</span>' : '' ?></a><?php endif ?>
         <?php if (eh_admin($u) || orgs_geridas($u)): ?><a href="<?= e(url('escola')) ?>">Escola</a><?php endif ?>
         <?php if (eh_admin($u)): ?><a href="<?= e(url('admin')) ?>">Administração</a><?php endif ?>
         <form method="post" action="index.php">
@@ -55,7 +56,7 @@ function rodape(): void
 {
     ?>
 </main>
-<script src="assets/app.js?v=7" defer></script>
+<script src="assets/app.js?v=8" defer></script>
 </body>
 </html>
 <?php

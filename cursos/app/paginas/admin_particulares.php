@@ -73,7 +73,7 @@ cabecalho('Aulas particulares — administração');
     <tr><td><a href="<?= e(url('aluno', ['id' => $v['aluno_id']])) ?>"><?= e($v['aluno']) ?></a><br><span class="suave pequeno"><?= e($v['aluno_email']) ?></span></td>
       <td><?= e($v['professor']) ?></td><td><?= e($v['responsavel_nome']) ?><br><span class="suave pequeno"><?= e($v['responsavel_telefone']) ?></span></td>
       <td><?= $v['ativo'] ? '<span class="etiqueta ok">Ativo</span>' : '<span class="etiqueta">Inativo</span>' ?></td>
-      <td><?= botao_acao('alternar_vinculo', $v['ativo'] ? 'Desativar' : 'Reativar', ['vinculo_id' => $v['id']], 'btn mini sec') ?></td></tr>
+      <td><div class="acoes"><a class="btn mini sec" href="<?= e(url('conversa', ['id' => $v['id']])) ?>">💬 Conversa</a><?= botao_acao('alternar_vinculo', $v['ativo'] ? 'Desativar' : 'Reativar', ['vinculo_id' => $v['id']], 'btn mini sec') ?></div></td></tr>
   <?php endforeach ?></tbody>
 </table></div>
 <?php endif ?>

@@ -41,6 +41,7 @@ cabecalho('Aulas particulares');
   <div class="cartao">
     <h3><a href="<?= e(url('aluno', ['id' => $v['aluno_id']])) ?>"><?= e($v['aluno']) ?></a></h3>
     <p class="pequeno suave">Responsável: <?= e($v['responsavel_nome']) ?><?= eh_admin($u) ? ' · professor: ' . e($v['professor']) : '' ?></p>
+    <p><a class="btn mini sec" href="<?= e(url('conversa', ['id' => $v['id']])) ?>">💬 Conversa</a></p>
     <div class="fim">
     <?php if (in_array($v['id'], $emAndamento, true)): ?>
       <span class="etiqueta alerta">Aula em andamento</span>

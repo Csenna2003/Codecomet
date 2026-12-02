@@ -393,6 +393,37 @@ function esquema_sql(): array
             KEY (entrega_id),
             FOREIGN KEY (entrega_id) REFERENCES entregas(id) ON DELETE CASCADE
         ) $t",
+        // Versão 8: conversa das aulas particulares (professor, aluno e responsável).
+        "CREATE TABLE IF NOT EXISTS conversa_links (
+            particular_id CHAR(20) PRIMARY KEY,
+            token CHAR(40) NOT NULL UNIQUE,
+            criado_em DATETIME NOT NULL,
+            FOREIGN KEY (particular_id) REFERENCES particulares(id) ON DELETE CASCADE
+        ) $t",
+        "CREATE TABLE IF NOT EXISTS mensagens (
+            id BIGINT AUTO_INCREMENT PRIMARY KEY,
+            particular_id CHAR(20) NOT NULL,
+            autor_tipo ENUM('PROFESSOR','ALUNO','RESPONSAVEL','ADMIN') NOT NULL,
+            autor_id CHAR(20) NULL,
+            autor_nome VARCHAR(150) NOT NULL,
+            texto TEXT NULL,
+            arquivo VARCHAR(60) NULL,
+            criado_em DATETIME NOT NULL,
+            denunciada_em DATETIME NULL,
+            denuncia_motivo VARCHAR(255) NULL,
+            denuncia_por VARCHAR(150) NULL,
+            denuncia_vista TINYINT(1) NOT NULL DEFAULT 0,
+            KEY (particular_id, id),
+            FOREIGN KEY (particular_id) REFERENCES particulares(id) ON DELETE CASCADE
+        ) $t",
+        "CREATE TABLE IF NOT EXISTS conversa_leituras (
+            particular_id CHAR(20) NOT NULL,
+            leitor VARCHAR(40) NOT NULL,
+            lida_ate DATETIME NULL,
+            avisado_em DATETIME NULL,
+            PRIMARY KEY (particular_id, leitor),
+            FOREIGN KEY (particular_id) REFERENCES particulares(id) ON DELETE CASCADE
+        ) $t",
         // Versão 7: novo tipo de entrega "fotos ou arquivos".
         "ALTER TABLE exercicios MODIFY tipo_entrega ENUM('LINK_SIMULADOR','CODIGO','LINK_VIDEO','ARQUIVO') NOT NULL DEFAULT 'LINK_SIMULADOR'",
     ];

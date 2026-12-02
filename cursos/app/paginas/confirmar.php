@@ -8,6 +8,7 @@ $a = $a ? carregar_aula_particular($a['id']) : null;
 cabecalho('Confirmar aula', true);
 ?>
 <h1>Confirmação de aula particular</h1>
+<?php if (!empty($a['particular_id'])): ?><p><a class="btn sec mini" href="<?= e(link_conversa_responsavel($a['particular_id'])) ?>">💬 Conversar com o professor</a></p><?php endif ?>
 <?php if (!$a): ?>
   <p class="aviso erro">Este link não é válido ou foi substituído por um mais novo. Peça ao professor que envie de novo.</p>
 <?php else: ?>
