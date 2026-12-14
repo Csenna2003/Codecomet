@@ -22,6 +22,7 @@ require __DIR__ . '/app/relatorio.php';
 require __DIR__ . '/app/dados.php';
 require __DIR__ . '/app/graficos.php';
 require __DIR__ . '/app/conversas.php';
+require __DIR__ . '/app/autoavaliacao.php';
 require __DIR__ . '/app/esquema.php';
 
 header('X-Frame-Options: SAMEORIGIN');
@@ -39,7 +40,7 @@ iniciar_sessao();
  * Após enviar uma versão nova dos arquivos, cria as tabelas que faltarem.
  * Feito uma vez por sessão; os comandos só criam o que não existe.
  */
-const VERSAO_ESQUEMA = 8;
+const VERSAO_ESQUEMA = 9;
 if (($_SESSION['esquema'] ?? 0) !== VERSAO_ESQUEMA) {
     if (!valor("SHOW TABLES LIKE 'usuarios'")) {
         header('Location: instalar.php');
@@ -55,6 +56,7 @@ const ROTAS = [
     'aluno', 'particulares', 'particular_aula', 'confirmar', 'admin_particulares', 'esqueci',
     'acessos_criados', 'editar_aula', 'meus_dados', 'editar_aluno', 'editar_escola', 'admin_alunos', 'professores', 'perfil_professor',
     'arquivo', 'relatorio', 'dados', 'conversas', 'conversa', 'foto_mensagem',
+    'autoavaliacao', 'autoavaliacoes',
 ];
 
 try {

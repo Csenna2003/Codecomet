@@ -224,3 +224,20 @@ input[type=file] { display: block; margin: .35rem 0; max-width: 100%; }
 button.link { background: none; border: 0; padding: 0; color: var(--suave); text-decoration: underline; cursor: pointer; }
 .sr > textarea { margin-top: 0; }
 @media (max-width: 560px) { .msg { max-width: 92%; } }
+
+/* Autoavaliação do professor */
+fieldset.bloco-auto { min-width: 0; }
+fieldset.bloco-auto legend { padding: 0; float: left; width: 100%; }
+.item-auto { clear: both; }
+fieldset.bloco-auto legend h3 { margin: 0 0 .25rem; }
+.item-auto { padding: .7rem 0; border-top: 1px solid var(--borda); }
+.item-auto:first-of-type { border-top: 0; }
+.item-auto p { margin: 0 0 .45rem; }
+.escala { display: flex; flex-wrap: wrap; gap: .35rem; }
+.escala label { display: inline-flex; align-items: center; gap: .35rem; font-weight: 400; font-size: .88rem;
+  border: 1px solid var(--borda); border-radius: 999px; padding: .3rem .7rem; cursor: pointer; background: var(--cartao); }
+.escala input { padding: 0; margin: 0; accent-color: var(--primaria); }
+.escala label:has(input:checked) { border-color: var(--primaria); background: #e6f1fa; font-weight: 600; }
+.escala label:has(input:focus-visible) { outline: 2px solid var(--primaria); outline-offset: 2px; }
+.escala label.na { color: var(--suave); }
+.numeros-auto { margin: 0 0 .6rem; padding-left: 1.1rem; display: grid; gap: .3rem; }

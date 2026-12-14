@@ -26,6 +26,7 @@ cabecalho('Administração');
     <a class="btn" href="<?= e(url('dados')) ?>">📈 Painel de dados</a>
     <a class="btn" href="<?= e(url('admin_alunos')) ?>">Alunos</a>
     <a class="btn" href="<?= e(url('professores')) ?>">Professores</a>
+    <a class="btn" href="<?= e(url('autoavaliacoes')) ?>">Autoavaliações</a>
     <a class="btn" href="<?= e(url('admin_particulares')) ?>">Aulas particulares</a>
   </div>
 </div>

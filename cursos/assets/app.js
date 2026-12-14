@@ -6,6 +6,13 @@
       if (!window.confirm(f.getAttribute('data-confirmar'))) ev.preventDefault();
     });
   });
+  // O mesmo para um botão só (ex.: "Enviar" ao lado de "Salvar rascunho").
+  document.querySelectorAll('form').forEach(function (f) {
+    f.addEventListener('submit', function (ev) {
+      var b = ev.submitter;
+      if (b && b.hasAttribute('data-confirmar') && !window.confirm(b.getAttribute('data-confirmar'))) ev.preventDefault();
+    });
+  });
 
   // Evita envio duplo de formulários.
   document.querySelectorAll('form').forEach(function (f) {

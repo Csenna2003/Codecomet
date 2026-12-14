@@ -141,6 +141,28 @@ versão nova**. Ele só aparece enquanto o curso **não tem alunos, vendas nem l
 são mantidos, mas edições feitas nas aulas desse curso são substituídas. Com alunos, a troca não é
 oferecida, para não perder o progresso de ninguém.
 
+## Autoavaliação dos professores (uma vez por ano)
+
+Cada professor (com perfil de professor ou professor de uma escola) tem o botão **Minha autoavaliação** no
+painel. Em novembro, dezembro e janeiro aparece também um aviso lembrando de fazer. Em janeiro, a
+autoavaliação ainda é a do ano que acabou de terminar.
+
+- **O que o professor responde:** 26 frases em 7 áreas, cada uma de "Raramente" a "Sempre" (ou "Não se aplica"):
+  pontualidade e cumprimento de horários, comunicação com a gestão da Adoro Robótica, comunicação com os
+  gestores da escola, relação com os outros professores, cordialidade com os alunos, relação com as famílias
+  e aulas/desenvolvimento profissional. Depois, a **avaliação geral do ano** e quatro perguntas abertas: o que
+  fez de melhor, o que quer melhorar, metas e o que a gestão pode fazer para ajudar.
+- **Números da plataforma ao lado:** aulas particulares e horas registradas, quanto delas o responsável
+  confirmou, aulas contestadas ou sem horário de saída, projetos corrigidos e quanto tempo os alunos
+  esperaram pela correção. Servem para conversar sobre fatos, não só sobre impressões.
+- **Rascunho e envio:** o professor pode salvar e continuar depois. Ao enviar, você recebe um e-mail e as
+  respostas ficam travadas (você pode **reabrir** se ele precisar corrigir).
+- **Devolutiva:** em **Administração → Autoavaliações** você vê quem enviou, a média de cada professor e da
+  equipe por área, e baixa tudo em planilha. Abra uma autoavaliação, dê a sua avaliação do ano e escreva a
+  devolutiva: o professor recebe um e-mail e lê no próprio painel.
+
+As perguntas ficam no começo do arquivo `cursos/app/autoavaliacao.php` e podem ser mudadas.
+
 ## Painel de dados (acompanhamento de tudo)
 
 Em **Administração → 📈 Painel de dados** você vê, num lugar só, todos os cursos, escolas, alunos de

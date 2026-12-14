@@ -424,6 +424,26 @@ function esquema_sql(): array
             PRIMARY KEY (particular_id, leitor),
             FOREIGN KEY (particular_id) REFERENCES particulares(id) ON DELETE CASCADE
         ) $t",
+        // Versão 9: autoavaliação anual dos professores.
+        "CREATE TABLE IF NOT EXISTS autoavaliacoes (
+            id CHAR(20) PRIMARY KEY,
+            usuario_id CHAR(20) NOT NULL,
+            ano SMALLINT NOT NULL,
+            respostas TEXT NOT NULL,
+            textos TEXT NOT NULL,
+            nota_geral TINYINT NULL,
+            status ENUM('RASCUNHO','ENVIADA') NOT NULL DEFAULT 'RASCUNHO',
+            enviada_em DATETIME NULL,
+            devolutiva TEXT NULL,
+            nota_gestao TINYINT NULL,
+            devolutiva_por CHAR(20) NULL,
+            devolutiva_em DATETIME NULL,
+            criado_em DATETIME NOT NULL,
+            atualizado_em DATETIME NOT NULL,
+            UNIQUE KEY (usuario_id, ano),
+            KEY (ano, status),
+            FOREIGN KEY (usuario_id) REFERENCES usuarios(id) ON DELETE CASCADE
+        ) $t",
         // Versão 7: novo tipo de entrega "fotos ou arquivos".
         "ALTER TABLE exercicios MODIFY tipo_entrega ENUM('LINK_SIMULADOR','CODIGO','LINK_VIDEO','ARQUIVO') NOT NULL DEFAULT 'LINK_SIMULADOR'",
     ];

@@ -17,11 +17,16 @@ $ajustes = todos(
 $pedidos = todos("SELECT p.*, c.titulo FROM pedidos p JOIN cursos c ON c.id = p.curso_id WHERE p.usuario_id = ? AND p.status = 'PENDENTE' AND p.valor_centavos > 0", [$u['id']]);
 cabecalho('Meu painel');
 ?>
-<div class="linha"><h1>Olá, <?= e(explode(' ', $u['nome'])[0]) ?>!</h1><span class="acoes"><a class="btn sec mini" href="<?= e(url('aluno')) ?>">Meu acompanhamento</a><a class="btn sec mini" href="<?= e(url('meus_dados')) ?>">Meus dados</a><?php if (eh_professor_cadastrado($u)): ?><a class="btn sec mini" href="<?= e(url('perfil_professor')) ?>">Meu perfil de professor</a><?php endif ?></span></div>
+<div class="linha"><h1>Olá, <?= e(explode(' ', $u['nome'])[0]) ?>!</h1><span class="acoes"><a class="btn sec mini" href="<?= e(url('aluno')) ?>">Meu acompanhamento</a><a class="btn sec mini" href="<?= e(url('meus_dados')) ?>">Meus dados</a><?php if (eh_professor_cadastrado($u)): ?><a class="btn sec mini" href="<?= e(url('perfil_professor')) ?>">Meu perfil de professor</a><?php endif ?><?php if (eh_professor($u)): ?><a class="btn sec mini" href="<?= e(url('autoavaliacao')) ?>">Minha autoavaliação</a><?php endif ?></span></div>
 
 <?php if (valor('SELECT 1 FROM senhas_provisorias WHERE usuario_id = ?', [$u['id']])): ?>
   <p class="aviso alerta">Você está usando uma senha provisória. <a href="<?= e(url('meus_dados')) ?>">Troque agora por uma senha sua</a>.</p>
 <?php endif ?>
+<?php if (eh_professor($u) && in_array((int) date('n'), [11, 12, 1], true)):
+    $auto = autoavaliacao($u['id'], ano_autoavaliacao());
+    if (!$auto || $auto['status'] === 'RASCUNHO'): ?>
+  <p class="aviso alerta">É hora da sua <strong>autoavaliação de <?= ano_autoavaliacao() ?></strong>: <?= $auto ? 'o rascunho está salvo, falta enviar' : 'leva uns 10 minutos' ?>. <a href="<?= e(url('autoavaliacao')) ?>"><?= $auto ? 'Continuar' : 'Começar agora' ?></a></p>
+<?php endif; endif ?>
 <?php foreach ($ajustes as $e): ?>
   <p class="aviso alerta">Seu professor pediu um ajuste em <strong><?= e($e['titulo']) ?></strong>. <a href="<?= e(url('aula', ['id' => $e['aula_id']])) ?>">Ver o comentário e reenviar</a></p>
 <?php endforeach ?>
